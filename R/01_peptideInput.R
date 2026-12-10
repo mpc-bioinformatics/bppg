@@ -48,7 +48,7 @@
 #' @param remove_empty_rows         \strong{logical} \cr
 #'                                  If \code{TRUE}, rows with only NAs are
 #'                                  removed.
-#' @param further_columns_to_keep   \strong{integer vector} \cr
+#' @param further_columns_to_keep   \strong{vector} \cr
 #'                                  Indices of additional columns to keep,
 #'                                  except peptide sequence and intensities
 #' 
@@ -73,7 +73,7 @@ readFpPeptideTable <- function(path, group = NULL,
     checkmate::assertFlag(rename_columns)
     checkmate::assertFlag(zeroToNA)
     checkmate::assertFlag(remove_empty_rows)
-    checkmate::assertNames(further_columns_to_keep, null.ok = TRUE)
+    checkmate::assertVector(further_columns_to_keep, null.ok = TRUE)
 
     D <- utils::read.table(path, sep = "\t", header = TRUE)
     rownames(D) <- D$Peptide.Sequence
@@ -157,7 +157,7 @@ readMqPeptideTable <- function(path, group = NULL, LFQ = FALSE,
     further_columns_to_keep = NULL,
     verbose = FALSE) {
     checkmate::assertFileExists(path, access = "", extension = NULL)
-    checkmate::assertCharacter(group, null.ok = TRUE)
+    checkmate::assertVector(group, null.ok = TRUE)
     checkmate::assertFlag(LFQ)
     checkmate::assertFlag(remove_contaminants)
     checkmate::assertFlag(rename_columns)

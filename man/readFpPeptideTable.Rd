@@ -10,8 +10,7 @@ readFpPeptideTable(
   rename_columns = TRUE,
   zeroToNA = TRUE,
   remove_empty_rows = TRUE,
-  further_columns_to_keep = NULL,
-  verbose = FALSE
+  further_columns_to_keep = NULL
 )
 }
 \arguments{
@@ -36,11 +35,6 @@ removed.}
 \item{further_columns_to_keep}{\strong{integer vector} \cr
 Indices of additional columns to keep,
 except peptide sequence and intensities}
-
-\item{verbose}{\strong{logical} \cr
-If \code{TRUE}, additional information on
-the data extraction is
-printed}
 }
 \value{
 A SummarizedExperiment with intensities, sequences, and optional data

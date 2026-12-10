@@ -173,8 +173,8 @@ generateGraphsFromQuantData <- function(D,
 
     if (!is.null(outpath)) {
         checkmate::assertPathForOutput(outpath, overwrite = TRUE)
-        openxlsx::write.xlsx(edgelist, file = file.path(outpath,
-                "edgelist_fasta_", suffix, ".xlsx"),
+        openxlsx::write.xlsx(edgelist, file = file.path(outpath, paste0(
+                "edgelist_fasta_", suffix, ".xlsx")),
             overwrite = TRUE, keepNA = TRUE)
     }
 
@@ -184,8 +184,8 @@ generateGraphsFromQuantData <- function(D,
     if (!is.null(outpath)) {
         openxlsx::write.xlsx(
             SummarizedExperiment::assays(D_norm)$intensities_norm,
-            file = file.path(outpath, "peptides_", norm_method, "_", suffix,
-                ".xlsx"), overwrite = TRUE, keepNA = TRUE)
+            file = file.path(outpath, paste0("peptides_", norm_method, "_", suffix,
+                ".xlsx")), overwrite = TRUE, keepNA = TRUE)
     }
 
     ## aggregate replicates by calculating the mean
@@ -197,7 +197,7 @@ generateGraphsFromQuantData <- function(D,
 
     if (!is.null(outpath)) {
         openxlsx::write.xlsx(SummarizedExperiment::assays(D_aggr)$intensities,
-            file = file.path(outpath, "aggr_peptides_", suffix, ".xlsx"),
+            file = file.path(outpath, paste0("aggr_peptides_", suffix, ".xlsx")),
             overwrite = TRUE, keepNA = TRUE)
     }
 
@@ -208,7 +208,7 @@ generateGraphsFromQuantData <- function(D,
     if (!is.null(outpath)) {
         openxlsx::write.xlsx(
             SummarizedExperiment::assays(peptide_ratios)$logRatios,
-            file = file.path(outpath,"peptide_ratios_", suffix, ".xlsx"),
+            file = file.path(outpath, paste0("peptide_ratios_", suffix, ".xlsx")),
             overwrite = TRUE, keepNA = TRUE)
     }
 
