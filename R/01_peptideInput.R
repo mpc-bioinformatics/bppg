@@ -106,7 +106,7 @@ readFpPeptideTable <- function(path, group = NULL,
         rowDF <- data.frame(Sequence = D$Peptide.Sequence, further_columns)
     }
     return(SummarizedExperiment::SummarizedExperiment(
-        assays = list(intensities= intensities), 
+        assays = list(intensities= as.matrix(intensities)), 
         colData = colDF, rowData = rowDF))
 }
 

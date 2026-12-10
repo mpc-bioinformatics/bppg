@@ -212,7 +212,7 @@ normalizePeptideIntensities <- function(D, method = "loess", lts.quantile = 0.8,
     checkmate::assert_character(method, 
         pattern = "nonorm|median|loess|quantile|lts")
     checkmate::assert_number(lts.quantile, lower = 0, upper = 1)
-    checkmate::assert_number(lts.quantile, lower = 0)
+    checkmate::assert_number(log_base, lower = 0)
 
     DATA <- SummarizedExperiment::assays(D)$intensities
     if (method %in% c("loess", "quantile", "median")) {

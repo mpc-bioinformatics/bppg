@@ -48,7 +48,7 @@ bib <- as.BibEntry(c(citation(), citation("BiocStyle")[1], citation("knitr")[1],
     citation("RefManageR")[1], citation("rmarkdown")[1], 
     citation("sessioninfo")[1], citation("testthat")[1],
     citation("ggplot2")[1], citation("Rsolnp")[1],
-    citation("seqinr")[1], citation("batchtools")[1], citation("bppg")[1], 
+    citation("Biostrings")[1], citation("batchtools")[1], citation("bppg")[1], 
     citation("bppg")[2])) + 
     bib
 
