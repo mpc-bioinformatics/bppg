@@ -23,7 +23,7 @@
     intensities <- D[, grep(col_pattern, colnames(D))]
     if (ncol(intensities) == 0) {
         message("No intensity column extracted, make sure you are using the",
-            "correct read function")
+            " correct read function")
     }
     if (rename_columns) {
         colnames(intensities) <- stringr::str_replace(colnames(intensities),

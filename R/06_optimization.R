@@ -687,7 +687,7 @@ automatedAnalysisIteratedCi <- function(G,
         res <- res[-ind_error_NA, ]
         if (verbose) {
             message(length(ind_error_NA),
-                "grid points with NA or NaN error term were removed.")
+                " grid points with NA or NaN objective value were removed.")
         } # BiocCheck note for "error" in message
     }
 
