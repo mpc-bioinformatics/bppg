@@ -495,7 +495,7 @@
 #' iterateOverCi(G, gridSize = 100)
 #'
 #' @importFrom checkmate assertClass assertFlag assertIntegerish assertList
-#' @importFrom checkmate assertNumeric checkTRUE
+#' @importFrom checkmate assertNumeric assertTRUE
 #' @importFrom igraph is_bipartite V
 #' @importFrom  pbapply pbmapply pboptions
 iterateOverCi <- function(G,
@@ -507,7 +507,7 @@ iterateOverCi <- function(G,
     verbose = FALSE,
     control = list()) {
     checkmate::assertClass(G, classes = c("igraph"))
-    checkmate::checkTRUE(igraph::is_bipartite(G))
+    checkmate::assertTRUE(igraph::is_bipartite(G))
     checkmate::assertIntegerish(gridSize, lower = 1)
     checkmate::assertFlag(omit_grid_borders)
     checkmate::assertFlag(extend_grid_at_borders)
