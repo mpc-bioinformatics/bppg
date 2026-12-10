@@ -160,6 +160,11 @@ generateGraphsFromQuantData <- function(D,
     protOrigin = NULL,
     verbose = FALSE,
     ...) {
+    checkmate::assertClass(D, "SummarizedExperiment")
+    checkmate::assertMatrix(SummarizedExperiment::assays(D)$intensities,
+        all.missing=FALSE)
+    checkmate::assert(checkmate::check_class(fasta, "AAStringSet"),
+        checkmate::checkList(fasta))
 
     if (verbose) message("Digesting FASTA file...")
     edgelist <- digestFASTA(fasta, missed_cleavages = missed_cleavages,

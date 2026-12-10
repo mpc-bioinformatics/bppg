@@ -209,7 +209,8 @@ digestFASTA <- function(fasta,
     protOrigin = NULL,
     verbose = FALSE,
     ...)  {
-    checkmate::assert(checkmate::check_class(fasta, "AAStringSet"), checkmate::checkList(fasta))
+    checkmate::assert(checkmate::check_class(fasta, "AAStringSet"),
+        checkmate::checkList(fasta))
     checkmate::assertInt(missed_cleavages, lower = 0)
     checkmate::assertInt(min_aa, lower = 0, upper = max_aa - 1)
     checkmate::assertInt(max_aa, lower = min_aa + 1)
