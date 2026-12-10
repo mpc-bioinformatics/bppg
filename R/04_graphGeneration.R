@@ -160,7 +160,8 @@
 #' res <- bppg::generateGraphsFromEdgelist(edgelist, collProtNodes = TRUE,
 #'     collPeptNodes = TRUE)
 #'
-#' @importFrom igraph graph_from_edgelist set_vertex_attr V
+#' @importFrom igraph decompose graph_from_edgelist set_vertex_attr V
+#' @importFrom checkmate assertDataFrame assertFlag
 #'
 generateGraphsFromEdgelist <- function(edgelist,
     collProtNodes = FALSE,
@@ -256,6 +257,7 @@ generateGraphsFromEdgelist <- function(edgelist,
 #'
 #' res <- generateQuantGraphs(exp_peptide_ratios, edgelist)
 
+
 generateQuantGraphs <- function(exp_peptide_ratios,
     fasta_edgelist,
     seq_column = "Sequence",
@@ -282,8 +284,10 @@ generateQuantGraphs <- function(exp_peptide_ratios,
                 ".xlsx")), overwrite = TRUE, keepNA = TRUE)
     }
 
-    colnames_split <- limma::strsplit2(colnames(exp_peptide_ratios), "_")
-    comparisons <- paste(colnames_split[, 2], colnames_split[, 3], sep = "_")
+    colnames_split <- t(vapply(strsplit(colnames(exp_peptide_ratios), "_", fixed = TRUE),
+        "[", character(2), 2:3))
+
+    comparisons <- paste(colnames_split[, 1], colnames_split[, 2], sep = "_")
 
     subgraphs <- lapply(seq_len(ncol(exp_peptide_ratios)),
         function(i) {
