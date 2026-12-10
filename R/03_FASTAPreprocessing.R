@@ -32,7 +32,8 @@
         stringsAsFactors = FALSE))
 }
 
-#' Digestion of a single protein sequence.
+#' Digestion of a single protein sequence. This was adapted from 
+#' OrgMassSpecR::Digest() by Nathan Dodder. 
 #'
 #' @param sequence           \strong{character} \cr
 #'                           The protein sequence.
@@ -126,7 +127,7 @@
 
 
 # License: BSD_2_clause + file LICENSE
-# Copyright (c) 2011-2017, Nathan Dodder
+# Copyright (c) 2011-2026, Nathan Dodder
 #
 # Redistribution and use in source and binary forms, with or without
 # modification, are permitted provided that the following conditions are
