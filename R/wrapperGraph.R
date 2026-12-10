@@ -179,7 +179,7 @@ generateGraphsFromQuantData <- function(D,
     }
 
     ## add normalization
-    D_norm <- bppg::normalizePeptideIntensities(D, method = norm_method)
+    D_norm <- normalizePeptideIntensities(D, method = norm_method)
 
     if (!is.null(outpath)) {
         openxlsx::write.xlsx(

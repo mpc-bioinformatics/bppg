@@ -51,10 +51,7 @@
 #' @param further_columns_to_keep   \strong{integer vector} \cr
 #'                                  Indices of additional columns to keep,
 #'                                  except peptide sequence and intensities
-#' @param verbose                   \strong{logical} \cr
-#'                                  If \code{TRUE}, additional information on
-#'                                  the data extraction is 
-#'                                  printed
+#' 
 #' @return A SummarizedExperiment with intensities, sequences, and optional data
 #'         for the rowData dataframe.
 #' @export
@@ -70,13 +67,13 @@
 readFpPeptideTable <- function(path, group = NULL,
     rename_columns = TRUE, zeroToNA = TRUE,
     remove_empty_rows = TRUE,
-    further_columns_to_keep = NULL,
-    verbose = FALSE) {
+    further_columns_to_keep = NULL) {
     checkmate::assertFileExists(path, access = "", extension = NULL)
+    checkmate::assertCharacter(group, null.ok = TRUE)
     checkmate::assertFlag(rename_columns)
+    checkmate::assertFlag(zeroToNA)
     checkmate::assertFlag(remove_empty_rows)
-    checkmate::assertVector(further_columns_to_keep, null.ok = TRUE)
-    checkmate::assertFlag(verbose)
+    checkmate::assertNames(further_columns_to_keep, null.ok = TRUE)
 
     D <- utils::read.table(path, sep = "\t", header = TRUE)
     rownames(D) <- D$Peptide.Sequence
@@ -160,6 +157,7 @@ readMqPeptideTable <- function(path, group = NULL, LFQ = FALSE,
     further_columns_to_keep = NULL,
     verbose = FALSE) {
     checkmate::assertFileExists(path, access = "", extension = NULL)
+    checkmate::assertCharacter(group, null.ok = TRUE)
     checkmate::assertFlag(LFQ)
     checkmate::assertFlag(remove_contaminants)
     checkmate::assertFlag(rename_columns)
