@@ -162,7 +162,8 @@
 #' res <- bppg::generateGraphsFromEdgelist(edgelist, collProtNodes = TRUE,
 #'     collPeptNodes = TRUE)
 #'
-#' @importFrom igraph graph_from_edgelist set_vertex_attr V
+#' @importFrom igraph decompose graph_from_edgelist set_vertex_attr V
+#' @importFrom checkmate assertDataFrame assertFlag
 #'
 generateGraphsFromEdgelist <- function(edgelist,
     collProtNodes = FALSE,
@@ -257,6 +258,7 @@ generateGraphsFromEdgelist <- function(edgelist,
 #' exp_peptide_ratios <- calculatePeptideRatios(dAgg)
 #'
 #' res <- generateQuantGraphs(exp_peptide_ratios, edgelist)
+
 
 generateQuantGraphs <- function(exp_peptide_ratios,
     fasta_edgelist,

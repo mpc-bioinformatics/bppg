@@ -22,7 +22,7 @@
 #' @keywords internal
 #'
 #' @importFrom igraph layout_as_bipartite set_vertex_attr V
-#' @importFrom limma strsplit2
+
 .setNodeLabels <- function(G, node_labels_peptides, node_labels_proteins,
     round_digits) {
     Layout <- igraph::layout_as_bipartite(G)
@@ -35,8 +35,9 @@
         names_G[Layout[, 2] == 1] <- LETTERS[rank(pos_proteins)]
     }
     if (node_labels_proteins == "accessions") {
-        names_G[Layout[, 2] == 1] <- limma::strsplit2(
-            igraph::V(G)$name[Layout[, 2] == 1], ";")[, 1]
+        names_G[Layout[, 2] == 1] <- vapply(strsplit(
+            igraph::V(G)$name[Layout[, 2] == 1],";", fixed = TRUE),
+            "[", character(1), 1)
     }
     ## nicht geordnete Zahlen
     if (node_labels_proteins == "numbers_noord") {
