@@ -81,6 +81,8 @@ aggregateReplicates <- function(D,
     method = "mean",
     seq_col = "Sequence") {
     checkmate::assertClass(D, "SummarizedExperiment")
+    checkmate::assertNames(names(SummarizedExperiment::assays(D)), 
+        must.include = "intensities_norm")
     checkmate::assertMatrix(SummarizedExperiment::assays(D)$intensities_norm,
         all.missing=FALSE)
     checkmate::assert(checkmate::checkFactor(SummarizedExperiment::colData(D)$group), checkmate::checkFactor(group))

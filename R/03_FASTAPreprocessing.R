@@ -32,7 +32,9 @@
         stringsAsFactors = FALSE))
 }
 
-#' Digestion of a single protein sequence.
+#' Digestion of a single protein sequence. 
+#' This was adapted from 
+#' OrgMassSpecR::Digest() by Nathan Dodder. 
 #'
 #' @param sequence           \strong{character} \cr
 #'                           The protein sequence.
@@ -125,8 +127,8 @@
 }
 
 
-# License: BSD_2_clause + file LICENSE
-# Copyright (c) 2011-2017, Nathan Dodder
+# originally licensed under: BSD_2_clause + file LICENSE
+# Copyright (c) 2011-2026, Nathan Dodder
 #
 # Redistribution and use in source and binary forms, with or without
 # modification, are permitted provided that the following conditions are
@@ -209,7 +211,8 @@ digestFASTA <- function(fasta,
     protOrigin = NULL,
     verbose = FALSE,
     ...)  {
-    checkmate::assert(checkmate::check_class(fasta, "AAStringSet"), checkmate::checkList(fasta))
+    checkmate::assert(checkmate::check_class(fasta, "AAStringSet"),
+        checkmate::checkList(fasta))
     checkmate::assertInt(missed_cleavages, lower = 0)
     checkmate::assertInt(min_aa, lower = 0, upper = max_aa - 1)
     checkmate::assertInt(max_aa, lower = min_aa + 1)

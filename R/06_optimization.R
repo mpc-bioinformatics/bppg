@@ -495,7 +495,7 @@
 #' iterateOverCi(G, gridSize = 100)
 #'
 #' @importFrom checkmate assertClass assertFlag assertIntegerish assertList
-#' @importFrom checkmate assertNumeric checkTRUE
+#' @importFrom checkmate assertNumeric assertTRUE
 #' @importFrom igraph is_bipartite V
 #' @importFrom  pbapply pbmapply pboptions
 iterateOverCi <- function(G,
@@ -507,7 +507,7 @@ iterateOverCi <- function(G,
     verbose = FALSE,
     control = list()) {
     checkmate::assertClass(G, classes = c("igraph"))
-    checkmate::checkTRUE(igraph::is_bipartite(G))
+    checkmate::assertTRUE(igraph::is_bipartite(G))
     checkmate::assertIntegerish(gridSize, lower = 1)
     checkmate::assertFlag(omit_grid_borders)
     checkmate::assertFlag(extend_grid_at_borders)
@@ -657,6 +657,13 @@ automatedAnalysisIteratedCi <- function(G,
                                         job = NULL,
                                         error_tol = 1e-10,
                                         ratioLog_tol = 1e-6) {
+    checkmate::assertClass(G, classes = c("igraph"))
+    checkmate::assertDataFrame(res)
+    checkmate::assertFlag(use_results_from_other_proteins)
+    checkmate::assertFlag(verbose)
+    checkmate::assertClass(job, classes = c("Job"), null.ok = TRUE)
+    checkmate::assertNumeric(error_tol, lower = 0)
+    checkmate::assertNumeric(ratioLog_tol, lower = 0)
 
     n <- sum(igraph::V(G)$type) ## number of protein groups
     if (!is.null(igraph::V(G)$protOrigin)){
