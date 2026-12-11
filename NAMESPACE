@@ -39,9 +39,9 @@ importFrom(checkmate,
   assertNumber,
   assertNumeric,
   assertPathForOutput,
+  assertTRUE,
   assertVector,
-  assert_character,
-  checkTRUE
+  assert_character
 )
 importFrom(ggplot2,
   aes,
