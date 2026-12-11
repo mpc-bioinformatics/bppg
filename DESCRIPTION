@@ -23,7 +23,7 @@ License: BSD_3_clause + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 biocViews: Proteomics, GraphAndNetwork, MassSpectrometry, MultipleComparison, Visualization
-Imports: 
+Imports:
     checkmate,
     ggplot2,
     ggraph,
@@ -35,23 +35,20 @@ Imports:
     Rsolnp,
     stringr,
     SummarizedExperiment, 
-    vsn,
-    Biostrings
+    vsn
 Suggests: 
-    covr,
-    rmarkdown,
-    testthat (>= 3.0.0),
+    batchtools,
     BiocGenerics,
-    seqinr,
     BiocStyle,
+    Biostrings,
     knitr,
-    pak, 
+    rmarkdown,
     RefManageR, 
+    seqinr,
     sessioninfo,
-    batchtools
+    testthat (>= 3.0.0)
 Config/testthat/edition: 3
 VignetteBuilder: knitr
-Depends: 
 Config/roxygen2/version: 8.1.2
 URL: https://github.com/mpc-bioinformatics/bppg
 BugReports: https://github.com/mpc-bioinformatics/bppg/issues

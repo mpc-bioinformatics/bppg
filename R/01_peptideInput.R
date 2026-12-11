@@ -69,7 +69,7 @@ readFpPeptideTable <- function(path, group = NULL,
     remove_empty_rows = TRUE,
     further_columns_to_keep = NULL) {
     checkmate::assertFileExists(path, access = "", extension = NULL)
-    checkmate::assertCharacter(group, null.ok = TRUE)
+    checkmate::assertFactor(group, null.ok = TRUE)
     checkmate::assertFlag(rename_columns)
     checkmate::assertFlag(zeroToNA)
     checkmate::assertFlag(remove_empty_rows)

@@ -208,7 +208,7 @@ generateGraphsFromQuantData <- function(D,
     if (!is.null(outpath)) {
         openxlsx::write.xlsx(
             SummarizedExperiment::assays(peptide_ratios)$logRatios,
-            file = file.path(outpath, paste0("peptide_ratios_", suffix, ".xlsx")),
+            file = file.path(outpath,paste0("peptide_ratios_", suffix, ".xlsx")),
             overwrite = TRUE, keepNA = TRUE)
     }
 
