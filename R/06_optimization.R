@@ -659,6 +659,11 @@ automatedAnalysisIteratedCi <- function(G,
                                         ratioLog_tol = 1e-6) {
     checkmate::assertClass(G, classes = c("igraph"))
     checkmate::assertDataFrame(res)
+    checkmate::assertFlag(use_results_from_other_proteins)
+    checkmate::assertFlag(verbose)
+    checkmate::assertClass(job, classes = c("Job"), null.ok = TRUE)
+    checkmate::assertNumeric(error_tol, lower = 0)
+    checkmate::assertNumeric(ratioLog_tol, lower = 0)
 
     n <- sum(igraph::V(G)$type) ## number of protein groups
     if (!is.null(igraph::V(G)$protOrigin)){
