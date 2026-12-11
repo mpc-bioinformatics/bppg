@@ -26,3 +26,4 @@ returns intensity dataframe
 Helper function that extracts the intensity columns and columns of interest
 from a given dataframe.
 }
+\keyword{internal}

@@ -49,3 +49,4 @@ digested_proteins <- bppg:::.digest2(as.character(fasta[[1]]))
 \seealso{
 \code{\link[=digestFASTA]{digestFASTA()}}
 }
+\keyword{internal}

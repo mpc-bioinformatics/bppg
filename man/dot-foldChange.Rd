@@ -32,3 +32,4 @@ X <- "s1"
 Y <- "s2"
 bppg:::.foldChange(D,X,Y)
 }
+\keyword{internal}

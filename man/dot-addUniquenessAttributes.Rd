@@ -35,3 +35,4 @@ igraph::V(res)$nr_shared_peptides
 \seealso{
 \code{\link[=generateGraphsFromFASTA]{generateGraphsFromFASTA()}}, \code{\link[=generateQuantGraphs]{generateQuantGraphs()}}
 }
+\keyword{internal}

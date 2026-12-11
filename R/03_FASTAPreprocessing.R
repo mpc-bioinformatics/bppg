@@ -22,6 +22,7 @@
 #'
 #' @return A dataframe with information (inkl. peptide sequence and start value)
 #'         of the peptides.
+#' @keywords internal
 #'
 #' @seealso [.digest2()], [digestFASTA()]
 #'
@@ -49,6 +50,7 @@
 #'                           removed from the peptides.
 #'
 #' @return A vector of peptides.
+#' @keywords internal
 #'
 #' @seealso [digestFASTA()]
 #'

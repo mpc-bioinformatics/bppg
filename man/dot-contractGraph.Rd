@@ -45,3 +45,4 @@ res <- bppg:::.contractGraph(G, vMapping)
 For graph collapsing: \code{\link[=.getContractMapping]{.getContractMapping()}} \cr
 \code{\link[=generateGraphsFromEdgelist]{generateGraphsFromEdgelist()}}
 }
+\keyword{internal}

@@ -1,5 +1,5 @@
 # Functions in this file:
-# setNodeLabels
+# .setNodeLabels
 # plotBipartiteGraph
 
 
@@ -19,6 +19,7 @@
 #'                                  The number of digits to round the peptide
 #'                                  ratios to.
 #' @return Graph with updated names
+#' @keywords internal
 #'
 #' @importFrom igraph layout_as_bipartite set_vertex_attr V
 #' @importFrom limma strsplit2

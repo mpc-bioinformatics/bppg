@@ -16,6 +16,7 @@
 #'                                  If \code{TRUE}, "Intensity." or
 #'                                  "LFQ.intensity." are removed
 #' @return returns intensity dataframe
+#' @keywords internal
 #'
 #' @importFrom stringr str_replace
 #'

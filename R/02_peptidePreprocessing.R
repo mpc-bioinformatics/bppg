@@ -18,7 +18,7 @@
 #'                ratio is NA, if value for X or Y is NA
 #'
 #' @return The fold changes (Y/X).
-#'
+#' @keywords internal
 #'
 #' @examples
 #' D <- data.frame(s1 = c(1,4), s2 = c(2,5), s3 = c(3,6))

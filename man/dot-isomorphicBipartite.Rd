@@ -39,3 +39,4 @@ bppg:::.isomorphicBipartite(G1, G2)
 \seealso{
 \code{\link[=generateGraphsFromEdgelist]{generateGraphsFromEdgelist()}}
 }
+\keyword{internal}

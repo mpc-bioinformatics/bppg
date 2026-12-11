@@ -14,6 +14,7 @@
 #'
 #' @return A list with two dataframes, one for peptide and one for protein
 #'         signatures.
+#' @keywords internal
 #'
 #' @seealso For collapsing graphs: \cr
 #'          [generateGraphsFromFASTA()], [generateQuantGraphs()]
@@ -62,6 +63,7 @@
 #'                                 [.getContractMapping()].
 #'
 #' @return An edgelist with collapsed protein and/or peptide nodes.
+#' @keywords internal
 #'
 #' @seealso For graph collapsing: [.getContractMapping()] \cr
 #'          [generateGraphsFromEdgelist()]

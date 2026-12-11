@@ -51,3 +51,4 @@ G <- graphs$"1_2"[[2]]
 bppg:::.minimizeSquaredError(G)
 
 }
+\keyword{internal}
