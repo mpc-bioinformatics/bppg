@@ -19,10 +19,10 @@
 #'          [generateGraphsFromFASTA()], [generateQuantGraphs()]
 #'
 #' @examples
-#' library(seqinr)
+#' library(Biostrings)
 #' file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta",
 #'      package = "bppg")
-#' fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+#' fasta <- Biostrings::readAAStringSet(file)
 #' edgelist <- digestFASTA(fasta)
 #' res <- bppg:::.getContractMapping(edgelist)
 #'
@@ -67,10 +67,10 @@
 #'          [generateGraphsFromEdgelist()]
 #'
 #' @examples
-#' library(seqinr)
+#' library(Biostrings)
 #' file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta",
 #'      package = "bppg")
-#' fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+#' fasta <- Biostrings::readAAStringSet(file)
 #' edgelist <- digestFASTA(fasta)
 #' vMapping <- bppg:::.getContractMapping(edgelist)
 #' G <- igraph::graph_from_edgelist(as.matrix(edgelist), directed = FALSE)
@@ -152,10 +152,10 @@
 #' @seealso [digestFASTA()]
 #'
 #' @examples
-#' library(seqinr)
+#' library(Biostrings)
 #' file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta",
 #'      package = "bppg")
-#' fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+#' fasta <- Biostrings::readAAStringSet(file)
 #' edgelist <- digestFASTA(fasta)
 #' res <- bppg::generateGraphsFromEdgelist(edgelist, collProtNodes = TRUE,
 #'     collPeptNodes = TRUE)
@@ -240,10 +240,10 @@ generateGraphsFromEdgelist <- function(edgelist,
 #' @seealso [bppg::digestFASTA()]
 #'
 #' @examples
-#' library(seqinr)
+#' library(Biostrings)
 #' file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta",
 #'      package = "bppg")
-#' fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+#' fasta <- Biostrings::readAAStringSet(file)
 #' edgelist <- digestFASTA(fasta)
 #'
 #' file <- system.file("extdata", "peptides_filtered.txt", package = "bppg")
@@ -264,7 +264,7 @@ generateQuantGraphs <- function(exp_peptide_ratios,
     collPeptNodes = FALSE,
     suffix = "") {
     checkmate::assertClass(exp_peptide_ratios, "SummarizedExperiment")
-    checkmate::assertDataFrame(SummarizedExperiment::assays(
+    checkmate::assertMatrix(SummarizedExperiment::assays(
         exp_peptide_ratios)$logRatios, all.missing=FALSE)
     checkmate::assertDataFrame(fasta_edgelist)
     checkmate::assertFlag(collProtNodes)
@@ -282,8 +282,10 @@ generateQuantGraphs <- function(exp_peptide_ratios,
                 ".xlsx")), overwrite = TRUE, keepNA = TRUE)
     }
 
-    colnames_split <- limma::strsplit2(colnames(exp_peptide_ratios), "_")
-    comparisons <- paste(colnames_split[, 2], colnames_split[, 3], sep = "_")
+    colnames_split <- t(vapply(strsplit(colnames(exp_peptide_ratios), "_", fixed = TRUE),
+        "[", character(2), 2:3))
+
+    comparisons <- paste(colnames_split[, 1], colnames_split[, 2], sep = "_")
 
     subgraphs <- lapply(seq_len(ncol(exp_peptide_ratios)),
         function(i) {

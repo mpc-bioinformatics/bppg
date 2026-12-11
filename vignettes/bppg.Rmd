@@ -48,7 +48,7 @@ bib <- as.BibEntry(c(citation(), citation("BiocStyle")[1], citation("knitr")[1],
     citation("RefManageR")[1], citation("rmarkdown")[1], 
     citation("sessioninfo")[1], citation("testthat")[1],
     citation("ggplot2")[1], citation("Rsolnp")[1],
-    citation("seqinr")[1], citation("batchtools")[1], citation("bppg")[1], 
+    citation("Biostrings")[1], citation("batchtools")[1], citation("bppg")[1], 
     citation("bppg")[2])) + 
     bib
 
@@ -135,9 +135,6 @@ if (!requireNamespace("BiocManager", quietly = TRUE)) {
     }
 
 BiocManager::install("bppg")
-
-# or 
-pak::pak("bppg")
 ```
 
 
@@ -197,13 +194,14 @@ The peptide quantification was performed with MaxQuant (version 2.7.3.0)
 and resulted in a `peptides.txt` file. The
 corresponding function to extract the columns of interest is
 `readMqPeptideTable`, this includes the peptide sequences and intensity values.
+The corresponding group for each sample can also be added.
 
 ```{r load_data, echo = TRUE, eval = TRUE, include = TRUE, message = FALSE}
 library("bppg")
 library("SummarizedExperiment")
 
 file <- system.file("extdata", "peptides_filtered.txt", package = "bppg")
-D <- readMqPeptideTable(path = file)
+D <- readMqPeptideTable(path = file, group = factor(rep(1:9, each = 3)))
 
 ```
 
@@ -224,10 +222,11 @@ peptides matched with their protein of origin.
 For this we have a reduced FASTA file.
 
 ```{r digest,  echo = TRUE, eval = TRUE, include = TRUE, message = FALSE}
-library(seqinr)
-file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta",
-    package = "bppg")
-fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+library(Biostrings)
+file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta", package = "bppg")
+
+fasta <- Biostrings::readAAStringSet(file) 
+
 names(fasta)
 ```
 
@@ -237,14 +236,15 @@ Now the theoretical information can be combined with quantification data into
 a bipartite peptide protein graph. 
 To simplify this, we created a wrapper function, which includes digestion 
 and data
-preprocessing (normalization, replicate aggregation and ratio calculation).
+preprocessing (normalization, replicate aggregation and ratio calculation). For
+this to work, the groups per sample must be stated the latest here.
 To generate the quantification graphs, the protein nodes are collapsed
 (`collProtNodes = TRUE`), this creates protein groups of proteins which
 contain the same measured peptides.
 
 
 ```{r build_graph,  echo = TRUE, eval = TRUE, include = TRUE, message = FALSE}
-graphs <- bppg::generateGraphsFromQuantData(D = D,
+graphs <- generateGraphsFromQuantData(D = D,
     fasta = fasta,
     collProtNodes = TRUE)
 

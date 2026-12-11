@@ -1,9 +1,9 @@
 test_that("test .digest2", {
     file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta",
                         package = "bppg")
-    fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+    fasta <- Biostrings::readAAStringSet(file)
 
-    digested_proteins1 <- bppg:::.digest2(sequence = fasta[[1]],
+    digested_proteins1 <- bppg:::.digest2(sequence = as.character(fasta[[1]]),
                                             enzyme = "trypsin",
                                             missed = 0,
                                             remove_initial_M = TRUE)
@@ -28,16 +28,28 @@ test_that("test .digest2", {
 test_that("digestion of a FASTA file", {
     file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta",
                         package = "bppg")
-    fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
-    names(fasta) <- limma::strsplit2(names(fasta), "\\|")[,2]
+    fasta <- Biostrings::readAAStringSet(file) 
+    names(fasta) <- vapply(strsplit(names(fasta), "|", fixed = TRUE), "[", 
+        character(1), 2)
     res <- digestFASTA(fasta)
 
-    # fake protOrigin just for testing
-    protOrigin <- as.list(c(rep("yeast", 7), rep("spike_in", 2)))
+    # fake protOrigin just for testing and combiend input
+    fasta_tmp <- Biostrings::readAAStringSet(file)
+    names(fasta_tmp) <- vapply(strsplit(names(fasta_tmp), "|", fixed = TRUE), "[", 
+        character(1), 2)
+    fasta <- c(fasta, fasta_tmp)
+    protOrigin <- as.list(c(rep("yeast", 7), rep("spike_in", 2), rep("neither", 9)))
     res2 <- digestFASTA(fasta, protOrigin = protOrigin)
+
+    # test list input
+    fasta2 <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)      
+    names(fasta2) <- vapply(strsplit(names(fasta2), "|", fixed = TRUE), "[", 
+        character(1), 2)
+    res3 <- digestFASTA(fasta2)
 
     expect_snapshot(res)
     expect_snapshot(res2)
+    expect_snapshot(res3)
 })
 
 

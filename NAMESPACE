@@ -35,10 +35,12 @@ importFrom(checkmate,
   assertInt,
   assertIntegerish,
   assertList,
+  assertMatrix,
   assertNumber,
   assertNumeric,
   assertPathForOutput,
   assertVector,
+  assert_character,
   checkTRUE
 )
 importFrom(ggplot2,

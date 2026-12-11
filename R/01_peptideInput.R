@@ -73,6 +73,7 @@ readFpPeptideTable <- function(path, group = NULL,
     further_columns_to_keep = NULL,
     verbose = FALSE) {
     checkmate::assertFileExists(path, access = "", extension = NULL)
+    checkmate::assertFactor(group, null.ok = TRUE)
     checkmate::assertFlag(rename_columns)
     checkmate::assertFlag(remove_empty_rows)
     checkmate::assertVector(further_columns_to_keep, null.ok = TRUE)
@@ -106,7 +107,7 @@ readFpPeptideTable <- function(path, group = NULL,
         rowDF <- data.frame(Sequence = D$Peptide.Sequence, further_columns)
     }
     return(SummarizedExperiment::SummarizedExperiment(
-        assays = list(intensities= intensities), 
+        assays = list(intensities= as.matrix(intensities)), 
         colData = colDF, rowData = rowDF))
 }
 
@@ -217,7 +218,7 @@ readMqPeptideTable <- function(path, group = NULL, LFQ = FALSE,
         rowDF <- data.frame(Sequence = D$Sequence, further_columns)
     }
     return(SummarizedExperiment::SummarizedExperiment(
-        assays = list(intensities=intensities),
+        assays = list(intensities=as.matrix(intensities)),
         colData = colDF, rowData = rowDF))
 }
 
