@@ -20,8 +20,8 @@ readMqPeptideTable(
 \item{path}{\strong{character} \cr
 The path to the peptides.txt table.}
 
-\item{group}{\strong{character} \cr
-List or vector of group names corresponding
+\item{group}{\strong{factor} \cr
+Factor of group names corresponding
 to the order of samples.}
 
 \item{LFQ}{\strong{logical} \cr

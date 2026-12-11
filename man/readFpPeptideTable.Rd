@@ -17,8 +17,8 @@ readFpPeptideTable(
 \item{path}{\strong{character} \cr
 The path to the peptides.txt table.}
 
-\item{group}{\strong{character} \cr
-List or vector of group names corresponding
+\item{group}{\strong{factor} \cr
+Factor of group names corresponding
 to the order of samples.}
 
 \item{rename_columns}{\strong{logical} \cr
@@ -32,7 +32,7 @@ If \code{TRUE}, zeros are converted to NAs.}
 If \code{TRUE}, rows with only NAs are
 removed.}
 
-\item{further_columns_to_keep}{\strong{integer vector} \cr
+\item{further_columns_to_keep}{\strong{vector} \cr
 Indices of additional columns to keep,
 except peptide sequence and intensities}
 }

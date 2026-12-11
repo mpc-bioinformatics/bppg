@@ -37,8 +37,8 @@
 #'
 #' @param path                      \strong{character} \cr
 #'                                  The path to the peptides.txt table.
-#' @param group                     \strong{character} \cr
-#'                                  List or vector of group names corresponding
+#' @param group                     \strong{factor} \cr
+#'                                  Factor of group names corresponding
 #'                                  to the order of samples.
 #' @param rename_columns            \strong{logical} \cr
 #'                                  If \code{TRUE}, "Intensity." or
@@ -114,8 +114,8 @@ readFpPeptideTable <- function(path, group = NULL,
 #'
 #' @param path                      \strong{character} \cr
 #'                                  The path to the peptides.txt table.
-#' @param group                     \strong{character} \cr
-#'                                  List or vector of group names corresponding
+#' @param group                     \strong{factor} \cr
+#'                                  Factor of group names corresponding
 #'                                  to the order of samples.
 #' @param LFQ                       \strong{logical} \cr
 #'                                  If \code{TRUE}, LFQ intensities are used,
@@ -157,7 +157,7 @@ readMqPeptideTable <- function(path, group = NULL, LFQ = FALSE,
     further_columns_to_keep = NULL,
     verbose = FALSE) {
     checkmate::assertFileExists(path, access = "", extension = NULL)
-    checkmate::assertVector(group, null.ok = TRUE)
+    checkmate::assertFactor(group, null.ok = TRUE)
     checkmate::assertFlag(LFQ)
     checkmate::assertFlag(remove_contaminants)
     checkmate::assertFlag(rename_columns)
