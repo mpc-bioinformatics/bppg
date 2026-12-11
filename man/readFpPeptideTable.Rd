@@ -32,9 +32,11 @@ If \code{TRUE}, zeros are converted to NAs.}
 If \code{TRUE}, rows with only NAs are
 removed.}
 
-\item{further_columns_to_keep}{\strong{vector} \cr
-Indices of additional columns to keep,
-except peptide sequence and intensities}
+\item{further_columns_to_keep}{\strong{character or integer} \cr
+Names of additional columns to keep,
+except peptide sequence and intensities.
+Indices can also be used but are not
+recommended.}
 }
 \value{
 A SummarizedExperiment with intensities, sequences, and optional data

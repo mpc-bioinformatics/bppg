@@ -49,9 +49,11 @@
 #' @param remove_empty_rows         \strong{logical} \cr
 #'                                  If \code{TRUE}, rows with only NAs are
 #'                                  removed.
-#' @param further_columns_to_keep   \strong{vector} \cr
-#'                                  Indices of additional columns to keep,
-#'                                  except peptide sequence and intensities
+#' @param further_columns_to_keep   \strong{character or integer} \cr
+#'                                  Names of additional columns to keep,
+#'                                  except peptide sequence and intensities. 
+#'                                  Indices can also be used but are not 
+#'                                  recommended.
 #' 
 #' @return A SummarizedExperiment with intensities, sequences, and optional data
 #'         for the rowData dataframe.
@@ -74,7 +76,6 @@ readFpPeptideTable <- function(path, group = NULL,
     checkmate::assertFlag(rename_columns)
     checkmate::assertFlag(zeroToNA)
     checkmate::assertFlag(remove_empty_rows)
-    checkmate::assertVector(further_columns_to_keep, null.ok = TRUE)
 
     D <- utils::read.table(path, sep = "\t", header = TRUE)
     rownames(D) <- D$Peptide.Sequence
@@ -99,6 +100,9 @@ readFpPeptideTable <- function(path, group = NULL,
     if (is.null(further_columns_to_keep)) {
         rowDF <- data.frame(Sequence = D$Peptide.Sequence)
     } else {
+        checkmate::assert(checkmate::checkNames(further_columns_to_keep, 
+            subset.of = colnames(D)), checkmate::checkSubset(
+                further_columns_to_keep, seq_along(colnames(D))))
         further_columns <- D[, further_columns_to_keep, drop = FALSE]
         colnames(further_columns) <- further_columns_to_keep
         rowDF <- data.frame(Sequence = D$Peptide.Sequence, further_columns)
@@ -132,9 +136,11 @@ readFpPeptideTable <- function(path, group = NULL,
 #' @param remove_empty_rows         \strong{logical} \cr
 #'                                  If \code{TRUE}, rows with only NAs are
 #'                                  removed.
-#' @param further_columns_to_keep   \strong{integer vector} \cr
-#'                                  Indices of additional columns to keep,
-#'                                  except peptide sequence and intensities
+#' @param further_columns_to_keep   \strong{character or integer} \cr
+#'                                  Names of additional columns to keep,
+#'                                  except peptide sequence and intensities. 
+#'                                  Indices can also be used but are not 
+#'                                  recommended.
 #' @param verbose                   \strong{logical} \cr
 #'                                  If \code{TRUE}, additional information on
 #'                                  the data extraction is
@@ -164,7 +170,6 @@ readMqPeptideTable <- function(path, group = NULL, LFQ = FALSE,
     checkmate::assertFlag(rename_columns)
     checkmate::assertFlag(zeroToNA)
     checkmate::assertFlag(remove_empty_rows)
-    checkmate::assertVector(further_columns_to_keep, null.ok = TRUE)
     checkmate::assertFlag(verbose)
 
     D <- utils::read.table(path, sep = "\t", header = TRUE)
@@ -211,6 +216,9 @@ readMqPeptideTable <- function(path, group = NULL, LFQ = FALSE,
     if (is.null(further_columns_to_keep)) {
         rowDF <- data.frame(Sequence = D$Sequence)
     } else {
+        checkmate::assert(checkmate::checkNames(further_columns_to_keep, 
+            subset.of = colnames(D)), checkmate::checkSubset(
+                further_columns_to_keep, seq_along(colnames(D))))   
         further_columns <- D[, further_columns_to_keep, drop = FALSE]
         colnames(further_columns) <- further_columns_to_keep
         rowDF <- data.frame(Sequence = D$Sequence, further_columns)
