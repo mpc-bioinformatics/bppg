@@ -63,7 +63,8 @@
 #' file <- system.file("extdata", "peptides_FP_filtered.tsv", package = "bppg")
 #' D1 <- bppg::readFpPeptideTable(file)
 #' 
-#' @importFrom checkmate assertFileExists assertFlag assertVector
+#' @importFrom checkmate assert assertFileExists assertFactor assertFlag 
+#' @importFrom checkmate checkNames checkSubset
 #' @importFrom utils read.table
 #' @importFrom SummarizedExperiment SummarizedExperiment
 
@@ -153,7 +154,8 @@ readFpPeptideTable <- function(path, group = NULL,
 #' file <- system.file("extdata", "peptides_filtered.txt", package = "bppg")
 #' D <- readMqPeptideTable(path = file, LFQ = TRUE, remove_contaminants = FALSE)
 #'
-#' @importFrom checkmate assertFileExists assertFlag assertVector
+#' @importFrom checkmate assert assertFileExists assertFactor assertFlag 
+#' @importFrom checkmate checkNames checkSubset
 #' @importFrom utils read.table
 #' @importFrom SummarizedExperiment SummarizedExperiment
 

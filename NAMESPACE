@@ -26,6 +26,7 @@ importFrom(SummarizedExperiment,
   rowData
 )
 importFrom(checkmate,
+  assert,
   assertCharacter,
   assertClass,
   assertDataFrame,
@@ -36,12 +37,17 @@ importFrom(checkmate,
   assertIntegerish,
   assertList,
   assertMatrix,
+  assertNames,
   assertNumber,
   assertNumeric,
   assertPathForOutput,
   assertTRUE,
   assertVector,
-  assert_character
+  checkClass,
+  checkFactor,
+  checkList,
+  checkNames,
+  checkSubset
 )
 importFrom(ggplot2,
   aes,
@@ -81,10 +87,7 @@ importFrom(igraph,
   simplify,
   vertex_attr
 )
-importFrom(limma,
-  normalizeBetweenArrays,
-  strsplit2
-)
+importFrom(limma,normalizeBetweenArrays)
 importFrom(openxlsx,
   addWorksheet,
   createWorkbook,
@@ -97,12 +100,14 @@ importFrom(pbapply,
   pbmapply,
   pboptions
 )
+importFrom(robustbase,rowMedians)
 importFrom(stats,
   aggregate,
   na.omit
 )
 importFrom(stringr,str_replace)
 importFrom(utils,
+  combn,
   read.table,
   write.table
 )

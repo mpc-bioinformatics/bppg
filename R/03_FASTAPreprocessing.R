@@ -201,7 +201,7 @@
 #' fasta <- Biostrings::readAAStringSet(file)   
 #' res <- digestFASTA(fasta)
 #'
-#' @importFrom checkmate assertFlag assertInt assertList
+#' @importFrom checkmate assertFlag assertInt assertList checkClass checkList
 #' @importFrom pbapply pblapply pboptions
 #'
 digestFASTA <- function(fasta,
@@ -211,7 +211,7 @@ digestFASTA <- function(fasta,
     protOrigin = NULL,
     verbose = FALSE,
     ...)  {
-    checkmate::assert(checkmate::check_class(fasta, "AAStringSet"),
+    checkmate::assert(checkmate::checkClass(fasta, "AAStringSet"),
         checkmate::checkList(fasta))
     checkmate::assertInt(missed_cleavages, lower = 0)
     checkmate::assertInt(min_aa, lower = 0, upper = max_aa - 1)

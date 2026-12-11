@@ -110,8 +110,8 @@
     # reset attributes
     igraph::V(gColl)$type <- vapply(igraph::V(gColl)$type, "[", 1,
         FUN.VALUE = logical(1))
-    igraph::V(gColl)$name <- vapply(igraph::V(gColl)$name, paste, collapse=";",
-        FUN.VALUE = character(1))
+    igraph::V(gColl)$name <- vapply(igraph::V(gColl)$name, paste, 
+        collapse=";", FUN.VALUE = character(1))
     # this is not ordered - > same ratio order
 
 
@@ -132,7 +132,6 @@
                     function(x) { paste(unique(x), collapse = ";")
                     }, FUN.VALUE = character(1))
         }
-        # igraph::V(gColl)$protOrigin[!igraph::V(gColl)$type] <- NA
         igraph::V(gColl)$protOrigin <- vapply(igraph::V(gColl)$protOrigin, "[",
         1, FUN.VALUE = character(1))
     }
@@ -258,6 +257,11 @@ generateGraphsFromEdgelist <- function(edgelist,
 #' exp_peptide_ratios <- calculatePeptideRatios(dAgg)
 #'
 #' res <- generateQuantGraphs(exp_peptide_ratios, edgelist)
+#' 
+#' @importFrom checkmate assertCharacter assertClass assertDataFrame assertFlag
+#' @importFrom checkmate assertMatrix assertPathForOutput
+#' @importFrom SummarizedExperiment assays rowData
+#' @importFrom openxlsx write.xlsx
 
 
 generateQuantGraphs <- function(exp_peptide_ratios,

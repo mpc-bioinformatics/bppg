@@ -507,7 +507,7 @@
 #' @importFrom checkmate assertClass assertFlag assertIntegerish assertList
 #' @importFrom checkmate assertNumeric assertTRUE
 #' @importFrom igraph is_bipartite V
-#' @importFrom  pbapply pbmapply pboptions
+#' @importFrom pbapply pbmapply pboptions
 iterateOverCi <- function(G,
     gridStart = 0,
     gridStop = 1,
@@ -661,6 +661,11 @@ iterateOverCi <- function(G,
 #' # small example with a small grid size
 #' res <- iterateOverCi(G, gridSize = 100)
 #' automatedAnalysisIteratedCi(G, res)
+#' 
+#' @importFrom checkmate assertClass assertDataFrame assertFlag assertNumeric
+#' @importFrom igraph V
+#' @importFrom SummarizedExperiment SummarizedExperiment
+#' 
 automatedAnalysisIteratedCi <- function(G,
                                         res,
                                         use_results_from_other_proteins = TRUE,
