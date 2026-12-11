@@ -21,7 +21,9 @@
 #' file <- system.file("extdata", "resultsList.rds", package = "bppg")
 #' resultList <- readRDS(file)
 #' SE <- combineComparisons(resultList)
-#'
+#' 
+#' @importFrom checkmate assertClass assertList
+#' @importFrom SummarizedExperiment assay rowData
 combineComparisons <- function(compResultList) {
     checkmate::assertList(compResultList)
     checkmate::assertClass(compResultList[[1]], "SummarizedExperiment")
@@ -96,6 +98,7 @@ combineComparisons <- function(compResultList) {
 #' TMP <- tempdir()
 #' exportSE(SE, file.path(TMP,"results.xlsx"))
 #'
+#' @importFrom checkmate assertClass assertPathForOutput
 #' @importFrom openxlsx addWorksheet createWorkbook saveWorkbook writeData
 #' @importFrom SummarizedExperiment assay assayNames
 exportSE <- function(SE, file) {

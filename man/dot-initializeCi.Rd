@@ -36,3 +36,4 @@ bppg:::.initializeCi(fixedCi = NULL, m = 3)
 # with fixed Ci -> fixes these and equal weight for the others
 bppg:::.initializeCi(fixedCi = c(NA, 0.8, NA), m = 3)
 }
+\keyword{internal}

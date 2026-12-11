@@ -18,7 +18,7 @@
 #'                ratio is NA, if value for X or Y is NA
 #'
 #' @return The fold changes (Y/X).
-#'
+#' @keywords internal
 #'
 #' @examples
 #' D <- data.frame(s1 = c(1,4), s2 = c(2,5), s3 = c(3,6))
@@ -71,9 +71,10 @@
 #' group <- factor(rep(1:9, each = 3))
 #' aggregateReplicates(D_norm, group = group)
 #'
-#' @importFrom checkmate assertCharacter assertClass assertMatrix
-#' @importFrom checkmate assertFactor assertNumber
+#' @importFrom checkmate assertCharacter assertClass assertMatrix assertNames
+#' @importFrom checkmate assertFactor assertNumber checkFactor
 #' @importFrom SummarizedExperiment assays colData rowData SummarizedExperiment
+#' @importFrom robustbase rowMedians
 
 aggregateReplicates <- function(D,
     group = NULL,
@@ -143,6 +144,7 @@ aggregateReplicates <- function(D,
 #'
 #' @importFrom checkmate assertClass assertMatrix assertVector
 #' @importFrom SummarizedExperiment assays colData rowData SummarizedExperiment
+#' @importFrom utils combn
 
 calculatePeptideRatios <- function(D, group_levels = NULL) {
     checkmate::assertClass(D, "SummarizedExperiment")
@@ -206,15 +208,15 @@ calculatePeptideRatios <- function(D, group_levels = NULL) {
 #' @importFrom SummarizedExperiment SummarizedExperiment
 #' @importFrom limma normalizeBetweenArrays
 #' @importFrom vsn vsn2
-#' @importFrom checkmate assertClass assert_character
+#' @importFrom checkmate assertClass assertCharacter assertNumber
 
 normalizePeptideIntensities <- function(D, method = "loess", lts.quantile = 0.8,
     log_base = 2) {
     checkmate::assertClass(D, "SummarizedExperiment")
-    checkmate::assert_character(method, 
+    checkmate::assertCharacter(method, 
         pattern = "nonorm|median|loess|quantile|lts")
-    checkmate::assert_number(lts.quantile, lower = 0, upper = 1)
-    checkmate::assert_number(log_base, lower = 0)
+    checkmate::assertNumber(lts.quantile, lower = 0, upper = 1)
+    checkmate::assertNumber(log_base, lower = 0)
 
     DATA <- SummarizedExperiment::assays(D)$intensities
     if (method %in% c("loess", "quantile", "median")) {

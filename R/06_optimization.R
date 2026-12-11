@@ -32,6 +32,7 @@
 #' \item{res_equ}{vector of error terms for each peptide}
 #' \item{res_squ_err}{sum of squared error terms}
 #' \item{W}{internal weight matrix}
+#' @keywords internal
 #'
 #' @examples
 #' Ri <- c(0.5, 1.3)
@@ -76,6 +77,8 @@
 #'              Contains the protein weights (estimated, sum up to 1)
 #' @return      \strong{data.frame} \cr
 #'              combined information in one data.frame.
+#' @keywords internal
+#' 
 .trackingDataFrame <- function(i, RES, RiLog, Ci){
     track_colnames <- c("iter", "squ_err",
         paste0("RLog", seq_along(RiLog)), paste0("C", seq_along(Ci)))
@@ -104,6 +107,7 @@
 #'
 #' @returns Ci_start: vector with initial start values for Ci for the
 #'                    optimization step
+#' @keywords internal
 #'
 #' @examples
 #' # without fixed Ci -> equal starting weights
@@ -151,6 +155,7 @@
 #'
 #' @returns RiLog_start: vector with inital start values for Ri for the
 #'                    optimization step (log2-scale)
+#' @keywords internal
 #'
 #' @examples
 #' M <- matrix(c(1, 1, 1, 0, 1, 1), ncol = 2, byrow = FALSE)
@@ -192,6 +197,7 @@
 #' \item{eqfun}{function for calculating equality constraints}
 #' \item{eqB}{vector of equality bounds for the variables}
 #' \item{LB}{lower bound for the variables}
+#' @keywords internal
 #'
 #' @details
 #' x is a vector containing first the RiLog values and then the Ci values
@@ -243,6 +249,7 @@
 #'                    Contains the measured peptide ratios (log2-scale).
 #'
 #' @returns objective function that will be minimized
+#' @keywords internal
 #'
 #' @details
 #' The objective function is the sum of squared error terms calculated in
@@ -316,7 +323,8 @@
 #'  algorithm to converge or stop (see also \code{\link[Rsolnp]{solnp}})}
 #' \item{convergence}{Indicates whether the solver has converged (0) or
 #' not (1 or 2) (see also \code{\link[Rsolnp]{solnp}})}
-#'
+#' @keywords internal
+#' 
 #' @examples
 #' file <- system.file("extdata", "quantGraphs.rds", package = "bppg")
 #' graphs <- readRDS(file)
@@ -414,6 +422,8 @@
 #' \item{grid}{gridpoint}
 #' \item{res_Ri_Ci}{multiple values: estimated RiLog and Ci values}
 #' \item{error}{error term}
+#' @keywords internal
+#' 
 .calcResultGridpoint <- function(j, gridpoint, cnames, G, n, verbose, ...) {
     Ci_tmp <- rep(NA, n)
     Ci_tmp[j] <- gridpoint
@@ -497,7 +507,7 @@
 #' @importFrom checkmate assertClass assertFlag assertIntegerish assertList
 #' @importFrom checkmate assertNumeric assertTRUE
 #' @importFrom igraph is_bipartite V
-#' @importFrom  pbapply pbmapply pboptions
+#' @importFrom pbapply pbmapply pboptions
 iterateOverCi <- function(G,
     gridStart = 0,
     gridStop = 1,
@@ -564,6 +574,7 @@ iterateOverCi <- function(G,
 #'
 #' @returns Vector with minimal error, estimate for Ri (single value
 #' or min/max), estimate for Ci (single value or min/max).
+#' @keywords internal
 #'
 .analyseResultSingleProt <- function(protNr, resProt,
     error_tol = 1e-10, ratioLog_tol = 1e-6) {
@@ -650,6 +661,11 @@ iterateOverCi <- function(G,
 #' # small example with a small grid size
 #' res <- iterateOverCi(G, gridSize = 100)
 #' automatedAnalysisIteratedCi(G, res)
+#' 
+#' @importFrom checkmate assertClass assertDataFrame assertFlag assertNumeric
+#' @importFrom igraph V
+#' @importFrom SummarizedExperiment SummarizedExperiment
+#' 
 automatedAnalysisIteratedCi <- function(G,
                                         res,
                                         use_results_from_other_proteins = TRUE,
@@ -692,7 +708,7 @@ automatedAnalysisIteratedCi <- function(G,
         res <- res[-ind_error_NA, ]
         if (verbose) {
             message(length(ind_error_NA),
-                "grid points with NA or NaN error term were removed.")
+                " grid points with NA or NaN objective value were removed.")
         } # BiocCheck note for "error" in message
     }
 

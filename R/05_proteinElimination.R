@@ -56,7 +56,7 @@
 #'
 #' @seealso [bppg::.minimizeSquaredError()]
 #'
-#' @examples ## TODO
+#' @examples
 #' file <- system.file("extdata", "quantGraphs.rds", package = "bppg")
 #' graphs <- readRDS(file)
 #' G <- graphs[[1]][[4]]

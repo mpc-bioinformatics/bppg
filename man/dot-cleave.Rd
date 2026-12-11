@@ -30,3 +30,4 @@ Cleavage of a single protein sequence.
 \seealso{
 \code{\link[=.digest2]{.digest2()}}, \code{\link[=digestFASTA]{digestFASTA()}}
 }
+\keyword{internal}

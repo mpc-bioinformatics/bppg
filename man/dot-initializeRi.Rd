@@ -31,3 +31,4 @@ rjLog <- log2(c(0.6, 1.2, 1.5))
 bppg:::.initializeRi(M, rjLog)
 
 }
+\keyword{internal}

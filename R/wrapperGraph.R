@@ -75,10 +75,9 @@ generateGraphsFromFASTA <- function(fasta,
 
 #' Generate graphs from quantitative peptide-level data
 #'
-#' @param D                   \strong{data.frame} \cr
-#'                            A data set with peptide sequence as first
-#'                            column and peptide intensities in subsequent
-#'                            columns, e.g. created with
+#' @param D                   \strong{SummarizedExperiment} \cr
+#'                            SummarizedExperiment dataset containing peptide
+#'                            intensities, e.g. created with
 #'                            [bppg::readMqPeptideTable()].
 #' @param fasta               \strong{list of vector of characters} \cr
 #'                            A fasta file used for identification of
@@ -173,13 +172,13 @@ generateGraphsFromQuantData <- function(D,
 
     if (!is.null(outpath)) {
         checkmate::assertPathForOutput(outpath, overwrite = TRUE)
-        openxlsx::write.xlsx(edgelist, file = file.path(outpath,
-                paste0("edgelist_fasta_", suffix, ".xlsx")),
+        openxlsx::write.xlsx(edgelist, file = file.path(outpath, paste0(
+                "edgelist_fasta_", suffix, ".xlsx")),
             overwrite = TRUE, keepNA = TRUE)
     }
 
     ## add normalization
-    D_norm <- bppg::normalizePeptideIntensities(D, method = norm_method)
+    D_norm <- normalizePeptideIntensities(D, method = norm_method)
 
     if (!is.null(outpath)) {
         openxlsx::write.xlsx(

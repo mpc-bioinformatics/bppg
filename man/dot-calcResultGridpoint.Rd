@@ -39,3 +39,4 @@ Vector with the following elements:
 \description{
 Calculate optimal solution for a single gridpoint
 }
+\keyword{internal}

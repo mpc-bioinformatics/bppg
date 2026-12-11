@@ -28,3 +28,4 @@ Calculate the geometric mean.
 data <- c(1,6,3.5)
 result <- bppg:::.geomMean(data, useprod = FALSE)
 }
+\keyword{internal}

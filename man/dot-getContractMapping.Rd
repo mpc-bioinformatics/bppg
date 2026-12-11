@@ -39,3 +39,4 @@ res <- bppg:::.getContractMapping(edgelist)
 For collapsing graphs: \cr
 \code{\link[=generateGraphsFromFASTA]{generateGraphsFromFASTA()}}, \code{\link[=generateQuantGraphs]{generateQuantGraphs()}}
 }
+\keyword{internal}
