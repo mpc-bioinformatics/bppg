@@ -23,10 +23,9 @@ generateGraphsFromQuantData(
 )
 }
 \arguments{
-\item{D}{\strong{data.frame} \cr
-A data set with peptide sequence as first
-column and peptide intensities in subsequent
-columns, e.g. created with
+\item{D}{\strong{SummarizedExperiment} \cr
+SummarizedExperiment dataset containing peptide
+intensities, e.g. created with
 \code{\link[=readMqPeptideTable]{readMqPeptideTable()}}.}
 
 \item{fasta}{\strong{list of vector of characters} \cr

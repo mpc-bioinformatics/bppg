@@ -75,10 +75,9 @@ generateGraphsFromFASTA <- function(fasta,
 
 #' Generate graphs from quantitative peptide-level data
 #'
-#' @param D                   \strong{data.frame} \cr
-#'                            A data set with peptide sequence as first
-#'                            column and peptide intensities in subsequent
-#'                            columns, e.g. created with
+#' @param D                   \strong{SummarizedExperiment} \cr
+#'                            SummarizedExperiment dataset containing peptide
+#'                            intensities, e.g. created with
 #'                            [bppg::readMqPeptideTable()].
 #' @param fasta               \strong{list of vector of characters} \cr
 #'                            A fasta file used for identification of
