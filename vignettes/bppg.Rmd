@@ -402,7 +402,9 @@ spectrometry data.
 on quantified peptides and PSMs.
 - `QFeatures` implements the QFeature object consisting of a 
 SummarizedExperiment and provides functionality for processing and adding meta 
-data.
+data. Which also can be used with `bppg`. However, only one SummarizedExperiment
+can be used at a time and assay names have to be adapted to `bppg`
+standard (`intensities` or `intensities_norm` for peptide quantities).
 
 # R session information
 
@@ -417,8 +419,8 @@ session_info()
 # Bibliography
 
 This vignette was generated using `r Biocpkg("BiocStyle")` 
-`r Citep(bib[["ole2025biocstyle"]])` with `r CRANpkg("knitr")` 
-`r Citep(bib[["xie2025knitr"]])` and `r CRANpkg("rmarkdown")` 
+`r Citep(bib[["ole2026biocstyle"]])` with `r CRANpkg("knitr")` 
+`r Citep(bib[["xie2026knitr"]])` and `r CRANpkg("rmarkdown")` 
 `r Citep(bib[["allaire2026rmarkdown"]])` running behind the scenes.
 
 Citations made with `r CRANpkg("RefManageR")` 
