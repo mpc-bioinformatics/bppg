@@ -1,11 +1,15 @@
-# bppg 
+# bppg
 
 # 0.99.2
-- replaced limma::strsplit2 with base strsplit.
-- in `normalizePeptideIntensities()` the normalized assay is added to the object given
+- Replaced limma::strsplit2 with base strsplit.
+- In `normalizePeptideIntensities()` the normalized assay is now added to the object given
 - `digestFASTA()` now supports `Biostrings::AAStringSet`
-- numerric assays are now saved in matrices
-- `generateGraphsFromQuantData()` now longer ignores the `colData(D)$group` information
+- Numeric assays are now saved as matrices
+- `generateGraphsFromQuantData()` now no longer ignores the `colData(D)$group` information
+- Added and updated assertion checks where they were missing or not helpful
+- Small update to vignette
+- Update to descriptions
+
 
 # 0.99.1
 Updated CITATION.
