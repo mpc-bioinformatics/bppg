@@ -402,9 +402,9 @@ spectrometry data.
 on quantified peptides and PSMs.
 - `QFeatures` implements the QFeature object consisting of a 
 SummarizedExperiment and provides functionality for processing and adding meta 
-data. Which also can be used with `bppg`. However, only one SummarizedExperiment
-can be used at a time and assay names have to be adapted to `bppg`
-standard (`intensities` or `intensities_norm` for peptide quantities).
+data. Which also can be used with `bppg`. However, only the SummarizedExperiment
+of peptide quantities can be used at a time and assay names have to be adapted 
+to `bppg` standard (`intensities` or `intensities_norm`).
 
 # R session information
 
