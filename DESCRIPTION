@@ -1,6 +1,7 @@
 Package: bppg
 Title: Bipartite peptide-protein graphs
-Version: 0.99.0
+Version: 0.99.2
+Date: 2026-08-12
 Authors@R: c(
     person("Karin", "Schork", , "karin.schork@rub.de", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0003-3756-4347")),
@@ -8,16 +9,26 @@ Authors@R: c(
            comment = c(ORCID = "0009-0004-1468-5984")),
     person("Katharina", "Neuhaus", , "katharina.neuhaus@rub.de", role = c("aut")), 
     person("Martin", "Eisenacher", , "martin.eisenacher@rub.de", role = c("aut", "fnd"), 
-    comment = c(ORCID = "0000-0003-2687-7444")))
-Description: Functionality to create and characterize bipartite graphs that 
-    show the relationship between peptides and proteins in bottom-up proteomics.
+    comment = c(ORCID = "0000-0003-2687-7444")),
+    person("Nathan", "Dodder", role = c("cph"), comment = "Author of adapted code from function OrgMassSpecR::Digest()"))
+Description: This package contains functionality to create and characterize 
+    bipartite graphs that model the relationship between peptides and proteins 
+    in bottom-up proteomics. With these graphs, protein ratios (fold change 
+    between two sample groups) are calculated from the respective measured
+    peptide ratios. The main aim is to make use of quantitative information
+    contained in shared peptides and making it possible to quantify proteins
+    without shared peptides. Further, the package offers
+    general analysis of peptide and protein  relationships using bipartite
+    graphs and visualization for these graphs.
 License: BSD_3_clause + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 biocViews: Proteomics, GraphAndNetwork, MassSpectrometry, MultipleComparison, Visualization
-Imports: 
+Imports:
     checkmate,
-    graphics,
+    ggplot2,
+    ggraph,
+    igraph (>= 2.0.0),
     limma,
     openxlsx,
     pbapply,
@@ -27,21 +38,18 @@ Imports:
     SummarizedExperiment, 
     vsn
 Suggests: 
-    covr,
-    rmarkdown,
-    testthat (>= 3.0.0),
-    tidySummarizedExperiment,
-    seqinr,
+    batchtools,
+    BiocGenerics,
     BiocStyle,
+    Biostrings,
     knitr,
-    pak, 
+    rmarkdown,
     RefManageR, 
-    sessioninfo
+    seqinr,
+    sessioninfo,
+    testthat (>= 3.0.0)
 Config/testthat/edition: 3
 VignetteBuilder: knitr
-Depends: 
-    igraph (>= 2.0.0)
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.2
 URL: https://github.com/mpc-bioinformatics/bppg
 BugReports: https://github.com/mpc-bioinformatics/bppg/issues
-

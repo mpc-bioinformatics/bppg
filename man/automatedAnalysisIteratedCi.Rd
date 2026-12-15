@@ -61,6 +61,7 @@ G <- graphs$"1_2"[[2]]
 # small example with a small grid size
 res <- iterateOverCi(G, gridSize = 100)
 automatedAnalysisIteratedCi(G, res)
+
 }
 \seealso{
 \code{\link[=iterateOverCi]{iterateOverCi()}}, \code{\link[=.minimizeSquaredError]{.minimizeSquaredError()}}

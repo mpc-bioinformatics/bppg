@@ -33,3 +33,4 @@ or min/max), estimate for Ci (single value or min/max).
 \description{
 Analyse results for a single protein
 }
+\keyword{internal}

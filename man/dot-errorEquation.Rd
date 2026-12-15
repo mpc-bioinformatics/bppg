@@ -37,3 +37,4 @@ M <- matrix(c(1, 0, 1, 1), nrow = 2, byrow = TRUE)
 rj <- c(0.6, 1.2)
 bppg:::.errorEquation(Ri, Ci, M, rj)
 }
+\keyword{internal}

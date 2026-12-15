@@ -27,3 +27,4 @@ Contains the protein weights (estimated, sum up to 1)}
 \description{
 Funktion to format Tracking information into a dataframe with columnnames.
 }
+\keyword{internal}

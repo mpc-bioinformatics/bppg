@@ -29,3 +29,4 @@ Graph with updated names
 \description{
 Set names for plotting with plotBipartiteGraph.
 }
+\keyword{internal}

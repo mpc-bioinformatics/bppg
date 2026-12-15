@@ -56,7 +56,7 @@
 #'
 #' @seealso [bppg::.minimizeSquaredError()]
 #'
-#' @examples ## TODO
+#' @examples
 #' file <- system.file("extdata", "quantGraphs.rds", package = "bppg")
 #' graphs <- readRDS(file)
 #' G <- graphs[[1]][[4]]
@@ -66,7 +66,8 @@
 #' # Only 3 protein nodes are kept after protein elimination.
 #' # The error term only increases slightly.
 #'
-#' @importFrom checkmate assertClass assertDataFrame assertList assertNumeric checkTRUE
+#' @importFrom checkmate assertClass assertDataFrame assertList assertNumeric
+#' @importFrom checkmate assertTRUE
 #' @importFrom igraph decompose delete_vertices is_bipartite V
 
 
@@ -78,7 +79,7 @@ proteinElimination <- function(G,
     protsOriginIDs  = NULL,
     res_best = NULL) {
     checkmate::assertClass(G, classes = c("igraph"))
-    checkmate::checkTRUE(igraph::is_bipartite(G))
+    checkmate::assertTRUE(igraph::is_bipartite(G))
     checkmate::assertNumeric(threshold)
     checkmate::assertList(control)
     checkmate::assertNumeric(min_error_ref, null.ok = TRUE)
@@ -86,7 +87,6 @@ proteinElimination <- function(G,
     checkmate::assertClass(protsOriginIDs , classes = "igraph.vs",
         null.ok = TRUE)
     checkmate::assertList(res_best, null.ok = TRUE)
-
 
     G <- .addUniquenessAttributes(G)
     nr_unique_peptides <- igraph::V(G)$nr_unique_peptides[igraph::V(G)$type]

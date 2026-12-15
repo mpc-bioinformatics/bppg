@@ -18,7 +18,7 @@
 #'                ratio is NA, if value for X or Y is NA
 #'
 #' @return The fold changes (Y/X).
-#'
+#' @keywords internal
 #'
 #' @examples
 #' D <- data.frame(s1 = c(1,4), s2 = c(2,5), s3 = c(3,6))
@@ -68,12 +68,16 @@
 #' @examples
 #' file <- system.file("extdata", "peptides_filtered.txt", package = "bppg")
 #' group <- factor(rep(1:9, each = 3))
-#' D <- readMqPeptideTable(path = file, group = group, LFQ = TRUE, remove_contaminants = FALSE)
+#' D <- readMqPeptideTable(path = file, group = group, LFQ = TRUE,
+#'     remove_contaminants = FALSE)
 #' D_norm <- bppg::normalizePeptideIntensities(D)
-#' aggregateReplicates(D_norm)
+#' group <- factor(rep(1:9, each = 3))
+#' aggregateReplicates(D_norm, group = group)
 #'
-#' @importFrom checkmate assertCharacter assertClass assertDataFrame assertFactor assertNumber
+#' @importFrom checkmate assertCharacter assertClass assertMatrix assertNames
+#' @importFrom checkmate assertFactor assertNumber checkFactor
 #' @importFrom SummarizedExperiment assays colData rowData SummarizedExperiment
+#' @importFrom robustbase rowMedians
 
 aggregateReplicates <- function(D, 
     group = NULL,
@@ -83,9 +87,11 @@ aggregateReplicates <- function(D,
     imp_method = NULL,
     ...) {
     checkmate::assertClass(D, "SummarizedExperiment")
-    checkmate::assertDataFrame(SummarizedExperiment::assays(D)$intensities_norm,
+    checkmate::assertNames(names(SummarizedExperiment::assays(D)), 
+        must.include = "intensities_norm")
+    checkmate::assertMatrix(SummarizedExperiment::assays(D)$intensities_norm,
         all.missing=FALSE)
-    checkmate::assertFactor(group, null.ok = TRUE)
+    checkmate::assert(checkmate::checkFactor(SummarizedExperiment::colData(D)$group), checkmate::checkFactor(group))
     checkmate::assertNumber(missing.limit, lower = 0, upper = 1)
     checkmate::assertCharacter(method, pattern = "mean|sum|median")
     checkmate::assertCharacter(seq_col)
@@ -96,7 +102,7 @@ aggregateReplicates <- function(D,
     intensities <- SummarizedExperiment::assays(D)$intensities_norm
 
     if (is.null(group)) {
-        group <- factor(SummarizedExperiment::colData(D)$group)
+        group <- SummarizedExperiment::colData(D)$group
     }
 
     FUN <- switch(method,
@@ -132,7 +138,6 @@ aggregateReplicates <- function(D,
         X_tmp <- as.matrix(X_tmp)
 
         res_tmp <- FUN(X_tmp, na.rm = TRUE)
-
         if(is.null(imp_method)){
             res_tmp[mask_impute[, i]] <- NA
         }
@@ -149,7 +154,6 @@ aggregateReplicates <- function(D,
         return(res_tmp)
     }, FUN.VALUE = numeric(length(id)), mask_impute)
 
-    res <- as.data.frame(res)
     colnames(res) <- levels(group)
     rownames(res) <- id
 
@@ -159,7 +163,7 @@ aggregateReplicates <- function(D,
         rownames(mask_impute) <- id
         all_imputed <- apply(mask_impute, 1, all)
         res <- SummarizedExperiment::SummarizedExperiment(
-            assays = list(intensities = res, maskImputation = mask_impute),
+            assays = list(intensities = as.matrix(res), maskImputation = as.matrix(mask_impute)),
             colData = data.frame(group = colnames(res)),
             rowData = SummarizedExperiment::rowData(D),
             metadata = list(imputed = TRUE))
@@ -190,17 +194,19 @@ aggregateReplicates <- function(D,
 #' @examples
 #' file <- system.file("extdata", "peptides_filtered.txt", package = "bppg")
 #' group <- factor(rep(1:9, each = 3))
-#' D <- readMqPeptideTable(path = file, group = group, LFQ = TRUE, remove_contaminants = FALSE)
+#' D <- readMqPeptideTable(path = file, group = group, LFQ = TRUE,
+#'     remove_contaminants = FALSE)
 #' D_norm <- bppg::normalizePeptideIntensities(D)
 #' dAgg <- aggregateReplicates(D_norm)
 #' calculatePeptideRatios(dAgg)
 #'
-#' @importFrom checkmate assertClass assertDataFrame assertVector
+#' @importFrom checkmate assertClass assertMatrix assertVector
 #' @importFrom SummarizedExperiment assays colData rowData SummarizedExperiment
+#' @importFrom utils combn
 
 calculatePeptideRatios <- function(D, group_levels = NULL) {
     checkmate::assertClass(D, "SummarizedExperiment")
-    checkmate::assertDataFrame(SummarizedExperiment::assays(
+    checkmate::assertMatrix(SummarizedExperiment::assays(
         D)$intensities, all.missing=FALSE)
     checkmate::assert_logical(S4Vectors::metadata(D)$imputed)
     checkmate::assertVector(group_levels, unique = TRUE, null.ok = TRUE)
@@ -219,7 +225,7 @@ calculatePeptideRatios <- function(D, group_levels = NULL) {
              Y = groupCombinations[2, i]))
     }, numeric(nrow(aggr_intensities)))
 
-    peptide_log_ratios <- data.frame(peptide_log_ratios)
+    # peptide_log_ratios <- data.frame(peptide_log_ratios)
     colnames(peptide_log_ratios) <- paste0("logRatio_", groupCombinations[1, ],
         "_", groupCombinations[2, ])
     rownames(peptide_log_ratios) <- rownames(aggr_intensities)
@@ -277,16 +283,21 @@ calculatePeptideRatios <- function(D, group_levels = NULL) {
 #' D <- readMqPeptideTable(path = file, LFQ = TRUE, remove_contaminants = FALSE)
 #' D_norm <- normalizePeptideIntensities(D, method = "loess")
 #'
-#' @importFrom SummarizedExperiment assays colData rowData SummarizedExperiment
+#' @importFrom SummarizedExperiment assay assays colData rowData 
+#' @importFrom SummarizedExperiment SummarizedExperiment
 #' @importFrom limma normalizeBetweenArrays
 #' @importFrom vsn vsn2
+#' @importFrom checkmate assertClass assertCharacter assertNumber
 
 normalizePeptideIntensities <- function(D, method = "loess", lts.quantile = 0.8,
-                                        log_base = 2) {
+    log_base = 2) {
+    checkmate::assertClass(D, "SummarizedExperiment")
+    checkmate::assertCharacter(method, 
+        pattern = "nonorm|median|loess|quantile|lts")
+    checkmate::assertNumber(lts.quantile, lower = 0, upper = 1)
+    checkmate::assertNumber(log_base, lower = 0)
 
     DATA <- SummarizedExperiment::assays(D)$intensities
-
-
     if (method %in% c("loess", "quantile", "median")) {
 
         log_DATA <- log(DATA, base = log_base)
@@ -294,12 +305,11 @@ normalizePeptideIntensities <- function(D, method = "loess", lts.quantile = 0.8,
         fun <- limma::normalizeBetweenArrays
         args <- switch(method,
             "loess" = list(object = log_DATA, method = "cyclicloess",
-                adaptive.span = FALSE),
+                adaptive.span = TRUE),
             "quantile" = list(object = log_DATA, method = "quantile"),
             "median" = list(object = log_DATA, method = "scale"))
 
         DATA_norm <- do.call(fun, args)
-        DATA_norm <- as.data.frame(DATA_norm)
         DATA_norm <- log_base^DATA_norm # re-transform
     }
 
@@ -309,17 +319,13 @@ normalizePeptideIntensities <- function(D, method = "loess", lts.quantile = 0.8,
         DATA_norm <- vsn::vsn2(as.matrix(DATA), lts.quantile = lts.quantile,
             verbose = FALSE)
         DATA_norm <- DATA_norm@hx
-        DATA_norm <- as.data.frame(DATA_norm)
         DATA_norm <- log_base^DATA_norm # re-transform
     }
 
     if (method == "nonorm") {
         DATA_norm <- DATA
     }
-    res <- SummarizedExperiment::SummarizedExperiment(
-        assays = list(intensities_norm = DATA_norm),
-        colData = SummarizedExperiment::colData(D),
-        rowData = SummarizedExperiment::rowData(D))
-    return(res)
+    SummarizedExperiment::assay(D, "intensities_norm") <- DATA_norm
+    return(D)
 }
 
