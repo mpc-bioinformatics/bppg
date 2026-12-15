@@ -2,7 +2,9 @@
 % Please edit documentation in R/03_FASTAPreprocessing.R
 \name{.digest2}
 \alias{.digest2}
-\title{Digestion of a single protein sequence.}
+\title{Digestion of a single protein sequence.
+This was adapted from
+OrgMassSpecR::Digest() by Nathan Dodder.}
 \usage{
 .digest2(
   sequence,
@@ -36,6 +38,8 @@ A vector of peptides.
 }
 \description{
 Digestion of a single protein sequence.
+This was adapted from
+OrgMassSpecR::Digest() by Nathan Dodder.
 }
 \examples{
 library(Biostrings)
