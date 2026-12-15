@@ -51,10 +51,10 @@ Generate graphs from peptide ratio table, using an edgelist calculated
 on the fasta file.
 }
 \examples{
-library(seqinr)
+library(Biostrings)
 file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta",
      package = "bppg")
-fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+fasta <- Biostrings::readAAStringSet(file)
 edgelist <- digestFASTA(fasta)
 
 file <- system.file("extdata", "peptides_filtered.txt", package = "bppg")
@@ -66,6 +66,7 @@ dAgg <- aggregateReplicates(D_norm)
 exp_peptide_ratios <- calculatePeptideRatios(dAgg)
 
 res <- generateQuantGraphs(exp_peptide_ratios, edgelist)
+
 }
 \seealso{
 \code{\link[=digestFASTA]{digestFASTA()}}

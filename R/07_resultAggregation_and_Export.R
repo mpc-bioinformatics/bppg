@@ -21,9 +21,12 @@
 #' file <- system.file("extdata", "resultsList.rds", package = "bppg")
 #' resultList <- readRDS(file)
 #' SE <- combineComparisons(resultList)
-#'
+#' 
+#' @importFrom checkmate assertClass assertList
+#' @importFrom SummarizedExperiment assay rowData
 combineComparisons <- function(compResultList) {
-
+    checkmate::assertList(compResultList)
+    checkmate::assertClass(compResultList[[1]], "SummarizedExperiment")
     # get union of all row names and sort them
     if(!is.null(SummarizedExperiment::rowData(compResultList[[1]])$protOrigin)){
         all_origins <- do.call("rbind", lapply(compResultList, function(x) {
@@ -95,9 +98,12 @@ combineComparisons <- function(compResultList) {
 #' TMP <- tempdir()
 #' exportSE(SE, file.path(TMP,"results.xlsx"))
 #'
+#' @importFrom checkmate assertClass assertPathForOutput
 #' @importFrom openxlsx addWorksheet createWorkbook saveWorkbook writeData
 #' @importFrom SummarizedExperiment assay assayNames
 exportSE <- function(SE, file) {
+    checkmate::assertClass(SE, "SummarizedExperiment")
+    checkmate::assertPathForOutput(file, overwrite = TRUE)
 
     wb <- openxlsx::createWorkbook()
 

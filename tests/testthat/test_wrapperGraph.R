@@ -4,7 +4,7 @@ test_that("generate graphs from fasta",{
   on.exit(unlink(temp_dir, recursive = TRUE))
 
   file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta", package = "bppg")
-  fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+  fasta <- Biostrings::readAAStringSet(file)
 
   res <- bppg::generateGraphsFromFASTA(fasta = fasta,
                                        outpath = temp_dir)
@@ -30,10 +30,12 @@ test_that("test generateGraphsFromQuantData", {
 
     # Load intensity table
     file <- system.file("extdata", "peptides_filtered.txt", package = "bppg")
-    D <- readMqPeptideTable(file)
+    D <- bppg::readMqPeptideTable(file)
+    group <- factor(vapply(strsplit(colnames(D), "_", fixed = TRUE),
+        "[", character(1), 1))
 
     # Compute function
-    graphs <- bppg::generateGraphsFromQuantData(D = D,
+    graphs <- bppg::generateGraphsFromQuantData(D = D, group = group,
                                             fasta = fasta,
                                             outpath = paste0(temp_dir, "/"))
 

@@ -1,7 +1,7 @@
 ## TODO add test for new contracting functions
 test_that("test mapping for graph contraction", {
     file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta", package = "bppg")
-    fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+    fasta <- Biostrings::readAAStringSet(file)
     names(fasta) <- vapply(strsplit(names(fasta), "|", fixed = TRUE), "[", 
         character(1), 2)
     res <- digestFASTA(fasta)
@@ -44,12 +44,12 @@ test_that("generation of graphs from edgelist", {
 
 test_that("test generateQuantGraphs", {
     file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta", package = "bppg")
-    fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+    fasta <- Biostrings::readAAStringSet(file)
     edgelist <- digestFASTA(fasta)
 
     file <- system.file("extdata", "peptides_filtered.txt", package = "bppg")
     group <- factor(rep(1:9, each = 3))
-    D <- readMqPeptideTable(path = file, group = group, LFQ = TRUE, remove_contaminants = FALSE)
+    D <- bppg::readMqPeptideTable(path = file, group = group, LFQ = TRUE, remove_contaminants = FALSE)
     D_norm <- bppg::normalizePeptideIntensities(D)
     dAgg <- aggregateReplicates(D_norm)
     exp_peptide_ratios <- calculatePeptideRatios(dAgg)
@@ -87,7 +87,7 @@ test_that("test generateQuantGraphs", {
 
 test_that("test protOrigin", {
     file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta", package = "bppg")
-    fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+    fasta <- Biostrings::readAAStringSet(file)
     names(fasta) <- vapply(strsplit(names(fasta), "|", fixed = TRUE), "[", 
         character(1), 2)
     # fake ProtOrigin just for testing

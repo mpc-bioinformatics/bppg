@@ -100,7 +100,10 @@ test_that("plot a bipartite graph file existence", {
         output_path = file.path(temp_dir, "bipartitGraph4.png"),
         width = 10, height = 7, dpi = 300, device = "png")
 
-
+    # check is ggplot is returned
+    p1 <- plotBipartiteGraph(G_coll)
+    
+    expect_true(checkmate::checkClass(p1, "ggplot"))
 
     expect_true(file.exists(file.path(temp_dir, "bipartitGraph.png")))
     expect_true(file.exists(file.path(temp_dir, "bipartitGraph2.png")))

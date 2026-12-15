@@ -6,7 +6,7 @@
 #'
 #' @param fasta                   \strong{list of vector of chars} \cr
 #'                                A fasta file, already read into R by
-#'                                seqinr::read.fasta().
+#'                                [Biostrings::readAAStringSet()].
 #' @param collProtNodes           \strong{logical} \cr
 #'                                If \code{TRUE}, the protein nodes will
 #'                                be collapsed.
@@ -32,10 +32,10 @@
 #' @export
 #'
 #' @examples
-#' library(seqinr)
+#' library(Biostrings)
 #' file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta",
 #'      package = "bppg")
-#' fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+#' fasta <- Biostrings::readAAStringSet(file)
 #' graphs <- bppg::generateGraphsFromFASTA(fasta)
 #'
 #' @importFrom checkmate assertPathForOutput
@@ -75,15 +75,17 @@ generateGraphsFromFASTA <- function(fasta,
 
 #' Generate graphs from quantitative peptide-level data
 #'
-#' @param D                   \strong{data.frame} \cr
-#'                            A data set with peptide sequence as first
-#'                            column and peptide intensities in subsequent
-#'                            columns, e.g. created with
+#' @param D                   \strong{SummarizedExperiment} \cr
+#'                            SummarizedExperiment dataset containing peptide
+#'                            intensities, e.g. created with
 #'                            [bppg::readMqPeptideTable()].
 #' @param fasta               \strong{list of vector of characters} \cr
 #'                            A fasta file used for identification of
 #'                            peptides in already read into R by
-#'                            [seqinr::read.fasta()].
+#'                            [Biostrings::readAAStringSet()].
+#' @param group               \strong{character factor} \cr
+#'                            The groups per sample for aggregation, if not already
+#'                            in SummarizedExperiment::colData(D)$group.
 #' @param outpath             \strong{character} \cr
 #'                            The output path for the results.
 #' @param missed_cleavages    \strong{integer} \cr
@@ -123,14 +125,14 @@ generateGraphsFromFASTA <- function(fasta,
 #'         that comparison.
 #' @export
 #'
-#' @seealso [bppg::readMqPeptideTable()], [seqinr::read.fasta()],
+#' @seealso [bppg::readMqPeptideTable()], [Biostrings::readAAStringSet()],
 #'          [generateQuantGraphs()], [bppg::generateGraphsFromFASTA()]
 #'
 #' @examples
-#' library(seqinr)
+#' library(Biostrings)
 #' file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta",
 #'     package = "bppg")
-#' fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+#' fasta <- Biostrings::readAAStringSet(file)
 #'
 #' file <- system.file("extdata", "peptides_filtered.txt", package = "bppg")
 #' group <- factor(rep(1:9, each = 3))
@@ -144,6 +146,7 @@ generateGraphsFromFASTA <- function(fasta,
 
 generateGraphsFromQuantData <- function(D,
     fasta,
+    group = NULL,
     outpath = NULL,
     missed_cleavages = 2,
     min_aa = 6,
@@ -156,6 +159,11 @@ generateGraphsFromQuantData <- function(D,
     protOrigin = NULL,
     verbose = FALSE,
     ...) {
+    checkmate::assertClass(D, "SummarizedExperiment")
+    checkmate::assertMatrix(SummarizedExperiment::assays(D)$intensities,
+        all.missing=FALSE)
+    checkmate::assert(checkmate::check_class(fasta, "AAStringSet"),
+        checkmate::checkList(fasta))
 
     if (verbose) message("Digesting FASTA file...")
     edgelist <- digestFASTA(fasta, missed_cleavages = missed_cleavages,
@@ -164,30 +172,31 @@ generateGraphsFromQuantData <- function(D,
 
     if (!is.null(outpath)) {
         checkmate::assertPathForOutput(outpath, overwrite = TRUE)
-        openxlsx::write.xlsx(edgelist, file = paste0(outpath,
-                "edgelist_fasta_", suffix, ".xlsx"),
+        openxlsx::write.xlsx(edgelist, file = file.path(outpath, paste0(
+                "edgelist_fasta_", suffix, ".xlsx")),
             overwrite = TRUE, keepNA = TRUE)
     }
 
     ## add normalization
-    D_norm <- bppg::normalizePeptideIntensities(D, method = norm_method)
+    D_norm <- normalizePeptideIntensities(D, method = norm_method)
 
     if (!is.null(outpath)) {
         openxlsx::write.xlsx(
             SummarizedExperiment::assays(D_norm)$intensities_norm,
-            file = paste0(outpath, "peptides_", norm_method, "_", suffix,
-                ".xlsx"), overwrite = TRUE, keepNA = TRUE)
+            file = file.path(outpath, paste0("peptides_", norm_method, "_", suffix,
+                ".xlsx")), overwrite = TRUE, keepNA = TRUE)
     }
 
     ## aggregate replicates by calculating the mean
-    group <- factor(vapply(strsplit(colnames(D_norm), "_", fixed = TRUE),
-        "[", character(1), 1))
+    if (is.null(group)) {
+        group <- factor(SummarizedExperiment::colData(D)$group)
+    }
     D_aggr <- aggregateReplicates(D_norm, method = "mean", missing.limit = 0.4,
         group = group, seq_col = seq_column)
 
     if (!is.null(outpath)) {
         openxlsx::write.xlsx(SummarizedExperiment::assays(D_aggr)$intensities,
-            file = paste0(outpath, "aggr_peptides_", suffix, ".xlsx"),
+            file = file.path(outpath, paste0("aggr_peptides_", suffix, ".xlsx")),
             overwrite = TRUE, keepNA = TRUE)
     }
 
@@ -198,7 +207,7 @@ generateGraphsFromQuantData <- function(D,
     if (!is.null(outpath)) {
         openxlsx::write.xlsx(
             SummarizedExperiment::assays(peptide_ratios)$logRatios,
-            file = paste0(outpath,"peptide_ratios_", suffix, ".xlsx"),
+            file = file.path(outpath,paste0("peptide_ratios_", suffix, ".xlsx")),
             overwrite = TRUE, keepNA = TRUE)
     }
 

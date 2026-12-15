@@ -14,15 +14,16 @@
 #'
 #' @return A list with two dataframes, one for peptide and one for protein
 #'         signatures.
+#' @keywords internal
 #'
 #' @seealso For collapsing graphs: \cr
 #'          [generateGraphsFromFASTA()], [generateQuantGraphs()]
 #'
 #' @examples
-#' library(seqinr)
+#' library(Biostrings)
 #' file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta",
 #'      package = "bppg")
-#' fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+#' fasta <- Biostrings::readAAStringSet(file)
 #' edgelist <- digestFASTA(fasta)
 #' res <- bppg:::.getContractMapping(edgelist)
 #'
@@ -62,15 +63,16 @@
 #'                                 [.getContractMapping()].
 #'
 #' @return An edgelist with collapsed protein and/or peptide nodes.
+#' @keywords internal
 #'
 #' @seealso For graph collapsing: [.getContractMapping()] \cr
 #'          [generateGraphsFromEdgelist()]
 #'
 #' @examples
-#' library(seqinr)
+#' library(Biostrings)
 #' file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta",
 #'      package = "bppg")
-#' fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+#' fasta <- Biostrings::readAAStringSet(file)
 #' edgelist <- digestFASTA(fasta)
 #' vMapping <- bppg:::.getContractMapping(edgelist)
 #' G <- igraph::graph_from_edgelist(as.matrix(edgelist), directed = FALSE)
@@ -108,8 +110,8 @@
     # reset attributes
     igraph::V(gColl)$type <- vapply(igraph::V(gColl)$type, "[", 1,
         FUN.VALUE = logical(1))
-    igraph::V(gColl)$name <- vapply(igraph::V(gColl)$name, paste, collapse=";",
-        FUN.VALUE = character(1))
+    igraph::V(gColl)$name <- vapply(igraph::V(gColl)$name, paste, 
+        collapse=";", FUN.VALUE = character(1))
     # this is not ordered - > same ratio order
 
 
@@ -130,7 +132,6 @@
                     function(x) { paste(unique(x), collapse = ";")
                     }, FUN.VALUE = character(1))
         }
-        # igraph::V(gColl)$protOrigin[!igraph::V(gColl)$type] <- NA
         igraph::V(gColl)$protOrigin <- vapply(igraph::V(gColl)$protOrigin, "[",
         1, FUN.VALUE = character(1))
     }
@@ -152,10 +153,10 @@
 #' @seealso [digestFASTA()]
 #'
 #' @examples
-#' library(seqinr)
+#' library(Biostrings)
 #' file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta",
 #'      package = "bppg")
-#' fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+#' fasta <- Biostrings::readAAStringSet(file)
 #' edgelist <- digestFASTA(fasta)
 #' res <- bppg::generateGraphsFromEdgelist(edgelist, collProtNodes = TRUE,
 #'     collPeptNodes = TRUE)
@@ -241,10 +242,10 @@ generateGraphsFromEdgelist <- function(edgelist,
 #' @seealso [bppg::digestFASTA()]
 #'
 #' @examples
-#' library(seqinr)
+#' library(Biostrings)
 #' file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta",
 #'      package = "bppg")
-#' fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+#' fasta <- Biostrings::readAAStringSet(file)
 #' edgelist <- digestFASTA(fasta)
 #'
 #' file <- system.file("extdata", "peptides_filtered.txt", package = "bppg")
@@ -256,6 +257,11 @@ generateGraphsFromEdgelist <- function(edgelist,
 #' exp_peptide_ratios <- calculatePeptideRatios(dAgg)
 #'
 #' res <- generateQuantGraphs(exp_peptide_ratios, edgelist)
+#' 
+#' @importFrom checkmate assertCharacter assertClass assertDataFrame assertFlag
+#' @importFrom checkmate assertMatrix assertPathForOutput
+#' @importFrom SummarizedExperiment assays rowData
+#' @importFrom openxlsx write.xlsx
 
 
 generateQuantGraphs <- function(exp_peptide_ratios,
@@ -266,7 +272,7 @@ generateQuantGraphs <- function(exp_peptide_ratios,
     collPeptNodes = FALSE,
     suffix = "") {
     checkmate::assertClass(exp_peptide_ratios, "SummarizedExperiment")
-    checkmate::assertDataFrame(SummarizedExperiment::assays(
+    checkmate::assertMatrix(SummarizedExperiment::assays(
         exp_peptide_ratios)$logRatios, all.missing=FALSE)
     checkmate::assertDataFrame(fasta_edgelist)
     checkmate::assertFlag(collProtNodes)

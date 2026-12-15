@@ -1,5 +1,5 @@
 # Functions in this file:
-# setNodeLabels
+# .setNodeLabels
 # plotBipartiteGraph
 
 
@@ -19,6 +19,7 @@
 #'                                  The number of digits to round the peptide
 #'                                  ratios to.
 #' @return Graph with updated names
+#' @keywords internal
 #'
 #' @importFrom igraph layout_as_bipartite set_vertex_attr V
 
@@ -102,11 +103,12 @@
 #'
 #' plotBipartiteGraph(G)
 #'
-#' @importFrom igraph add_shape canonical_permutation layout_as_bipartite 
+#' @importFrom igraph add_shape canonical_permutation degree layout_as_bipartite 
 #' @importFrom igraph permute V
 #' @importFrom ggraph geom_edge_link geom_node_label geom_node_point ggraph
 #' @importFrom ggraph theme_graph
-#' @importFrom ggplot2 aes ggsave scale_fill_manual scale_shape_manual theme
+#' @importFrom ggplot2 aes ggsave scale_fill_manual scale_shape_manual 
+#' @importFrom ggplot2 theme
 #' 
 plotBipartiteGraph <- function(G, legend = TRUE,
     vertex.color = c("mediumseagreen", "cadetblue2", "coral1"),

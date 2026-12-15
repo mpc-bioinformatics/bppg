@@ -10,16 +10,15 @@ readFpPeptideTable(
   rename_columns = TRUE,
   zeroToNA = TRUE,
   remove_empty_rows = TRUE,
-  further_columns_to_keep = NULL,
-  verbose = FALSE
+  further_columns_to_keep = NULL
 )
 }
 \arguments{
 \item{path}{\strong{character} \cr
 The path to the peptides.txt table.}
 
-\item{group}{\strong{character} \cr
-List or vector of group names corresponding
+\item{group}{\strong{factor} \cr
+Factor of group names corresponding
 to the order of samples.}
 
 \item{rename_columns}{\strong{logical} \cr
@@ -33,14 +32,11 @@ If \code{TRUE}, zeros are converted to NAs.}
 If \code{TRUE}, rows with only NAs are
 removed.}
 
-\item{further_columns_to_keep}{\strong{integer vector} \cr
-Indices of additional columns to keep,
-except peptide sequence and intensities}
-
-\item{verbose}{\strong{logical} \cr
-If \code{TRUE}, additional information on
-the data extraction is
-printed}
+\item{further_columns_to_keep}{\strong{character or integer} \cr
+Names of additional columns to keep,
+except peptide sequence and intensities.
+Indices can also be used but are not
+recommended.}
 }
 \value{
 A SummarizedExperiment with intensities, sequences, and optional data

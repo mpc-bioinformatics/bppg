@@ -29,10 +29,10 @@ An edgelist with collapsed protein and/or peptide nodes.
 Contracting of peptide and protein nodes.
 }
 \examples{
-library(seqinr)
+library(Biostrings)
 file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta",
      package = "bppg")
-fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+fasta <- Biostrings::readAAStringSet(file)
 edgelist <- digestFASTA(fasta)
 vMapping <- bppg:::.getContractMapping(edgelist)
 G <- igraph::graph_from_edgelist(as.matrix(edgelist), directed = FALSE)
@@ -45,3 +45,4 @@ res <- bppg:::.contractGraph(G, vMapping)
 For graph collapsing: \code{\link[=.getContractMapping]{.getContractMapping()}} \cr
 \code{\link[=generateGraphsFromEdgelist]{generateGraphsFromEdgelist()}}
 }
+\keyword{internal}

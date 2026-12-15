@@ -1374,6 +1374,84 @@
       X00050amol_26 X00050amol_26
       X00050amol_27 X00050amol_27
 
+---
+
+    Code
+      D3
+    Output
+      class: SummarizedExperiment 
+      dim: 56 27 
+      metadata(0):
+      assays(1): intensities
+      rownames(56): AAADALSDLEIK AAADALSDLEIKDSK ...
+        YFLDALPVALLGMNADLMNQYVEFVADR YHEIWQAYK
+      rowData names(3): Sequence X2 X3
+      colnames(27): X12500amol_1 X12500amol_2 ... X00050amol_26 X00050amol_27
+      colData names(1): sample
+
+---
+
+    Code
+      as.data.frame(tail(SummarizedExperiment::rowData(D3), n = 1000))
+    Output
+                                                         Sequence X2 X3
+      AAADALSDLEIK                                   AAADALSDLEIK  K  D
+      AAADALSDLEIKDSK                             AAADALSDLEIKDSK  K  S
+      AAGLTAAYAR                                       AAGLTAAYAR  K  T
+      AANLGGVAVSGLEMAQNSQK                   AANLGGVAVSGLEMAQNSQK  K  V
+      AANLGGVAVSGLEMAQNSQR                   AANLGGVAVSGLEMAQNSQR  K  I
+      ANELLINVK                                         ANELLINVK  K  Y
+      ANGTTVLVGMPAGAK                             ANGTTVLVGMPAGAK  R  C
+      APEAEQVLSAAATFPIAQPATDVEAR       APEAEQVLSAAATFPIAQPATDVEAR  K  A
+      ATDGGAHGVINVSVSEAAIEASTR           ATDGGAHGVINVSVSEAAIEASTR  K  Y
+      AVQDNGESAFR                                     AVQDNGESAFR  R  T
+      CCSDVFNQVVK                                     CCSDVFNQVVK  K  S
+      CSSDVFNHVVK                                     CSSDVFNHVVK  K  S
+      DAVWFGPPK                                         DAVWFGPPK  K  A
+      DEGLHTDFACLLFAHLK                         DEGLHTDFACLLFAHLK  R  N
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR DGKAPEAEQVLSAAATFPIAQPATDVEAR  R  A
+      DIHDWNNR                                           DIHDWNNR  K  M
+      DIPVPEPKPNEILINVK                         DIPVPEPKPNEILINVK  K  Y
+      DIPVPKPK                                           DIPVPKPK  K  A
+      DIPVPKPKPNELLINVK                         DIPVPKPKPNELLINVK  K  Y
+      DIVGAVLK                                           DIVGAVLK  K  A
+      DIVSAVVK                                           DIVSAVVK  K  A
+      EALDFFAR                                           EALDFFAR  R  G
+      EALDFFSR                                           EALDFFSR  R  G
+      FHPSVNLSILK                                     FHPSVNLSILK  R  F
+      FIAEGSNMGSTPEAIAVFETAR               FIAEGSNMGSTPEAIAVFETAR  K  S
+      GMMPGLTFSNELICR                             GMMPGLTFSNELICR  R  D
+      IAPRPLDLLRPVVR                               IAPRPLDLLRPVVR  K  A
+      ICYAFMR                                             ICYAFMR  R  E
+      IGDYAGIK                                           IGDYAGIK  K  W
+      IMINCFNECIDYAK                               IMINCFNECIDYAK  R  K
+      ITWTSER                                             ITWTSER  R  V
+      IVGLSELPK                                         IVGLSELPK  K  V
+      IVTEAVEIEQR                                     IVTEAVEIEQR  K  Y
+      NKPDPAIVEK                                       NKPDPAIVEK  K  I
+      SISIVGSYVGNR                                   SISIVGSYVGNR  K  A
+      SLEEIVDEYSTFSESK                           SLEEIVDEYSTFSESK  K  M
+      SLEQIVNEYSTFSENK                           SLEQIVNEYSTFSENK  K  V
+      STATGPSEAVWYGPPK                           STATGPSEAVWYGPPK  R  A
+      VDIALPCATQNEVSGEEAK                     VDIALPCATQNEVSGEEAK  K  A
+      VGDLAGIK                                           VGDLAGIK  K  W
+      VHFDQAGK                                           VHFDQAGK  K  K
+      VHFDQAGKK                                         VHFDQAGKK  K  V
+      VIELGGTVVSLSDSK                             VIELGGTVVSLSDSK  K  G
+      VKVHFDQAGK                                       VKVHFDQAGK  R  K
+      VLGIDAGEEK                                       VLGIDAGEEK  R  E
+      VLGIDAGEEKEK                                   VLGIDAGEEKEK  R  L
+      VLGIDGGEGK                                       VLGIDGGEGK  R  E
+      VLGIDGGEGKEELFR                             VLGIDGGEGKEELFR  R  S
+      VLPIVSVPER                                       VLPIVSVPER  K  I
+      VTISGSGNVAQYAALK                           VTISGSGNVAQYAALK  R  V
+      VTWENDKGEQEVAQGYR                         VTWENDKGEQEVAQGYR  R  V
+      VTWENDNGEQEVAQGYR                         VTWENDNGEQEVAQGYR  R  V
+      VYDLMEK                                             VYDLMEK  K  G
+      WIQDADALFGER                                   WIQDADALFGER  R  L
+      YFLDALPVALLGMNADLMNQYVEFVADR   YFLDALPVALLGMNADLMNQYVEFVADR  R  L
+      YHEIWQAYK                                         YHEIWQAYK  K  R
+
 # read MaxQuant Output table
 
     Code
@@ -3429,4 +3507,200 @@
       00050amol_R1 00050amol_R1
       00050amol_R2 00050amol_R2
       00050amol_R3 00050amol_R3
+
+---
+
+    Code
+      D3
+    Output
+      class: SummarizedExperiment 
+      dim: 87 27 
+      metadata(0):
+      assays(1): intensities
+      rownames(87): AAADALSDLEIK AAADALSDLEIKDSK ... NMVSDIQEATK VLGIDAGEEK
+      rowData names(4): Sequence X3 X4 X7
+      colnames(27): 12500amol_R1 12500amol_R2 ... 00050amol_R2 00050amol_R3
+      colData names(1): sample
+
+---
+
+    Code
+      as.data.frame(tail(SummarizedExperiment::rowData(D3), n = 1000))
+    Output
+                                                               Sequence
+      AAADALSDLEIK                                         AAADALSDLEIK
+      AAADALSDLEIKDSK                                   AAADALSDLEIKDSK
+      AEWALR                                                     AEWALR
+      DEGLHTDFACLLFAHLK                               DEGLHTDFACLLFAHLK
+      DIHDWNNR                                                 DIHDWNNR
+      ELETLREENR                                             ELETLREENR
+      ESEFLFNAIHTIPEIGEK                             ESEFLFNAIHTIPEIGEK
+      GMMPGLTFSNELICR                                   GMMPGLTFSNELICR
+      IVTEAVEIEQR                                           IVTEAVEIEQR
+      LLVAFGNK                                                 LLVAFGNK
+      LLVAFGNKK                                               LLVAFGNKK
+      NKPDPAIVEK                                             NKPDPAIVEK
+      TNFFEK                                                     TNFFEK
+      TVLFPIK                                                   TVLFPIK
+      VENPFDFMENISLAGK                                 VENPFDFMENISLAGK
+      WIQDADALFGER                                         WIQDADALFGER
+      YFLDALPVALLGMNADLMNQYVEFVADR         YFLDALPVALLGMNADLMNQYVEFVADR
+      AANLGGVAVSGLEMAQNSQK                         AANLGGVAVSGLEMAQNSQK
+      DAVWFGPPK                                               DAVWFGPPK
+      EIGYLFGAYR                                             EIGYLFGAYR
+      FHPSVNLSILK                                           FHPSVNLSILK
+      FLGFEQIFK                                               FLGFEQIFK
+      GANIASFVMVADAMLDQGDVF                       GANIASFVMVADAMLDQGDVF
+      GCIISETGITSEQIHDIASAK                       GCIISETGITSEQIHDIASAK
+      GGLCVDLK                                                 GGLCVDLK
+      ICYAFMR                                                   ICYAFMR
+      NSWEGVLTGK                                             NSWEGVLTGK
+      SLEEIVDEYSTFSESK                                 SLEEIVDEYSTFSESK
+      VLPIVSVPER                                             VLPIVSVPER
+      VTISGSGNVAQYAALK                                 VTISGSGNVAQYAALK
+      VTWENDNGEQEVAQGYR                               VTWENDNGEQEVAQGYR
+      YVAGARPWTHVSNVDIALPCATQNEVSGDEAK YVAGARPWTHVSNVDIALPCATQNEVSGDEAK
+      AANLGGVAVSGLEMAQNSQR                         AANLGGVAVSGLEMAQNSQR
+      ALVAQGVK                                                 ALVAQGVK
+      FIAEGSNMGSTPEAIAVFETAR                     FIAEGSNMGSTPEAIAVFETAR
+      GANIASFIK                                               GANIASFIK
+      GCIISETGITSEQVADISSAK                       GCIISETGITSEQVADISSAK
+      HIGQDTDVPAGDIGVGGR                             HIGQDTDVPAGDIGVGGR
+      IMINCFNECIDYAK                                     IMINCFNECIDYAK
+      ITWTSER                                                   ITWTSER
+      SEPEFQQAYEEVVSSLEDSTLFEQHPEYR       SEPEFQQAYEEVVSSLEDSTLFEQHPEYR
+      SLEQIVNEYSTFSENK                                 SLEQIVNEYSTFSENK
+      STATGPSEAVWYGPPK                                 STATGPSEAVWYGPPK
+      VDIALPCATQNEVSGEEAK                           VDIALPCATQNEVSGEEAK
+      VIELGGTVVSLSDSK                                   VIELGGTVVSLSDSK
+      VQYIAGARPWTHVQK                                   VQYIAGARPWTHVQK
+      VTWENDKGEQEVAQGYR                               VTWENDKGEQEVAQGYR
+      AAGLTAAYAR                                             AAGLTAAYAR
+      APEAEQVLSAAATFPIAQPATDVEAR             APEAEQVLSAAATFPIAQPATDVEAR
+      AVQDNGESAFR                                           AVQDNGESAFR
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR       DGKAPEAEQVLSAAATFPIAQPATDVEAR
+      GFTLAEVK                                                 GFTLAEVK
+      IAPRPLDLLRPVVR                                     IAPRPLDLLRPVVR
+      IIVFPR                                                     IIVFPR
+      NQEIFDANVQR                                           NQEIFDANVQR
+      TIGIAVDHR                                               TIGIAVDHR
+      VHFDQAGK                                                 VHFDQAGK
+      VHFDQAGKK                                               VHFDQAGKK
+      ANELLINVK                                               ANELLINVK
+      ANGTTVLVGMPAGAK                                   ANGTTVLVGMPAGAK
+      ATDGGAHGVINVSVSEAAIEASTR                 ATDGGAHGVINVSVSEAAIEASTR
+      CCSDVFNQVVK                                           CCSDVFNQVVK
+      DIVGAVLK                                                 DIVGAVLK
+      EALDFFAR                                                 EALDFFAR
+      EKDIVGAVLK                                             EKDIVGAVLK
+      GVIFYESHGK                                             GVIFYESHGK
+      IGDYAGIK                                                 IGDYAGIK
+      LPLVGGHEGAGVVVGMGENVK                       LPLVGGHEGAGVVVGMGENVK
+      SANLMAGHWVAISGAAGGLGSLAVQYAK         SANLMAGHWVAISGAAGGLGSLAVQYAK
+      SIGGEVFIDFTK                                         SIGGEVFIDFTK
+      SIPETQK                                                   SIPETQK
+      SISIVGSYVGNR                                         SISIVGSYVGNR
+      VLGIDGGEGK                                             VLGIDGGEGK
+      VLGIDGGEGKEELFR                                   VLGIDGGEGKEELFR
+      VVGLSTLPEIYEK                                       VVGLSTLPEIYEK
+      YSGVCHTDLHAWHGDWPLPVK                       YSGVCHTDLHAWHGDWPLPVK
+      ANGTVVLVGLPAGAK                                   ANGTVVLVGLPAGAK
+      CSSDVFNHVVK                                           CSSDVFNHVVK
+      DIPVPKPKPNELLINVK                               DIPVPKPKPNELLINVK
+      VVGLSSLPEIYEK                                       VVGLSSLPEIYEK
+      DIPVPEPKPNEILINVK                               DIPVPEPKPNEILINVK
+      EALDFFSR                                                 EALDFFSR
+      GVIFYENK                                                 GVIFYENK
+      IQQGTDLAEVAPILCAGVTVYK                     IQQGTDLAEVAPILCAGVTVYK
+      IVGLSELPK                                               IVGLSELPK
+      NMVSDIQEATK                                           NMVSDIQEATK
+      VLGIDAGEEK                                             VLGIDAGEEK
+                                                                   X3 X4 X7
+      AAADALSDLEIK                     PSKAAADALSDLEIKDSKSNLNKELETLRE  K  I
+      AAADALSDLEIKDSK                  AAADALSDLEIKDSKSNLNKELETLREENR  K  S
+      AEWALR                           HTIPEIGEKAEWALRWIQDADALFGERLVA  K  L
+      DEGLHTDFACLLFAHLK                GLHTDFACLLFAHLKNKPDPAIVEKIVTEA  R  L
+      DIHDWNNR                         EEIDLSKDIHDWNNRMNENERFFISRVLAF  K  N
+      ELETLREENR                       SNLNKELETLREENRVKSDMLKEKLSKDAE  K  N
+      ESEFLFNAIHTIPEIGEK               FLFNAIHTIPEIGEKAEWALRWIQDADALF  K  E
+      GMMPGLTFSNELICR                  GMMPGLTFSNELICRDEGLHTDFACLLFAH  R  C
+      IVTEAVEIEQR                      IVEKIVTEAVEIEQRYFLDALPVALLGMNA  K  Q
+      LLVAFGNK                         VEFVADRLLVAFGNKKYYKVENPFDFMENI  R  N
+      LLVAFGNKK                        EFVADRLLVAFGNKKYYKVENPFDFMENIS  R  K
+      NKPDPAIVEK                       FAHLKNKPDPAIVEKIVTEAVEIEQRYFLD  K  E
+      TNFFEK                           MENISLAGKTNFFEKRVSDYQKAGVMSKST  K  E
+      TVLFPIK                          LLNEDKERTVLFPIKYHEIWQAYKRAEASF  R  I
+      VENPFDFMENISLAGK                 ENPFDFMENISLAGKTNFFEKRVSDYQKAG  K  G
+      WIQDADALFGER                     ALRWIQDADALFGERLVAFASIEGVFFSGS  R  E
+      YFLDALPVALLGMNADLMNQYVEFVADR     NADLMNQYVEFVADRLLVAFGNKKYYKVEN  R  D
+      AANLGGVAVSGLEMAQNSQK             GVAVSGLEMAQNSQKVTWTAERVDQELKKI  K  Q
+      DAVWFGPPK                        TATNAKDAVWFGPPKAANLGGVAVSGLEMA  K  P
+      EIGYLFGAYR                       GVGGREIGYLFGAYRSYKNSWEGVLTGKGL  R  Y
+      FHPSVNLSILK                      GGLRFHPSVNLSILKFLGFEQIFKNSLTGL  R  L
+      FLGFEQIFK                        NLSILKFLGFEQIFKNSLTGLDMGGGKGGL  K  F
+      GANIASFVMVADAMLDQGDVF            FVMVADAMLDQGDVF_______________  K  V
+      GCIISETGITSEQIHDIASAK            TGITSEQIHDIASAKIRFKSLEEIVDEYST  K  A
+      GGLCVDLK                         LDMGGGKGGLCVDLKGRSNNEIRRICYAFM  K  L
+      ICYAFMR                          RSNNEIRRICYAFMRELSRHIGQDTDVPAG  R  M
+      NSWEGVLTGK                       YRSYKNSWEGVLTGKGLNWGGSLIRPEATG  K  G
+      SLEEIVDEYSTFSESK                 LEEIVDEYSTFSESKMKYVAGARPWTHVSN  K  S
+      VLPIVSVPER                       PEYRKVLPIVSVPERIIQFRVTWENDKGEQ  K  E
+      VTISGSGNVAQYAALK                 TISGSGNVAQYAALKVIELGGTVVSLSDSK  R  L
+      VTWENDNGEQEVAQGYR                WENDNGEQEVAQGYRVQFNSAKGPYKGGLR  R  Y
+      YVAGARPWTHVSNVDIALPCATQNEVSGDEAK LPCATQNEVSGDEAKALVASGVKFVAEGAN  K  A
+      AANLGGVAVSGLEMAQNSQR             GVAVSGLEMAQNSQRITWTSERVDQELKRI  K  Q
+      ALVAQGVK                         VSGEEAKALVAQGVKFIAEGSNMGSTPEAI  K  V
+      FIAEGSNMGSTPEAIAVFETAR           MGSTPEAIAVFETARSTATGPSEAVWYGPP  K  A
+      GANIASFIK                        LPSLVKGANIASFIKVSDAMFDQGDVF___  K  I
+      GCIISETGITSEQVADISSAK            TGITSEQVADISSAKVNFKSLEQIVNEYST  K  A
+      HIGQDTDVPAGDIGVGGR               QDTDVPAGDIGVGGREIGYLFGAYRSYKNS  R  G
+      IMINCFNECIDYAK                   RIMINCFNECIDYAKKYTKDGKVLPSLVKG  R  A
+      ITWTSER                          EMAQNSQRITWTSERVDQELKRIMINCFNE  R  E
+      SEPEFQQAYEEVVSSLEDSTLFEQHPEYR    SLEDSTLFEQHPEYRKVLPIVSVPERIIQF  M  Y
+      SLEQIVNEYSTFSENK                 LEQIVNEYSTFSENKVQYIAGARPWTHVQK  K  N
+      STATGPSEAVWYGPPK                 TATGPSEAVWYGPPKAANLGGVAVSGLEMA  R  P
+      VDIALPCATQNEVSGEEAK              LPCATQNEVSGEEAKALVAQGVKFIAEGSN  K  A
+      VIELGGTVVSLSDSK                  VIELGGTVVSLSDSKGCIISETGITSEQVA  K  S
+      VQYIAGARPWTHVQK                  VQYIAGARPWTHVQKVDIALPCATQNEVSG  K  Q
+      VTWENDKGEQEVAQGYR                WENDKGEQEVAQGYRVQYNSAKGPYKGGLR  R  Y
+      AAGLTAAYAR                       LAEVKAAGLTAAYARTIGIAVDHRRQNRNQ  K  A
+      APEAEQVLSAAATFPIAQPATDVEAR       ATFPIAQPATDVEARAVQDNGESAFRTLRL  K  A
+      AVQDNGESAFR                      VEARAVQDNGESAFRTLRLARSEKKFRGIR  R  F
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR    ATFPIAQPATDVEARAVQDNGESAFRTLRL  R  A
+      GFTLAEVK                         RKVRAGRGFTLAEVKAAGLTAAYARTIGIA  R  V
+      IAPRPLDLLRPVVR                   KIAPRPLDLLRPVVRAPTVKYNRKVRAGRG  K  V
+      IIVFPR                           QRLKEYQSKIIVFPRDGKAPEAEQVLSAAA  K  P
+      NQEIFDANVQR                      RQNRNQEIFDANVQRLKEYQSKIIVFPRDG  R  Q
+      TIGIAVDHR                        TAAYARTIGIAVDHRRQNRNQEIFDANVQR  R  H
+      VHFDQAGK                         HWQERVKVHFDQAGKKVSRRNARAARAAKI  K  G
+      VHFDQAGKK                        WQERVKVHFDQAGKKVSRRNARAARAAKIA  K  K
+      ANELLINVK                        PVPKPKANELLINVKYSGVCHTDLHAWHGD  K  V
+      ANGTTVLVGMPAGAK                  ANGTTVLVGMPAGAKCCSDVFNQVVKSISI  R  A
+      ATDGGAHGVINVSVSEAAIEASTR         INVSVSEAAIEASTRYVRANGTTVLVGMPA  K  T
+      CCSDVFNQVVK                      AGAKCCSDVFNQVVKSISIVGSYVGNRADT  K  V
+      DIVGAVLK                         IDFTKEKDIVGAVLKATDGGAHGVINVSVS  K  L
+      EALDFFAR                         GNRADTREALDFFARGLVKSPIKVVGLSTL  R  A
+      EKDIVGAVLK                       IDFTKEKDIVGAVLKATDGGAHGVINVSVS  K  L
+      GVIFYESHGK                       PETQKGVIFYESHGKLEYKDIPVPKPKANE  K  G
+      IGDYAGIK                         ENVKGWKIGDYAGIKWLNGSCMACEYCELG  K  I
+      LPLVGGHEGAGVVVGMGENVK            HEGAGVVVGMGENVKGWKIGDYAGIKWLNG  K  V
+      SANLMAGHWVAISGAAGGLGSLAVQYAK     GAAGGLGSLAVQYAKAMGYRVLGIDGGEGK  K  A
+      SIGGEVFIDFTK                     LFRSIGGEVFIDFTKEKDIVGAVLKATDGG  R  T
+      SIPETQK                          ______________________________  M  Q
+      SISIVGSYVGNR                     VVKSISIVGSYVGNRADTREALDFFARGLV  K  N
+      VLGIDGGEGK                       AMGYRVLGIDGGEGKEELFRSIGGEVFIDF  R  G
+      VLGIDGGEGKEELFR                  VLGIDGGEGKEELFRSIGGEVFIDFTKEKD  R  F
+      VVGLSTLPEIYEK                    IKVVGLSTLPEIYEKMEKGQIVGRYVVDTS  K  E
+      YSGVCHTDLHAWHGDWPLPVK            TDLHAWHGDWPLPVKLPLVGGHEGAGVVVG  K  V
+      ANGTVVLVGLPAGAK                  ANGTVVLVGLPAGAKCSSDVFNHVVKSISI  R  A
+      CSSDVFNHVVK                      AGAKCSSDVFNHVVKSISIVGSYVGNRADT  K  V
+      DIPVPKPKPNELLINVK                PVPKPKPNELLINVKYSGVCHTDLHAWHGD  K  V
+      VVGLSSLPEIYEK                    IKVVGLSSLPEIYEKMEKGQIAGRYVVDTS  K  E
+      DIPVPEPKPNEILINVK                PVPEPKPNEILINVKYSGVCHTDLHAWHGD  K  V
+      EALDFFSR                         GNRADTREALDFFSRGLIKSPIKIVGLSEL  R  S
+      GVIFYENK                         AIPKTQKGVIFYENKGKLHYKDIPVPEPKP  K  N
+      IQQGTDLAEVAPILCAGVTVYK           AEVAPILCAGVTVYKALKEADLKAGDWVAI  K  Y
+      IVGLSELPK                        IKSPIKIVGLSELPKVYDLMEKGKILGRYV  K  P
+      NMVSDIQEATK                      TKTKNMVSDIQEATKGGPHGVINVSVSEAA  K  T
+      VLGIDAGEEK                       AMGYRVLGIDAGEEKEKLFKKLGGEVFIDF  R  E
 

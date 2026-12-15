@@ -12,7 +12,7 @@
 #'
 #' @return A graph with 2 additional vertex attributes, uniqueness and
 #'         nr_unique_peptides
-#'
+#' @keywords internal
 #'
 #' @seealso [generateGraphsFromFASTA()], [generateQuantGraphs()]
 #'
@@ -72,7 +72,7 @@
 #'                  calculation. \code{FALSE} is default.
 #'
 #' @return The geometric mean of the provided data points.
-#'
+#' @keywords internal
 #'
 #' @examples
 #' data <- c(1,6,3.5)
@@ -102,7 +102,7 @@
 #'                    with the type \code{TRUE} from the bipartite graph.
 #'
 #' @return A bipartite graph that is know directed.
-#'
+#' @keywords internal
 #'
 #' @importFrom igraph %->% as_directed E reverse_edges V
 #'
@@ -132,7 +132,7 @@
 #' @param ...      currently unused
 #'
 #' @return TRUE if graphs are isomorphic, FALSE if not.
-#'
+#' @keywords internal
 #'
 #' @seealso [generateGraphsFromEdgelist()]
 #'
