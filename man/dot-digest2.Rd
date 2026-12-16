@@ -35,7 +35,7 @@ removed from the peptides.}
 A vector of peptides.
 }
 \description{
-This was adapted from
+A function which digests single protein sequences. This was adapted from
 OrgMassSpecR::Digest() by Nathan Dodder.
 }
 \examples{

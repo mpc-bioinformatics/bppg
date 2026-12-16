@@ -5,6 +5,8 @@
 # .isomorphicBipartite
 
 
+#' Adds vertex attributes with uniqueness of peptides
+#' 
 #' Adds vertex attributes with uniqueness of peptides and number of unique
 #' peptides for proteins.
 #'
@@ -121,6 +123,8 @@
     return(bip_graph)
 }
 
+#' Isomorphic which considers node type
+#' 
 #' Enchanced version of the igraph::isomorphic function that also considers the
 #' node type in bipartite graphs, e.g. that W- and M-shaped graphs are NOT
 #' isomorphic

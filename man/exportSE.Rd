@@ -2,8 +2,7 @@
 % Please edit documentation in R/07_resultAggregation_and_Export.R
 \name{exportSE}
 \alias{exportSE}
-\title{Export SummarizedExperiment object to an Excel file,
-with one assay per sheet.}
+\title{Export SummarizedExperiment object to an Excel file}
 \usage{
 exportSE(SE, file)
 }
@@ -21,8 +20,7 @@ the assay name. Row names of the assay matrices are included
 in the Excel file.
 }
 \description{
-Export SummarizedExperiment object to an Excel file,
-with one assay per sheet.
+With one assay per sheet.
 }
 \examples{
 # prepared result list. Check "inst/scripts/filter_fasta_and_quantData.R" for

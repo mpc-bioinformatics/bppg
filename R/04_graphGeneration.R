@@ -140,6 +140,8 @@
 }
 
 
+#' Generate bipartite peptide-protein graphs
+#' 
 #' Generate bipartite peptide-protein graphs from a list of digested proteins
 #' via an edgelist. Peptide and protein nodes can be contracted.
 #' @inheritParams generateQuantGraphs
@@ -212,6 +214,8 @@ generateGraphsFromEdgelist <- function(edgelist,
 
 
 
+#' Generate graphs from peptide ratio table
+#' 
 #' Generate graphs from peptide ratio table, using an edgelist calculated
 #' on the fasta file.
 #'
