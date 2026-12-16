@@ -48,7 +48,7 @@ test_that("digestion of a FASTA file", {
 test_that("digestion of FASTA file seqinr", {
     file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta",
                         package = "bppg")
-    skip_if_not_installed("seqinr") 
+    testthat::skip_if_not_installed("seqinr") 
         # test list input 
     fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)      
     names(fasta) <- vapply(strsplit(names(fasta), "|", fixed = TRUE), "[", 
