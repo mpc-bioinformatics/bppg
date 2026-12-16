@@ -39,6 +39,8 @@
 
 
 #' Aggregate replicates of the same experimental group.
+#' 
+#' 
 #'
 #' @param D              \strong{SummarizedExperiment} \cr
 #'                       SummarizedExperiment Dataset containing peptide
@@ -151,12 +153,14 @@ aggregateReplicates <- function(D,
 calculatePeptideRatios <- function(D, group_levels = NULL) {
     checkmate::assertClass(D, "SummarizedExperiment")
     checkmate::assertMatrix(SummarizedExperiment::assays(
-        D)$intensities, all.missing=FALSE)
-    checkmate::assertVector(group_levels, unique = TRUE, null.ok = TRUE)
-
+        D)$intensities, all.missing = FALSE)
+    checkmate::assertVector(group_levels, unique = TRUE, 
+        min.len = 2, null.ok = TRUE)
+    
     aggr_intensities <- SummarizedExperiment::assays(D)$intensities
 
     if (is.null(group_levels)) {
+        checkmate::assertVector(SummarizedExperiment::colData(D)$group, min.len = 2)
         group_levels <- SummarizedExperiment::colData(D)$group
     }
 
