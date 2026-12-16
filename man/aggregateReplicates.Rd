@@ -40,7 +40,9 @@ Default is "Sequence"}
 A SummarizedExperiment with aggregated intensities ($intensities).
 }
 \description{
-Aggregate replicates of the same experimental group.
+Since this function is part of a bigger workflow where the next step includes
+the calculations of peptide ratios between groups, this function expects at
+least 2 experimental groups.
 }
 \examples{
 file <- system.file("extdata", "peptides_filtered.txt", package = "bppg")
