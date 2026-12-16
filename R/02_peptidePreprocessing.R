@@ -86,7 +86,9 @@ aggregateReplicates <- function(D,
         must.include = "intensities_norm")
     checkmate::assertMatrix(SummarizedExperiment::assays(D)$intensities_norm,
         all.missing=FALSE)
-    checkmate::assert(checkmate::checkFactor(SummarizedExperiment::colData(D)$group), checkmate::checkFactor(group))
+    checkmate::assert(checkmate::checkFactor(
+        SummarizedExperiment::colData(D)$group, min.levels = 2), 
+        checkmate::checkFactor(group, min.levels = 2))
     checkmate::assertNumber(missing.limit, lower = 0, upper = 1)
     checkmate::assertCharacter(method, pattern = "mean|sum|median")
     checkmate::assertCharacter(seq_col)
