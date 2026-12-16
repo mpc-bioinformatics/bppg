@@ -39,6 +39,10 @@
 
 
 #' Aggregate replicates of the same experimental group.
+#' 
+#' Since this function is part of a bigger workflow where the next step includes
+#' the calculations of peptide ratios between groups, this function expects at 
+#' least 2 experimental groups.
 #'
 #' @param D              \strong{SummarizedExperiment} \cr
 #'                       SummarizedExperiment Dataset containing peptide
@@ -86,7 +90,9 @@ aggregateReplicates <- function(D,
         must.include = "intensities_norm")
     checkmate::assertMatrix(SummarizedExperiment::assays(D)$intensities_norm,
         all.missing=FALSE)
-    checkmate::assert(checkmate::checkFactor(SummarizedExperiment::colData(D)$group), checkmate::checkFactor(group))
+    checkmate::assert(checkmate::checkFactor(
+        SummarizedExperiment::colData(D)$group, min.levels = 2), 
+        checkmate::checkFactor(group, min.levels = 2))
     checkmate::assertNumber(missing.limit, lower = 0, upper = 1)
     checkmate::assertCharacter(method, pattern = "mean|sum|median")
     checkmate::assertCharacter(seq_col)
@@ -149,12 +155,14 @@ aggregateReplicates <- function(D,
 calculatePeptideRatios <- function(D, group_levels = NULL) {
     checkmate::assertClass(D, "SummarizedExperiment")
     checkmate::assertMatrix(SummarizedExperiment::assays(
-        D)$intensities, all.missing=FALSE)
-    checkmate::assertVector(group_levels, unique = TRUE, null.ok = TRUE)
-
+        D)$intensities, all.missing = FALSE)
+    checkmate::assertVector(group_levels, unique = TRUE, 
+        min.len = 2, null.ok = TRUE)
+    
     aggr_intensities <- SummarizedExperiment::assays(D)$intensities
 
     if (is.null(group_levels)) {
+        checkmate::assertVector(SummarizedExperiment::colData(D)$group, min.len = 2)
         group_levels <- SummarizedExperiment::colData(D)$group
     }
 

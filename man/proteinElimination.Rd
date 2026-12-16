@@ -2,8 +2,7 @@
 % Please edit documentation in R/05_proteinElimination.R
 \name{proteinElimination}
 \alias{proteinElimination}
-\title{Tries to recursively remove protein nodes from graph while keeping the error
-term in the optimization step low}
+\title{Recursive approach to eliminating protein nodes in bppg}
 \usage{
 proteinElimination(
   G,

@@ -3,6 +3,8 @@
 
 
 
+#' Recursive approach to eliminating protein nodes in bppg
+#' 
 #' Tries to recursively remove protein nodes from graph while keeping the error
 #' term in the optimization step low
 #'

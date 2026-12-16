@@ -2,8 +2,7 @@
 % Please edit documentation in R/04_graphGeneration.R
 \name{generateQuantGraphs}
 \alias{generateQuantGraphs}
-\title{Generate graphs from peptide ratio table, using an edgelist calculated
-on the fasta file.}
+\title{Generate graphs from peptide ratio table}
 \usage{
 generateQuantGraphs(
   exp_peptide_ratios,

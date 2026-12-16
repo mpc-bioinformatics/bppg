@@ -2,8 +2,7 @@
 % Please edit documentation in R/07_resultAggregation_and_Export.R
 \name{combineComparisons}
 \alias{combineComparisons}
-\title{Combine relative quantification results over multiple pairwise comparisons
-into a single SummarizedExperiments object.}
+\title{Combine relative quantification results of bppg}
 \usage{
 combineComparisons(compResultList)
 }
@@ -21,7 +20,7 @@ SummarizedExperiment objects. For rows that are not present in a given
 comparison, NA values are introduced. Row names are sorted alphabetically.
 }
 \description{
-Combine relative quantification results over multiple pairwise comparisons
+Combine results over multiple pairwise comparisons
 into a single SummarizedExperiments object.
 }
 \examples{

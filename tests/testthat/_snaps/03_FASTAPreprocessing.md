@@ -2654,10 +2654,10 @@
       1637  P38113                                         PSQVIPEKQK   spike_in
       1638  P38113                               PSQVIPEKQKAIVFYETDGK   spike_in
 
----
+# digestion of FASTA file seqinr
 
     Code
-      res3
+      res
     Output
           protein                                            peptide
       1    P09938                                       AAADALSDLEIK
