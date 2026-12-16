@@ -2,9 +2,7 @@
 % Please edit documentation in R/03_FASTAPreprocessing.R
 \name{.digest2}
 \alias{.digest2}
-\title{Digestion of a single protein sequence.
-This was adapted from
-OrgMassSpecR::Digest() by Nathan Dodder.}
+\title{Digestion of a single protein sequence.}
 \usage{
 .digest2(
   sequence,
@@ -37,7 +35,6 @@ removed from the peptides.}
 A vector of peptides.
 }
 \description{
-Digestion of a single protein sequence.
 This was adapted from
 OrgMassSpecR::Digest() by Nathan Dodder.
 }

@@ -34,6 +34,7 @@
 }
 
 #' Digestion of a single protein sequence. 
+#' 
 #' This was adapted from 
 #' OrgMassSpecR::Digest() by Nathan Dodder. 
 #'
