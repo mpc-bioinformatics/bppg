@@ -207,6 +207,111 @@
 ---
 
     Code
+      sum(!igraph::V(graphsImp[[i]][[j]])$type)
+    Output
+      [1] 16
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
+    Output
+       [1]          NA  3.96921925  0.33734292 -0.80011053  0.61113343 -0.18172860
+       [7]  0.15185502  1.58812023 -0.42718020  0.11935644 -0.03393225 -0.10305954
+      [13]  0.02370556  0.14843254  0.27604730  0.17149957 -0.34449242
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
+    Output
+       [1]  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE
+      [13] FALSE FALSE FALSE FALSE FALSE
+
+---
+
+    Code
+      sum(!igraph::V(graphsImp[[i]][[j]])$type)
+    Output
+      [1] 11
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
+    Output
+       [1]          NA          NA  0.20055863  2.60772144 -0.10455462  0.57623097
+       [7] -0.02534580  1.00071495  0.91778084  0.08702881 -0.63655573 -0.97998043
+      [13] -1.03460323
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
+    Output
+       [1]  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE
+      [13]  TRUE
+
+---
+
+    Code
+      sum(!igraph::V(graphsImp[[i]][[j]])$type)
+    Output
+      [1] 29
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
+    Output
+       [1]          NA          NA  0.12523316 -0.14016680  5.42367122 -0.11745684
+       [7] -0.72738638  0.10512926 -0.22006861  0.12462445 -0.22891262 -0.03882496
+      [13] -0.66511747 -0.93428993 -0.11369859  0.39197902 -0.03849029 -0.61229730
+      [19]  0.24022045 -0.30390075  0.37879733  0.53215973  0.15132580  0.58982476
+      [25] -0.24773651  0.12652204  1.37580193  0.72859391 -0.26178118  0.16356172
+      [31] -2.46787729
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
+    Output
+       [1]  TRUE  TRUE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+      [13] FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+      [25] FALSE FALSE  TRUE FALSE FALSE FALSE  TRUE
+
+---
+
+    Code
+      sum(!igraph::V(graphsImp[[i]][[j]])$type)
+    Output
+      [1] 28
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
+    Output
+       [1]           NA           NA           NA           NA  0.034291942
+       [6] -1.151902297  0.202500716 -0.315618274 -0.118970527  0.162209921
+      [11]  0.282490167 -2.937397366  0.002504345  0.024930690  0.283225570
+      [16] -0.228069875  0.048889130 -0.719635602  0.165156750  0.202055936
+      [21]  0.302234371  0.032762446 -0.601152274 -0.714167205  0.316199116
+      [26]  0.052617110  0.073263795  0.217881661 -0.207179833  0.230756591
+      [31]  0.077885092  0.120472806
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
+    Output
+       [1]  TRUE  TRUE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE  TRUE
+      [13] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+      [25] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+
+---
+
+    Code
       igraph::as_edgelist(graphs[[i]][[j]])
     Output
             [,1]                    [,2]                           
@@ -322,103 +427,6 @@
 ---
 
     Code
-      sum(!igraph::V(graphsImp[[i]][[j]])$type)
-    Output
-      [1] 14
-
----
-
-    Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
-    Output
-       [1]           NA  0.111939658  0.114224717  0.834212169  0.166191535
-       [6] -0.079398236 -0.063350589  0.126814801  0.007996683  0.008965827
-      [11]  0.054036142 -0.041525488 -0.164347183 -0.036941729 -0.165674779
-
----
-
-    Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
-    Output
-      NULL
-
----
-
-    Code
-      sum(!igraph::V(graphsImp[[i]][[j]])$type)
-    Output
-      [1] 10
-
----
-
-    Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
-    Output
-       [1]           NA           NA  0.147734012  0.088359391  0.098808301
-       [6] -0.357043272 -0.012065202 -0.111163879  0.149823716  0.001685123
-      [11]  0.060299082  0.148383264
-
----
-
-    Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
-    Output
-      NULL
-
----
-
-    Code
-      sum(!igraph::V(graphsImp[[i]][[j]])$type)
-    Output
-      [1] 26
-
----
-
-    Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
-    Output
-       [1]          NA          NA  0.04155965  0.38966718 -0.30002825 -0.53104674
-       [7] -0.02547976 -0.24698979  0.11132551 -0.23369879 -0.02063805 -0.28550356
-      [13]  0.12345178 -0.10655481  0.27123025  0.10681787 -0.03129128  0.08053199
-      [19]  0.19765335  0.23783725  0.79609537  0.20284198  0.55436279 -0.19208566
-      [25]  0.18530586 -0.31650176 -0.35923144  0.32109131
-
----
-
-    Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
-    Output
-      NULL
-
----
-
-    Code
-      sum(!igraph::V(graphsImp[[i]][[j]])$type)
-    Output
-      [1] 24
-
----
-
-    Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
-    Output
-       [1]           NA           NA           NA           NA  0.070723529
-       [6]  0.079567338 -0.271105299  0.003768771  0.238051007  0.040454258
-      [11] -0.081834924 -0.194013837 -0.047158244 -0.007118395  0.243742967
-      [16] -0.048948307  0.021680998 -0.204002800  0.060607938  0.350490567
-      [21]  0.056808858 -0.487930265  0.052001320  0.285153449 -0.113191177
-      [26]  0.104953674 -0.026544879  0.057434838
-
----
-
-    Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
-    Output
-      NULL
-
----
-
-    Code
       igraph::as_edgelist(graphs[[i]][[j]])
     Output
             [,1]                   [,2]                          
@@ -467,6 +475,111 @@
       [16] -0.898266537  0.195154050  0.324611138  0.261309738  0.012911132
       [21] -0.002535603 -0.636321043  0.066915559 -0.564194609  0.061057662
       [26]  0.205973487 -0.302934899  0.224149400  0.113110891  0.223350052
+
+---
+
+    Code
+      sum(!igraph::V(graphsImp[[i]][[j]])$type)
+    Output
+      [1] 16
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
+    Output
+       [1]          NA  3.88563758  0.27738920 -4.71409717  0.36285289 -0.61825026
+       [7] -0.05141660  1.66240728 -0.40507114  0.07984209 -1.06894706 -0.06551464
+      [13]  0.20715715  0.10296698  0.37670346  0.10104503 -0.24943864
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
+    Output
+       [1]  TRUE  TRUE FALSE  TRUE FALSE FALSE FALSE  TRUE FALSE FALSE  TRUE FALSE
+      [13] FALSE FALSE FALSE FALSE FALSE
+
+---
+
+    Code
+      sum(!igraph::V(graphsImp[[i]][[j]])$type)
+    Output
+      [1] 11
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
+    Output
+       [1]           NA           NA  0.220744867  2.354046114 -0.805105278
+       [6]  0.034852845 -0.009964474  0.666194811  1.560851490  0.199090597
+      [11] -0.404801795 -0.311993423 -1.034603226
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
+    Output
+       [1]  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+      [13]  TRUE
+
+---
+
+    Code
+      sum(!igraph::V(graphsImp[[i]][[j]])$type)
+    Output
+      [1] 29
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
+    Output
+       [1]          NA          NA  0.04155965  0.38966718  5.33504002 -0.30002825
+       [7] -0.53104674 -0.02547976 -0.24698979  0.11132551 -0.23369879 -0.02063805
+      [13] -0.28550356  0.12345178 -0.10655481  0.27123025  0.10681787 -0.03129128
+      [19]  0.08053199  0.19765335  0.23783725  0.79609537  0.20284198  0.55436279
+      [25] -0.19208566  0.18530586  2.55265533 -0.31650176 -0.35923144  0.32109131
+      [31] -2.46787729
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
+    Output
+       [1]  TRUE  TRUE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+      [13] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+      [25] FALSE FALSE  TRUE FALSE FALSE FALSE  TRUE
+
+---
+
+    Code
+      sum(!igraph::V(graphsImp[[i]][[j]])$type)
+    Output
+      [1] 28
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
+    Output
+       [1]           NA           NA           NA           NA  0.056157559
+       [6] -1.151902297  0.131311411 -0.300902827 -0.134982549  0.017984400
+      [11] -0.233384153 -2.937397366  0.061608147  0.038493401  0.371295077
+      [16] -0.083471067  0.061838751 -0.898266537  0.195154050  0.324611138
+      [21]  0.261309738  0.012911132 -0.002535603 -0.636321043  0.066915559
+      [26] -0.564194609  0.061057662  0.205973487 -0.302934899  0.224149400
+      [31]  0.113110891  0.223350052
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
+    Output
+       [1]  TRUE  TRUE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE  TRUE
+      [13] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+      [25] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
 
 ---
 
@@ -579,103 +692,6 @@
 ---
 
     Code
-      sum(!igraph::V(graphsImp[[i]][[j]])$type)
-    Output
-      [1] 13
-
----
-
-    Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
-    Output
-       [1]           NA  0.067985566  0.008548272  0.714583859 -0.074776715
-       [6]  0.149209984 -0.025286382 -0.237088193 -0.042675710 -0.061904228
-      [11] -0.235351754 -0.115624288  0.172954743 -0.180940859
-
----
-
-    Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
-    Output
-      NULL
-
----
-
-    Code
-      sum(!igraph::V(graphsImp[[i]][[j]])$type)
-    Output
-      [1] 10
-
----
-
-    Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
-    Output
-       [1]          NA          NA -0.06266107 -0.00938573  0.14562423 -0.19616627
-       [7]  0.10162963 -0.41162886  0.19918714  0.04051594 -0.08897282 -0.01023307
-
----
-
-    Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
-    Output
-      NULL
-
----
-
-    Code
-      sum(!igraph::V(graphsImp[[i]][[j]])$type)
-    Output
-      [1] 26
-
----
-
-    Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
-    Output
-       [1]           NA           NA  0.360632543  0.191592940  0.069264628
-       [6]  0.357116431  0.047761246  0.022189996  0.104338487 -0.018934983
-      [11] -0.158458914 -0.078285974  0.034193021 -0.085904775  0.014579584
-      [16] -0.070022059  0.003081272  0.514644400 -0.001940633 -0.109404832
-      [21]  0.182301634  0.215443910 -0.060726809  0.116976595  0.356825909
-      [26] -0.239825860 -0.040603877 -0.139176241
-
----
-
-    Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
-    Output
-      NULL
-
----
-
-    Code
-      sum(!igraph::V(graphsImp[[i]][[j]])$type)
-    Output
-      [1] 24
-
----
-
-    Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
-    Output
-       [1]           NA           NA           NA           NA -0.165942403
-       [6] -0.009944959 -0.402737246  0.115159014  0.304261246  0.082660029
-      [11]  0.187851888 -0.261168113 -0.016081309 -0.088188097  0.019101663
-      [16] -0.006168545  0.219456480 -0.045053522  0.069013948  0.118699361
-      [21]  0.037229437  0.068071219 -0.013481381 -0.043138486  0.028660015
-      [26] -0.025245880  0.009888782  0.606720613
-
----
-
-    Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
-    Output
-      NULL
-
----
-
-    Code
       igraph::as_edgelist(graphs[[i]][[j]])
     Output
             [,1]                   [,2]                          
@@ -724,6 +740,111 @@
       [16] -0.961210805  0.063567391  0.276858164  0.357511337  0.267320402
       [21] -0.036806731 -0.423354873  0.181973587 -0.886279392  0.110121805
       [26] -0.003981729 -0.317285140  0.130767589  0.115346289  0.188783820
+
+---
+
+    Code
+      sum(!igraph::V(graphsImp[[i]][[j]])$type)
+    Output
+      [1] 16
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
+    Output
+       [1]          NA  2.95033274  0.24475589 -4.71409717 -0.81093328 -0.45395714
+       [7]  0.04046221  1.84231746 -0.48536629  0.33265624 -0.85192543 -0.01902505
+      [13]  0.24375845  0.08966783  0.20662622  0.06419420 -0.22022447
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
+    Output
+       [1]  TRUE  TRUE FALSE  TRUE  TRUE FALSE FALSE  TRUE FALSE FALSE  TRUE FALSE
+      [13] FALSE FALSE FALSE FALSE FALSE
+
+---
+
+    Code
+      sum(!igraph::V(graphsImp[[i]][[j]])$type)
+    Output
+      [1] 11
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
+    Output
+       [1]          NA          NA  0.29288178  2.23673999 -0.15770229 -0.11937266
+       [7] -0.03300617  1.02949695  1.62133083  0.24408006 -0.37108360 -0.31119211
+      [13] -1.03460323
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
+    Output
+       [1]  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+      [13]  TRUE
+
+---
+
+    Code
+      sum(!igraph::V(graphsImp[[i]][[j]])$type)
+    Output
+      [1] 29
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
+    Output
+       [1]          NA          NA  0.17975584 -0.14223025  5.35544514 -1.32056667
+       [7] -0.72927442  0.03420529 -0.33485315  0.26191968 -0.47708036 -0.07927414
+      [13] -0.32666845 -0.04982611 -0.06084031  0.32681754  0.02802284  0.06774371
+      [19]  0.03521061  0.08335819  0.29062465  0.63090940  0.20627259  0.71244392
+      [25] -0.12576884  0.36035698  2.39579134 -5.07688085 -0.41092183  0.28362848
+      [31] -2.46787729
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
+    Output
+       [1]  TRUE  TRUE FALSE FALSE  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE
+      [13] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+      [25] FALSE FALSE  TRUE  TRUE FALSE FALSE  TRUE
+
+---
+
+    Code
+      sum(!igraph::V(graphsImp[[i]][[j]])$type)
+    Output
+      [1] 28
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
+    Output
+       [1]           NA           NA           NA           NA -0.033168766
+       [6] -1.151902297  0.201969222 -0.054314513 -0.284761467 -0.607336035
+      [11]  0.284044435 -2.937397366 -0.069635987  0.065758004  0.463134245
+      [16] -0.160286467 -0.056277472 -0.961210805  0.063567391  0.276858164
+      [21]  0.357511337  0.267320402 -0.036806731 -0.423354873  0.181973587
+      [26] -0.886279392  0.110121805 -0.003981729 -0.317285140  0.130767589
+      [31]  0.115346289  0.188783820
+
+---
+
+    Code
+      igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
+    Output
+       [1]  TRUE  TRUE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE  TRUE
+      [13] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+      [25] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
 
 ---
 
@@ -890,95 +1011,102 @@
     Code
       sum(!igraph::V(graphsImp[[i]][[j]])$type)
     Output
-      [1] 13
+      [1] 16
 
 ---
 
     Code
       igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
     Output
-       [1]           NA  0.840405327  0.116390221  0.034122563 -0.209968681
-       [6] -0.072845446 -0.003357929 -0.782032752  0.197397630 -0.110266104
-      [11] -0.337944782  0.045976768 -0.173114701 -0.212709022
+       [1]         NA  3.1123146  0.1552400 -0.5838083 -2.3260749 -1.4675227
+       [7]  0.0695772  1.8892317 -0.4174585  0.6295286 -2.3283081 -0.2988141
+      [13]  0.2464730  0.2187936  0.2222274  0.4547324 -0.2121912
 
 ---
 
     Code
       igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
     Output
-      NULL
+       [1]  TRUE  TRUE FALSE FALSE  TRUE  TRUE FALSE  TRUE FALSE FALSE  TRUE FALSE
+      [13] FALSE FALSE FALSE FALSE FALSE
 
 ---
 
     Code
       sum(!igraph::V(graphsImp[[i]][[j]])$type)
     Output
-      [1] 10
+      [1] 11
 
 ---
 
     Code
       igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
     Output
-       [1]          NA          NA  0.03479784 -0.63422266 -0.44659286  0.01836650
-       [7]  0.15001875  0.26970881 -0.13678309 -0.01924402 -0.16607214  0.10623702
+       [1]          NA          NA  0.12372800  2.99048809 -0.19995070 -0.17330655
+       [7] -0.06909708 -0.01290987  1.87704339  0.26561986 -0.31996035 -0.43455735
+      [13] -1.03460323
 
 ---
 
     Code
       igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
     Output
-      NULL
+       [1]  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+      [13]  TRUE
 
 ---
 
     Code
       sum(!igraph::V(graphsImp[[i]][[j]])$type)
     Output
-      [1] 26
+      [1] 29
 
 ---
 
     Code
       igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
     Output
-       [1]            NA            NA  0.2534737986  0.3438856627  0.1376682492
-       [6]  0.2686097395  0.0535723798  0.1631549138  0.1487584233  0.5048040237
-      [11] -0.0206202525  0.0003247414  0.1058827853  0.2540715227  0.0715839437
-      [16] -0.0243024646  0.1290004143  0.6708864931 -0.1101437044 -0.0948059632
-      [21]  0.0103997588 -0.0126858870 -0.0850681449 -0.1293403987  0.5847865900
-      [26] -1.0381501336  0.1635293818 -0.2843747810
+       [1]          NA          NA  0.14570322  0.23510602  5.29823745 -1.32056667
+       [7] -0.44903269 -0.05327657 -0.40527897  0.07508703 -0.75389543 -0.15949689
+      [13] -0.39140950 -0.04579429 -0.19478058 -0.06082763  0.06011639 -0.06699893
+      [19] -0.03368252  0.04512118  0.34648305  0.77390590  0.35745521  0.77019016
+      [25] -0.15651843  0.41137986  2.31772689  0.69027188 -0.58415670  0.43068296
+      [31] -2.46787729
 
 ---
 
     Code
       igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
     Output
-      NULL
+       [1]  TRUE  TRUE FALSE FALSE  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE
+      [13] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+      [25] FALSE FALSE  TRUE FALSE FALSE FALSE  TRUE
 
 ---
 
     Code
       sum(!igraph::V(graphsImp[[i]][[j]])$type)
     Output
-      [1] 24
+      [1] 28
 
 ---
 
     Code
       igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio")
     Output
-       [1]           NA           NA           NA           NA -0.061532659
-       [6]  0.057541179 -0.610953727  0.166435857 -0.399195511  0.044749865
-      [11]  0.150119735 -0.132210732  0.137446952  0.044062637 -0.031481565
-      [16]  0.210754820  0.178952464 -0.230811399 -0.030650969  0.099617676
-      [21] -0.109113758 -0.071731841 -0.067007223 -0.944393615  0.135148664
-      [26] -0.117533079  0.006010453  0.138091895
+       [1]          NA          NA          NA          NA -0.04076186 -1.15190230
+       [7]  0.04793029 -0.08517390 -0.19163029 -2.85698745  0.46810543 -2.93739737
+      [13] -0.11109183  0.08491465  0.40895239 -0.23339927 -0.09617435 -1.02396070
+      [19]  0.24925780  0.10723328  0.30957137  0.20569944  0.08773296 -0.61427416
+      [25]  0.21718992 -0.40769424  0.12418496  1.11515574 -0.40064889  0.29540792
+      [31]  0.12463580  0.69749011
 
 ---
 
     Code
       igraph::vertex_attr(graphsImp[[i]][[j]], "imputed")
     Output
-      NULL
+       [1]  TRUE  TRUE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE  TRUE FALSE  TRUE
+      [13] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+      [25] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
 

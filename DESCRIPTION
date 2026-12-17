@@ -25,13 +25,18 @@ Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 biocViews: Proteomics, GraphAndNetwork, MassSpectrometry, MultipleComparison, Visualization
 Imports:
+    Biostrings,
     checkmate,
     ggplot2,
     ggraph,
     igraph (>= 2.0.0),
+    imputeLCMD,
     limma,
+    matrixStats,
+    missForest,
     openxlsx,
     pbapply,
+    pcaMethods,
     robustbase,
     Rsolnp,
     stringr,
@@ -41,7 +46,6 @@ Suggests:
     batchtools,
     BiocGenerics,
     BiocStyle,
-    Biostrings,
     knitr,
     rmarkdown,
     RefManageR, 

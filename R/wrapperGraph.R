@@ -194,7 +194,7 @@ generateGraphsFromQuantData <- function(D,
         group <- factor(SummarizedExperiment::colData(D)$group)
     }
     D_aggr <- aggregateReplicates(D_norm, method = "mean", missing.limit = 0.4,
-        group = group, seq_col = seq_column)
+        group = group, seq_col = seq_column, imp_method = imp_method)
 
     if (!is.null(outpath)) {
         openxlsx::write.xlsx(SummarizedExperiment::assays(D_aggr)$intensities,

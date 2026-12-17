@@ -40,9 +40,9 @@ test_that("test generateGraphsFromQuantData", {
                                             outpath = paste0(temp_dir, "/"))
 
     # with imputation
-    graphsImp <- bppg::generateGraphsFromQuantData(D = D,
+    graphsImp <- bppg::generateGraphsFromQuantData(D = D, group = group,
         fasta = fasta,
-        imp_method = "min_2_impute")
+        imp_method = ".min2impute")
 
     # Check results
     expect_true(file.exists(file.path(temp_dir, "edgelist_fasta_.xlsx")))
