@@ -92,7 +92,7 @@ test_that("test generateQuantGraphs", {
         }
         for (j in seq_along(graphsImp[[i]])){
             expect_snapshot(igraph::vertex_attr(graphsImp[[i]][[j]],
-                    "pep_ratio_mean"))
+                    "pep_logRatio_mean"))
             expect_snapshot(igraph::vertex_attr(graphsImp[[i]][[j]],
                     "anyImputed"))
             expect_snapshot(igraph::vertex_attr(graphsImp[[i]][[j]], "imputed"))

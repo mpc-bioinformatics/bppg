@@ -4242,9 +4242,9 @@
 ---
 
     Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_ratio_mean")
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-      [1]        NA 0.3628317
+      [1]        NA 0.3557531
 
 ---
 
@@ -4269,9 +4269,9 @@
 ---
 
     Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_ratio_mean")
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-      [1]         NA         NA  0.5629332 -0.1403034
+      [1]         NA         NA  0.5588557 -0.1453570
 
 ---
 
@@ -4301,9 +4301,9 @@
 ---
 
     Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_ratio_mean")
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-      [1]          NA          NA -0.04774208 -0.60667077  0.21725893
+      [1]         NA         NA -0.0442789 -0.5941723  0.2201182
 
 ---
 
@@ -4337,10 +4337,10 @@
 ---
 
     Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_ratio_mean")
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-       [1]          NA          NA          NA          NA -0.01258444  0.04907199
-       [7]  0.02230337  0.02734742  0.99041912 -0.35334983
+       [1]          NA          NA          NA          NA -0.01218242  0.04706106
+       [7]  0.02160615  0.02813466  1.02548590 -0.36123158
 
 ---
 
@@ -4706,9 +4706,9 @@
 ---
 
     Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_ratio_mean")
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-      [1]        NA 0.1384335
+      [1]        NA 0.1344886
 
 ---
 
@@ -4733,9 +4733,9 @@
 ---
 
     Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_ratio_mean")
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-      [1]          NA          NA -0.35713437  0.06353926
+      [1]          NA          NA -0.34141545  0.06991255
 
 ---
 
@@ -4765,9 +4765,9 @@
 ---
 
     Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_ratio_mean")
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-      [1]          NA          NA  0.04450473  0.38331468 -0.06639132
+      [1]          NA          NA  0.03814151  0.35396999 -0.04523356
 
 ---
 
@@ -4801,10 +4801,10 @@
 ---
 
     Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_ratio_mean")
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-       [1]          NA          NA          NA          NA  0.20409342 -0.09896299
-       [7]  0.04043034  0.05784412  0.09339009  0.02399048
+       [1]          NA          NA          NA          NA  0.20454451 -0.08971730
+       [7]  0.04666627  0.06580655  0.07952264  0.02967787
 
 ---
 
@@ -5166,9 +5166,9 @@
 ---
 
     Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_ratio_mean")
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-      [1]         NA 0.01057132
+      [1]          NA 0.006160918
 
 ---
 
@@ -5193,9 +5193,9 @@
 ---
 
     Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_ratio_mean")
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-      [1]         NA         NA -0.1963693 -0.1325674
+      [1]         NA         NA -0.1910656 -0.1422725
 
 ---
 
@@ -5225,9 +5225,9 @@
 ---
 
     Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_ratio_mean")
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-      [1]          NA          NA -0.07497009 -0.35363573  0.22363659
+      [1]          NA          NA -0.07508774 -0.37893707  0.22570289
 
 ---
 
@@ -5261,10 +5261,10 @@
 ---
 
     Code
-      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_ratio_mean")
+      igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-       [1]           NA           NA           NA           NA  0.040928456
-       [6]  0.007316706  0.082845209  0.607323895 -0.017570572  0.125949363
+       [1]          NA          NA          NA          NA  0.04034994  0.00879977
+       [7]  0.08148863  0.60542461 -0.01254060  0.12446858
 
 ---
 

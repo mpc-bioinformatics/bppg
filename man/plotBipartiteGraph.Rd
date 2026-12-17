@@ -10,7 +10,6 @@ plotBipartiteGraph(
   vertex.color = c("mediumseagreen", "cadetblue2", "coral1"),
   vertex.size = 15,
   edge.width = 0.5,
-  imputed_encoding = FALSE,
   node_labels_proteins = "letters",
   node_labels_peptides = "numbers",
   round_digits = 2,
@@ -34,10 +33,6 @@ The size of vertices.}
 \item{edge.width}{\strong{numeric} \cr
 The width of the edges.}
 
-\item{imputed_encoding}{\strong{logical} \cr
-If \code{TRUE} shape will indicate
-imputation}
-
 \item{node_labels_proteins}{\strong{character} \cr
 The type of labels for the proteins. Options
 are "letters" or "accessions".}
@@ -55,6 +50,10 @@ ratios to.}
 file path for optional save of figure.}
 
 \item{...}{Additional arguments for ggsave.}
+
+\item{imputed_encoding}{\strong{logical} \cr
+If \code{TRUE} shape will indicate
+imputation}
 }
 \value{
 Plot of one bipartite graph.
