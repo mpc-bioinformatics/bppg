@@ -2,8 +2,7 @@
 % Please edit documentation in R/01_peptideInput.R
 \name{.extractIntensities}
 \alias{.extractIntensities}
-\title{Helper function that extracts the intensity columns and columns of interest
-from a given dataframe.}
+\title{Helper function for read functions.}
 \usage{
 .extractIntensities(D, col_pattern, rename_columns)
 }
@@ -23,7 +22,7 @@ If \code{TRUE}, "Intensity." or
 returns intensity dataframe
 }
 \description{
-Helper function that extracts the intensity columns and columns of interest
+.extractIntensities extracts the intensity columns and columns of interest
 from a given dataframe.
 }
 \keyword{internal}

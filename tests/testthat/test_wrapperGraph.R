@@ -26,7 +26,7 @@ test_that("test generateGraphsFromQuantData", {
 
     # Load fasta
     file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta", package = "bppg")
-    fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+    fasta <- Biostrings::readAAStringSet(file)
 
     # Load intensity table
     file <- system.file("extdata", "peptides_filtered.txt", package = "bppg")

@@ -1,6 +1,8 @@
 
 
-#' Combine relative quantification results over multiple pairwise comparisons
+#' Combine relative quantification results of bppg
+#' 
+#' Combine results over multiple pairwise comparisons
 #' into a single SummarizedExperiments object.
 #'
 #' @param compResultList \strong{list} \cr
@@ -75,8 +77,9 @@ combineComparisons <- function(compResultList) {
 
 
 
-#' Export SummarizedExperiment object to an Excel file,
-#' with one assay per sheet.
+#' Export SummarizedExperiment object to an Excel file
+#' 
+#' With one assay per sheet.
 #'
 #' @param SE \strong{SummarizedExperiment object} \cr Object to be exported.
 #'      E.g. the result of \code{\link{combineComparisons}}.

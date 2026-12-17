@@ -2,8 +2,7 @@
 % Please edit documentation in R/helpers.R
 \name{.addUniquenessAttributes}
 \alias{.addUniquenessAttributes}
-\title{Adds vertex attributes with uniqueness of peptides and number of unique
-peptides for proteins.}
+\title{Adds vertex attributes with uniqueness of peptides}
 \usage{
 .addUniquenessAttributes(G)
 }

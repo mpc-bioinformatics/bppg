@@ -1,6 +1,13 @@
 # bppg
 
-# 0.99.2
+## 0.99.3
+
+- `Biostrings` added as dependency
+- `aggregateReplicate` and `calculatePeptideRatios` now assert amount of levels
+- Function titles are updated
+
+## 0.99.2
+
 - Replaced limma::strsplit2 with base strsplit.
 - In `normalizePeptideIntensities()` the normalized assay is now added to the object given
 - `digestFASTA()` now supports `Biostrings::AAStringSet`
@@ -11,9 +18,10 @@
 - Small update to vignette
 - Update to descriptions
 
+## 0.99.1
 
-# 0.99.1
 Updated CITATION.
 
-# 0.99.0
+## 0.99.0
+
 Initial submission to BioConductor.

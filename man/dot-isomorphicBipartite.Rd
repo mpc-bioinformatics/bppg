@@ -2,9 +2,7 @@
 % Please edit documentation in R/helpers.R
 \name{.isomorphicBipartite}
 \alias{.isomorphicBipartite}
-\title{Enchanced version of the igraph::isomorphic function that also considers the
-node type in bipartite graphs, e.g. that W- and M-shaped graphs are NOT
-isomorphic}
+\title{Isomorphic which considers node type}
 \usage{
 .isomorphicBipartite(graph1, graph2, ...)
 }

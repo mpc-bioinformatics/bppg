@@ -294,6 +294,8 @@
 
 
 
+#' Set up optimization problem of bppg
+#' 
 #' Function to set up the optimization problem and minimize the sum of squared
 #' error terms
 #'

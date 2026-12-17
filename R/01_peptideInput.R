@@ -6,7 +6,9 @@
 #
 
 
-#' Helper function that extracts the intensity columns and columns of interest
+#' Helper function for read functions.
+#' 
+#' .extractIntensities extracts the intensity columns and columns of interest
 #' from a given dataframe.
 #'
 #' @param D                         \strong{data.frame} \cr

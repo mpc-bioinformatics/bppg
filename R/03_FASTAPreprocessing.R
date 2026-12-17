@@ -34,7 +34,8 @@
 }
 
 #' Digestion of a single protein sequence. 
-#' This was adapted from 
+#' 
+#' A function which digests single protein sequences. This was adapted from 
 #' OrgMassSpecR::Digest() by Nathan Dodder. 
 #'
 #' @param sequence           \strong{character} \cr
