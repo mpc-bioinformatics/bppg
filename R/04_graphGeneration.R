@@ -25,14 +25,16 @@
 #'
 #' @return A list with two dataframes, one for peptide and one for protein
 #'         signatures.
+#' @keywords internal
 #'
 #' @seealso For collapsing graphs: \cr
 #'          [generateGraphsFromFASTA()], [generateQuantGraphs()]
 #'
 #' @examples
-#' library(seqinr)
-#' file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta", package = "bppg")
-#' fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+#' library(Biostrings)
+#' file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta",
+#'      package = "bppg")
+#' fasta <- Biostrings::readAAStringSet(file)
 #' edgelist <- digestFASTA(fasta)
 #' res <- bppg:::.getContractMapping(edgelist)
 #'
@@ -72,14 +74,16 @@
 #'                                 [.getContractMapping()].
 #'
 #' @return An edgelist with collapsed protein and/or peptide nodes.
+#' @keywords internal
 #'
 #' @seealso For graph collapsing: [.getContractMapping()] \cr
 #'          [generateGraphsFromEdgelist()]
 #'
 #' @examples
-#' library(seqinr)
-#' file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta", package = "bppg")
-#' fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+#' library(Biostrings)
+#' file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta",
+#'      package = "bppg")
+#' fasta <- Biostrings::readAAStringSet(file)
 #' edgelist <- digestFASTA(fasta)
 #' vMapping <- bppg:::.getContractMapping(edgelist)
 #' G <- igraph::graph_from_edgelist(as.matrix(edgelist), directed = FALSE)
@@ -117,15 +121,15 @@
     # reset general attributes
     igraph::V(gColl)$type <- vapply(igraph::V(gColl)$type, "[", 1,
         FUN.VALUE = logical(1))
-    igraph::V(gColl)$name <- vapply(igraph::V(gColl)$name, paste, collapse=";",
-        FUN.VALUE = character(1))
+    igraph::V(gColl)$name <- vapply(igraph::V(gColl)$name, paste, 
+        collapse=";", FUN.VALUE = character(1))
     # this is not ordered - > same ratio order
 
 
     if (!is.null(igraph::V(gColl)$pep_logRatio)) {
         pepMask <- !igraph::V(gColl)$type
         if (collPeptNodes) {
-            igraph::V(gColl)$pep_ratio_mean[pepMask] <-
+            igraph::V(gColl)$pep_logRatio_mean[pepMask] <-
                 vapply(igraph::V(gColl)$pep_logRatio[pepMask],
                     median, FUN.VALUE = numeric(1))
             if (!is.null(igraph::V(gColl)$imputed)) {
@@ -153,7 +157,6 @@
                     function(x) { paste(unique(x), collapse = ";")
                     }, FUN.VALUE = character(1))
         }
-        # igraph::V(gColl)$protOrigin[!igraph::V(gColl)$type] <- NA
         igraph::V(gColl)$protOrigin <- vapply(igraph::V(gColl)$protOrigin, "[",
         1, FUN.VALUE = character(1))
     }
@@ -162,6 +165,8 @@
 }
 
 
+#' Generate bipartite peptide-protein graphs
+#' 
 #' Generate bipartite peptide-protein graphs from a list of digested proteins
 #' via an edgelist. Peptide and protein nodes can be contracted.
 #' @inheritParams generateQuantGraphs
@@ -175,14 +180,16 @@
 #' @seealso [digestFASTA()]
 #'
 #' @examples
-#' library(seqinr)
-#' file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta", package = "bppg")
-#' fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+#' library(Biostrings)
+#' file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta",
+#'      package = "bppg")
+#' fasta <- Biostrings::readAAStringSet(file)
 #' edgelist <- digestFASTA(fasta)
 #' res <- bppg::generateGraphsFromEdgelist(edgelist, collProtNodes = TRUE,
 #'     collPeptNodes = TRUE)
 #'
-#' @importFrom igraph graph_from_edgelist set_vertex_attr V
+#' @importFrom igraph decompose graph_from_edgelist set_vertex_attr V
+#' @importFrom checkmate assertDataFrame assertFlag
 #'
 generateGraphsFromEdgelist <- function(edgelist,
     collProtNodes = FALSE,
@@ -245,6 +252,8 @@ generateGraphsFromEdgelist <- function(edgelist,
 
 
 
+#' Generate graphs from peptide ratio table
+#' 
 #' Generate graphs from peptide ratio table, using an edgelist calculated
 #' on the fasta file.
 #'
@@ -275,19 +284,27 @@ generateGraphsFromEdgelist <- function(edgelist,
 #' @seealso [bppg::digestFASTA()]
 #'
 #' @examples
-#' library(seqinr)
-#' file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta", package = "bppg")
-#' fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+#' library(Biostrings)
+#' file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta",
+#'      package = "bppg")
+#' fasta <- Biostrings::readAAStringSet(file)
 #' edgelist <- digestFASTA(fasta)
 #'
 #' file <- system.file("extdata", "peptides_filtered.txt", package = "bppg")
 #' group <- factor(rep(1:9, each = 3))
-#' D <- readMqPeptideTable(path = file, group = group, LFQ = TRUE, remove_contaminants = FALSE)
+#' D <- readMqPeptideTable(path = file, group = group, LFQ = TRUE,
+#'      remove_contaminants = FALSE)
 #' D_norm <- bppg::normalizePeptideIntensities(D)
 #' dAgg <- aggregateReplicates(D_norm)
 #' exp_peptide_ratios <- calculatePeptideRatios(dAgg)
 #'
 #' res <- generateQuantGraphs(exp_peptide_ratios, edgelist)
+#' 
+#' @importFrom checkmate assertCharacter assertClass assertDataFrame assertFlag
+#' @importFrom checkmate assertMatrix assertPathForOutput
+#' @importFrom SummarizedExperiment assays rowData
+#' @importFrom openxlsx write.xlsx
+
 
 generateQuantGraphs <- function(exp_peptide_ratios,
     fasta_edgelist,
@@ -297,7 +314,7 @@ generateQuantGraphs <- function(exp_peptide_ratios,
     collPeptNodes = FALSE,
     suffix = "") {  
     checkmate::assertClass(exp_peptide_ratios, "SummarizedExperiment")
-    checkmate::assertDataFrame(SummarizedExperiment::assays(
+    checkmate::assertMatrix(SummarizedExperiment::assays(
         exp_peptide_ratios)$logRatios, all.missing=FALSE)
     checkmate::assert_logical(S4Vectors::metadata(exp_peptide_ratios)$imputed)
     checkmate::assertDataFrame(fasta_edgelist)
@@ -316,8 +333,10 @@ generateQuantGraphs <- function(exp_peptide_ratios,
                 paste0("edgelist_filtered_", suffix, ".xlsx")),
             overwrite = TRUE, keepNA = TRUE)
     }
-    colnames_split <- limma::strsplit2(colnames(exp_peptide_ratios), "_")
-    comparisons <- paste(colnames_split[, 2], colnames_split[, 3], sep = "_")
+    colnames_split <- t(vapply(strsplit(colnames(exp_peptide_ratios), "_", fixed = TRUE),
+        "[", character(2), 2:3))
+
+    comparisons <- paste(colnames_split[, 1], colnames_split[, 2], sep = "_")
     # first built graphs and try to identify missing type after
     # TODO add some filter again, before it was per graph
     subgraphs <- lapply(seq_len(ncol(exp_peptide_ratios)),

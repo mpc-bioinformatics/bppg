@@ -2,8 +2,7 @@
 % Please edit documentation in R/06_optimization.R
 \name{.minimizeSquaredError}
 \alias{.minimizeSquaredError}
-\title{Function to set up the optimization problem and minimize the sum of squared
-error terms}
+\title{Set up optimization problem of bppg}
 \usage{
 .minimizeSquaredError(G, fixedCi = NULL, verbose = FALSE, control = list())
 }
@@ -51,3 +50,4 @@ G <- graphs$"1_2"[[2]]
 bppg:::.minimizeSquaredError(G)
 
 }
+\keyword{internal}

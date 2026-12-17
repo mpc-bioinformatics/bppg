@@ -2,8 +2,7 @@
 % Please edit documentation in R/04_graphGeneration.R
 \name{generateGraphsFromEdgelist}
 \alias{generateGraphsFromEdgelist}
-\title{Generate bipartite peptide-protein graphs from a list of digested proteins
-via an edgelist. Peptide and protein nodes can be contracted.}
+\title{Generate bipartite peptide-protein graphs}
 \usage{
 generateGraphsFromEdgelist(
   edgelist,
@@ -33,9 +32,10 @@ Generate bipartite peptide-protein graphs from a list of digested proteins
 via an edgelist. Peptide and protein nodes can be contracted.
 }
 \examples{
-library(seqinr)
-file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta", package = "bppg")
-fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+library(Biostrings)
+file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta",
+     package = "bppg")
+fasta <- Biostrings::readAAStringSet(file)
 edgelist <- digestFASTA(fasta)
 res <- bppg::generateGraphsFromEdgelist(edgelist, collProtNodes = TRUE,
     collPeptNodes = TRUE)

@@ -47,13 +47,17 @@ Chosen imputation optional approach, current method:
 A SummarizedExperiment with aggregated intensities ($intensities).
 }
 \description{
-Aggregate replicates of the same experimental group.
+Since this function is part of a bigger workflow where the next step includes
+the calculations of peptide ratios between groups, this function expects at
+least 2 experimental groups.
 }
 \examples{
 file <- system.file("extdata", "peptides_filtered.txt", package = "bppg")
 group <- factor(rep(1:9, each = 3))
-D <- readMqPeptideTable(path = file, group = group, LFQ = TRUE, remove_contaminants = FALSE)
+D <- readMqPeptideTable(path = file, group = group, LFQ = TRUE,
+    remove_contaminants = FALSE)
 D_norm <- bppg::normalizePeptideIntensities(D)
-aggregateReplicates(D_norm)
+group <- factor(rep(1:9, each = 3))
+aggregateReplicates(D_norm, group = group)
 
 }

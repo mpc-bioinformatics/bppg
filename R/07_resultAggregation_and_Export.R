@@ -1,6 +1,8 @@
 
 
-#' Combine relative quantification results over multiple pairwise comparisons
+#' Combine relative quantification results of bppg
+#' 
+#' Combine results over multiple pairwise comparisons
 #' into a single SummarizedExperiments object.
 #'
 #' @param compResultList \strong{list} \cr
@@ -21,13 +23,27 @@
 #' file <- system.file("extdata", "resultsList.rds", package = "bppg")
 #' resultList <- readRDS(file)
 #' SE <- combineComparisons(resultList)
-#'
+#' 
+#' @importFrom checkmate assertClass assertList
+#' @importFrom SummarizedExperiment assay rowData
 combineComparisons <- function(compResultList) {
-
+    checkmate::assertList(compResultList)
+    checkmate::assertClass(compResultList[[1]], "SummarizedExperiment")
     # get union of all row names and sort them
-    all_rows <- Reduce(union, lapply(compResultList, function(x) {
-        return(rownames(SummarizedExperiment::assay(x)))
-    }), init = NULL)
+    if(!is.null(SummarizedExperiment::rowData(compResultList[[1]])$protOrigin)){
+        all_origins <- do.call("rbind", lapply(compResultList, function(x) {
+            return(SummarizedExperiment::rowData(x))
+        }))
+        dup_mask <- duplicated(all_origins)
+        all_origins <- all_origins[!dup_mask,]
+        all_rows <- as.data.frame(all_origins[order(rownames(all_origins)),])
+    } else {
+        all_rows <- Reduce(union, lapply(compResultList, function(x) {
+            return(rownames(SummarizedExperiment::assay(x)))
+        }), init = NULL)
+        all_rows <- data.frame(accession = all_rows[order(all_rows)])
+    }
+
 
     # helper function to harmonize row names
     # (introduce NA rows for missing proteins)
@@ -36,7 +52,7 @@ combineComparisons <- function(compResultList) {
 
         # introduce NA rows for all protein groups not present in this
         # comparison
-        missing <- setdiff(all_rows, rownames(df))
+        missing <- setdiff(all_rows$accession, rownames(df))
         na_rows <- matrix(NA, nrow = length(missing), ncol = ncol(df),
             dimnames = list(missing, colnames(df)))
         df_tmp <- rbind(df, na_rows)
@@ -50,7 +66,7 @@ combineComparisons <- function(compResultList) {
 
     SE <- SummarizedExperiment::SummarizedExperiment(
         assays = df_list_harmonized,
-        rowData = data.frame(accession = rownames(df_list_harmonized[[1]])),
+        rowData = all_rows,
         colData = data.frame(colnames = colnames(df_list_harmonized[[1]])))
 
     return(SE)
@@ -61,8 +77,9 @@ combineComparisons <- function(compResultList) {
 
 
 
-#' Export SummarizedExperiment object to an Excel file,
-#' with one assay per sheet.
+#' Export SummarizedExperiment object to an Excel file
+#' 
+#' With one assay per sheet.
 #'
 #' @param SE \strong{SummarizedExperiment object} \cr Object to be exported.
 #'      E.g. the result of \code{\link{combineComparisons}}.
@@ -84,9 +101,12 @@ combineComparisons <- function(compResultList) {
 #' TMP <- tempdir()
 #' exportSE(SE, file.path(TMP,"results.xlsx"))
 #'
+#' @importFrom checkmate assertClass assertPathForOutput
 #' @importFrom openxlsx addWorksheet createWorkbook saveWorkbook writeData
 #' @importFrom SummarizedExperiment assay assayNames
 exportSE <- function(SE, file) {
+    checkmate::assertClass(SE, "SummarizedExperiment")
+    checkmate::assertPathForOutput(file, overwrite = TRUE)
 
     wb <- openxlsx::createWorkbook()
 

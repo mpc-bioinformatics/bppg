@@ -43,3 +43,4 @@ fun <- bppg:::.calcObjectiveFunction(fixedCi = NULL, M = M, rjLog = rjLog)
 
 
 }
+\keyword{internal}

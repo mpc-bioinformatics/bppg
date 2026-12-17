@@ -32,6 +32,7 @@
 #' \item{res_equ}{vector of error terms for each peptide}
 #' \item{res_squ_err}{sum of squared error terms}
 #' \item{W}{internal weight matrix}
+#' @keywords internal
 #'
 #' @examples
 #' Ri <- c(0.5, 1.3)
@@ -76,6 +77,8 @@
 #'              Contains the protein weights (estimated, sum up to 1)
 #' @return      \strong{data.frame} \cr
 #'              combined information in one data.frame.
+#' @keywords internal
+#' 
 .trackingDataFrame <- function(i, RES, RiLog, Ci){
     track_colnames <- c("iter", "squ_err",
         paste0("RLog", seq_along(RiLog)), paste0("C", seq_along(Ci)))
@@ -104,6 +107,7 @@
 #'
 #' @returns Ci_start: vector with initial start values for Ci for the
 #'                    optimization step
+#' @keywords internal
 #'
 #' @examples
 #' # without fixed Ci -> equal starting weights
@@ -152,6 +156,7 @@
 #'
 #' @returns RiLog_start: vector with inital start values for Ri for the
 #'                    optimization step (log2-scale)
+#' @keywords internal
 #'
 #' @examples
 #' M <- matrix(c(1, 1, 1, 0, 1, 1), ncol = 2, byrow = FALSE)
@@ -193,6 +198,7 @@
 #' \item{eqfun}{function for calculating equality constraints}
 #' \item{eqB}{vector of equality bounds for the variables}
 #' \item{LB}{lower bound for the variables}
+#' @keywords internal
 #'
 #' @details
 #' x is a vector containing first the RiLog values and then the Ci values
@@ -244,6 +250,7 @@
 #'                    Contains the measured peptide ratios (log2-scale).
 #'
 #' @returns objective function that will be minimized
+#' @keywords internal
 #'
 #' @details
 #' The objective function is the sum of squared error terms calculated in
@@ -287,6 +294,8 @@
 
 
 
+#' Set up optimization problem of bppg
+#' 
 #' Function to set up the optimization problem and minimize the sum of squared
 #' error terms
 #'
@@ -317,7 +326,8 @@
 #'  algorithm to converge or stop (see also \code{\link[Rsolnp]{solnp}})}
 #' \item{convergence}{Indicates whether the solver has converged (0) or
 #' not (1 or 2) (see also \code{\link[Rsolnp]{solnp}})}
-#'
+#' @keywords internal
+#' 
 #' @examples
 #' file <- system.file("extdata", "quantGraphs.rds", package = "bppg")
 #' graphs <- readRDS(file)
@@ -363,6 +373,7 @@
         pars <- c(RiLog_start, Ci_start)
     }
     ## initial error term
+    # cat(c("\n\n", Ci_start, "\n"))
     RES <- .errorEquation(RiLog = RiLog_start, Ci = Ci_start, M = M,
         rjLog = rjLog)
     Tracking <- .trackingDataFrame(0, RES, RiLog_start, Ci_start)
@@ -403,6 +414,9 @@
 #'                      bipartite peptide-protein graph
 #' @param n             \strong{integer(1)} \cr
 #'                      number of proteins in the graph
+#' @param verbose       \strong{logical} \cr
+#'                      If \code{TRUE}, print additional information
+#'                      (see \code{\link[Rsolnp]{solnp}} function).   
 #' @param ...           additional arguments for [.minimizeSquaredError()],
 #'                     e.g. verbose, control
 #'
@@ -411,23 +425,26 @@
 #' \item{grid}{gridpoint}
 #' \item{res_Ri_Ci}{multiple values: estimated RiLog and Ci values}
 #' \item{error}{error term}
-.calcResultGridpoint <- function(j, gridpoint, cnames, G, n, ...) {
-	Ci_tmp <- rep(NA, n)
-	Ci_tmp[j] <- gridpoint
+#' @keywords internal
+#' 
+.calcResultGridpoint <- function(j, gridpoint, cnames, G, n, verbose, ...) {
+    Ci_tmp <- rep(NA, n)
+    Ci_tmp[j] <- gridpoint
 
-	RES <- try({
-		.minimizeSquaredError(G, fixedCi = Ci_tmp, ...)
-	})
-	if ("try-error" %in% class(RES)) {
-		res_Ri_Ci <- rep(NA, length(cnames))
-		error <- NA
-	} else {
-		res_Ri_Ci <- c(RES$RiLog, RES$Ci)
-	}
-	names(res_Ri_Ci) <- cnames
-	error <- RES$RES$res_squ_err
-	result <- c(protein = j, grid = gridpoint, res_Ri_Ci, error = error)
-	return(result)
+    RES <- try({
+        .minimizeSquaredError(G, fixedCi = Ci_tmp, verbose = verbose, ...)
+    })
+    if ("try-error" %in% class(RES)) {
+        res_Ri_Ci <- rep(NA, length(cnames))
+        error <- NA
+        if (verbose == TRUE) message(class(RES))
+    } else {
+        res_Ri_Ci <- c(RES$RiLog, RES$Ci)
+        error <- RES$RES$res_squ_err
+    }
+    names(res_Ri_Ci) <- cnames
+    result <- c(protein = j, grid = gridpoint, res_Ri_Ci, error = error)
+    return(result)
 }
 
 
@@ -461,8 +478,8 @@
 #'                                 [.minimizeSquaredError()] function.
 #'
 #' @return
-#' A data.frame containing the optimal Ci and Ri values together with the reached
-#' minimal error term for each grid point.
+#' A data.frame containing the optimal Ci and Ri values together with the 
+#' reached minimal error term for each grid point.
 #'
 #' @export
 #'
@@ -490,26 +507,27 @@
 #' # small example with a small grid size
 #' iterateOverCi(G, gridSize = 100)
 #'
-#' @importFrom checkmate assertClass assertFlag assertIntegerish assertList assertNumeric checkTRUE
+#' @importFrom checkmate assertClass assertFlag assertIntegerish assertList
+#' @importFrom checkmate assertNumeric assertTRUE
 #' @importFrom igraph is_bipartite V
-#' @importFrom  pbapply pbmapply pboptions
+#' @importFrom pbapply pbmapply pboptions
 iterateOverCi <- function(G,
-	gridStart = 0,
-	gridStop = 1,
-	gridSize = 1000,
-	omit_grid_borders = TRUE,
-	extend_grid_at_borders = FALSE,
-	verbose = FALSE,
-	control = list()) {
-	checkmate::assertClass(G, classes = c("igraph"))
-	checkmate::checkTRUE(igraph::is_bipartite(G))
-	checkmate::assertIntegerish(gridSize, lower = 1)
-	checkmate::assertFlag(omit_grid_borders)
-	checkmate::assertFlag(extend_grid_at_borders)
-	checkmate::assertNumeric(gridStart, lower = 0, upper = 1)
-	checkmate::assertNumeric(gridStop, lower = 0, upper = 1)
-	checkmate::assertFlag(verbose)
-	checkmate::assertList(control)
+    gridStart = 0,
+    gridStop = 1,
+    gridSize = 1000,
+    omit_grid_borders = TRUE,
+    extend_grid_at_borders = FALSE,
+    verbose = FALSE,
+    control = list()) {
+    checkmate::assertClass(G, classes = c("igraph"))
+    checkmate::assertTRUE(igraph::is_bipartite(G))
+    checkmate::assertIntegerish(gridSize, lower = 1)
+    checkmate::assertFlag(omit_grid_borders)
+    checkmate::assertFlag(extend_grid_at_borders)
+    checkmate::assertNumeric(gridStart, lower = 0, upper = 1)
+    checkmate::assertNumeric(gridStop, lower = 0, upper = 1)
+    checkmate::assertFlag(verbose)
+    checkmate::assertList(control)
 
     n <- sum(igraph::V(G)$type) ## number of protein groups
     if (n == 1) { # special case for only a single protein group in the graph
@@ -559,6 +577,7 @@ iterateOverCi <- function(G,
 #'
 #' @returns Vector with minimal error, estimate for Ri (single value
 #' or min/max), estimate for Ci (single value or min/max).
+#' @keywords internal
 #'
 .analyseResultSingleProt <- function(protNr, resProt,
     error_tol = 1e-10, ratioLog_tol = 1e-6) {
@@ -645,6 +664,11 @@ iterateOverCi <- function(G,
 #' # small example with a small grid size
 #' res <- iterateOverCi(G, gridSize = 100)
 #' automatedAnalysisIteratedCi(G, res)
+#' 
+#' @importFrom checkmate assertClass assertDataFrame assertFlag assertNumeric
+#' @importFrom igraph V
+#' @importFrom SummarizedExperiment SummarizedExperiment
+#' 
 automatedAnalysisIteratedCi <- function(G,
                                         res,
                                         use_results_from_other_proteins = TRUE,
@@ -652,15 +676,26 @@ automatedAnalysisIteratedCi <- function(G,
                                         job = NULL,
                                         error_tol = 1e-10,
                                         ratioLog_tol = 1e-6) {
+    checkmate::assertClass(G, classes = c("igraph"))
+    checkmate::assertDataFrame(res)
+    checkmate::assertFlag(use_results_from_other_proteins)
+    checkmate::assertFlag(verbose)
+    checkmate::assertClass(job, classes = c("Job"), null.ok = TRUE)
+    checkmate::assertNumeric(error_tol, lower = 0)
+    checkmate::assertNumeric(ratioLog_tol, lower = 0)
 
-	n <- sum(igraph::V(G)$type) ## number of protein groups
-	protData <- data.frame(accessions = igraph::V(G)$name[igraph::V(G)$type])
-
-    # add protOrigin here?
-	if (!is.null(igraph::V(G)$imputed)) {
-		protData$imputed <- igraph::V(G)$imputed[igraph::V(G)$type]
+    n <- sum(igraph::V(G)$type) ## number of protein groups
+    if (!is.null(igraph::V(G)$protOrigin)){
+        metaData <- data.frame(
+            accession = igraph::V(G)$name[igraph::V(G)$type],
+            protOrigin = igraph::V(G)$protOrigin[igraph::V(G)$type])
+    } else {
+        metaData <- data.frame(
+            accession =  igraph::V(G)$name[igraph::V(G)$type])
+    }
+    if (!is.null(igraph::V(G)$imputed)) {
+		metaData$imputed <- igraph::V(G)$imputed[igraph::V(G)$type]
 	} 
-	
 
     if (!is.null(job)) {
         graphID <- job$pars$prob.pars$k
@@ -676,11 +711,11 @@ automatedAnalysisIteratedCi <- function(G,
     # is estimated as 0)
     ind_error_NA <- which(is.na(res$error))
     if (length(ind_error_NA) > 0) {
+        res <- res[-ind_error_NA, ]
         if (verbose) {
             message(length(ind_error_NA),
-                           " grid points with NA or NaN error term were removed.")
-        }
-        res <- res[-ind_error_NA, ]
+                " grid points with NA or NaN objective value were removed.")
+        } # BiocCheck note for "error" in message
     }
 
     f <- function(x, res, error_tol, ratioLog_tol,
@@ -709,7 +744,7 @@ automatedAnalysisIteratedCi <- function(G,
         use_results_from_other_proteins = use_results_from_other_proteins)
 
     # comparison=rep(comparison, n),
-    RES_info <- data.frame(protData, 
+    RES_info <- data.frame(accession = metaData$accession,
         graphID = rep(graphID, n), proteinNr = seq_len(n))
 
 	RES <- cbind(RES_info, as.data.frame(t(RES)))
@@ -717,8 +752,8 @@ automatedAnalysisIteratedCi <- function(G,
 	RES <- RES[, -1] # remove accession, as it is now in rownames
 
     RES_SE <- SummarizedExperiment::SummarizedExperiment(
-        assays = list(results = RES), 
-        rowData = data.frame(protData),
+        assays = list(results = RES),
+        rowData = metaData,
         colData = data.frame(colnames = colnames(RES)))
     return(RES_SE)
 }

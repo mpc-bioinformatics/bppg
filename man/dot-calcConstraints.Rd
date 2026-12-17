@@ -47,3 +47,4 @@ bppg:::.calcConstraints(fixedCi = NULL, m = 3)
 bppg:::.calcConstraints(fixedCi = c(NA, 0.8, NA), m = 3)
 
 }
+\keyword{internal}

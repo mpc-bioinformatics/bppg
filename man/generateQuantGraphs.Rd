@@ -2,8 +2,7 @@
 % Please edit documentation in R/04_graphGeneration.R
 \name{generateQuantGraphs}
 \alias{generateQuantGraphs}
-\title{Generate graphs from peptide ratio table, using an edgelist calculated
-on the fasta file.}
+\title{Generate graphs from peptide ratio table}
 \usage{
 generateQuantGraphs(
   exp_peptide_ratios,
@@ -51,19 +50,22 @@ Generate graphs from peptide ratio table, using an edgelist calculated
 on the fasta file.
 }
 \examples{
-library(seqinr)
-file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta", package = "bppg")
-fasta <- seqinr::read.fasta(file = file, seqtype = "AA", as.string = TRUE)
+library(Biostrings)
+file <- system.file("extdata", "uniprot_proteome_Scerevisiae_filtered.fasta",
+     package = "bppg")
+fasta <- Biostrings::readAAStringSet(file)
 edgelist <- digestFASTA(fasta)
 
 file <- system.file("extdata", "peptides_filtered.txt", package = "bppg")
 group <- factor(rep(1:9, each = 3))
-D <- readMqPeptideTable(path = file, group = group, LFQ = TRUE, remove_contaminants = FALSE)
+D <- readMqPeptideTable(path = file, group = group, LFQ = TRUE,
+     remove_contaminants = FALSE)
 D_norm <- bppg::normalizePeptideIntensities(D)
 dAgg <- aggregateReplicates(D_norm)
 exp_peptide_ratios <- calculatePeptideRatios(dAgg)
 
 res <- generateQuantGraphs(exp_peptide_ratios, edgelist)
+
 }
 \seealso{
 \code{\link[=digestFASTA]{digestFASTA()}}

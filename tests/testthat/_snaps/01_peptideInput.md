@@ -1,3 +1,1457 @@
+# read FragPipe Output table
+
+    Code
+      D1
+    Output
+      class: SummarizedExperiment 
+      dim: 56 27 
+      metadata(0):
+      assays(1): intensities
+      rownames(56): AAADALSDLEIK AAADALSDLEIKDSK ...
+        YFLDALPVALLGMNADLMNQYVEFVADR YHEIWQAYK
+      rowData names(1): Sequence
+      colnames(27): X12500amol_1 X12500amol_2 ... X00050amol_26 X00050amol_27
+      colData names(1): sample
+
+---
+
+    Code
+      ceiling(SummarizedExperiment::assays(D1)$intensities)
+    Output
+                                    X12500amol_1 X12500amol_2 X12500amol_3
+      AAADALSDLEIK                      16660091     16323178     17298806
+      AAADALSDLEIKDSK                    6175501      6883170      6649613
+      AAGLTAAYAR                        50664624     45957620     42893008
+      AANLGGVAVSGLEMAQNSQK                    NA           NA           NA
+      AANLGGVAVSGLEMAQNSQR              23208640     21944222     19847992
+      ANELLINVK                        131499184     72217464     58916684
+      ANGTTVLVGMPAGAK                         NA      2615513      1956361
+      APEAEQVLSAAATFPIAQPATDVEAR        22257000     21787972     23117052
+      ATDGGAHGVINVSVSEAAIEASTR          12705491     14613132     16281006
+      AVQDNGESAFR                       10152627     10655229      9850081
+      CCSDVFNQVVK                       41217368     40702972     40272800
+      CSSDVFNHVVK                        2854209           NA           NA
+      DAVWFGPPK                               NA           NA           NA
+      DEGLHTDFACLLFAHLK                  2316547      3489598      2413868
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR     11484816     13142636     12704731
+      DIHDWNNR                           1432927      1572426      1258790
+      DIPVPEPKPNEILINVK                 31843328     30538440     30665996
+      DIPVPKPK                          52647740     51280264     49098492
+      DIPVPKPKPNELLINVK                       NA           NA           NA
+      DIVGAVLK                          35849292     38611148     36694012
+      DIVSAVVK                                NA           NA           NA
+      EALDFFAR                         144335696    143663200    142131168
+      EALDFFSR                           5409440      4937898      5096693
+      FHPSVNLSILK                       41675920     41795460     42734532
+      FIAEGSNMGSTPEAIAVFETAR            26768948     25924216     27617288
+      GMMPGLTFSNELICR                    6749334           NA      6009475
+      IAPRPLDLLRPVVR                    12983798     14764920     16258448
+      ICYAFMR                            7077311      6615372      7313773
+      IGDYAGIK                          17597812     24632956     89244856
+      IMINCFNECIDYAK                    10248893      8864130      8868753
+      ITWTSER                           14094202     14257148     12166455
+      IVGLSELPK                         14039759     12656728     12722021
+      IVTEAVEIEQR                       15241349     15443454     14426457
+      NKPDPAIVEK                        13822061     13179719     12401665
+      SISIVGSYVGNR                     197416112    210896720    197820176
+      SLEEIVDEYSTFSESK                   7038281      5773411      6717431
+      SLEQIVNEYSTFSENK                  31163504     23231938     21285180
+      STATGPSEAVWYGPPK                  33732536     33050214     31739314
+      VDIALPCATQNEVSGEEAK               37521188     34652660     35182592
+      VGDLAGIK                                NA           NA           NA
+      VHFDQAGK                           7162539      7493533      8393470
+      VHFDQAGKK                               NA           NA           NA
+      VIELGGTVVSLSDSK                   12409758     12194792     11933417
+      VKVHFDQAGK                              NA           NA           NA
+      VLGIDAGEEK                         4412748      4592458      2400780
+      VLGIDAGEEKEK                            NA      3150520      2653663
+      VLGIDGGEGK                        16923064     15676497     16576612
+      VLGIDGGEGKEELFR                  245174528    253224576    250229696
+      VLPIVSVPER                        13399222     30700562     30214328
+      VTISGSGNVAQYAALK                        NA           NA           NA
+      VTWENDKGEQEVAQGYR                 27211094     24460330     26592682
+      VTWENDNGEQEVAQGYR                  2225339      1492535      1091158
+      VYDLMEK                                 NA           NA           NA
+      WIQDADALFGER                      15335661     13639781     14241814
+      YFLDALPVALLGMNADLMNQYVEFVADR      17406602     19890862     17477080
+      YHEIWQAYK                               NA           NA           NA
+                                    X00125amol_4 X00125amol_5 X00125amol_6
+      AAADALSDLEIK                      18720484           NA           NA
+      AAADALSDLEIKDSK                   10972898     11342712     11448656
+      AAGLTAAYAR                        52237876     50498304     52709796
+      AANLGGVAVSGLEMAQNSQK               6238824      6468571      7061726
+      AANLGGVAVSGLEMAQNSQR              24656808     26069882     22964484
+      ANELLINVK                        128104856     82886408    133627024
+      ANGTTVLVGMPAGAK                     115822      1379707           NA
+      APEAEQVLSAAATFPIAQPATDVEAR         3283849     19588008           NA
+      ATDGGAHGVINVSVSEAAIEASTR           9060527     10369961     12119284
+      AVQDNGESAFR                       12683695     12009032     12704845
+      CCSDVFNQVVK                       48827036     48742680     45231516
+      CSSDVFNHVVK                        3700082      3772577      3133452
+      DAVWFGPPK                               NA     27085950           NA
+      DEGLHTDFACLLFAHLK                  1310320      2435262      3021355
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR     22002296     18430470     23525034
+      DIHDWNNR                           1448929      1576699      1340544
+      DIPVPEPKPNEILINVK                 16754882     28370870     31989026
+      DIPVPKPK                          30310182     68830344     10355419
+      DIPVPKPKPNELLINVK                       NA           NA           NA
+      DIVGAVLK                          40575636     23610014     39584316
+      DIVSAVVK                                NA           NA           NA
+      EALDFFAR                         158724608    162808080    156249664
+      EALDFFSR                           5116663      5538260      4975929
+      FHPSVNLSILK                        7892668      8670908      7371482
+      FIAEGSNMGSTPEAIAVFETAR            34401144     33077780     29619612
+      GMMPGLTFSNELICR                    6237984      5110547      5691994
+      IAPRPLDLLRPVVR                    20587516     24595374     25337666
+      ICYAFMR                           10218990      9588106           NA
+      IGDYAGIK                          18897402     16543222     20737782
+      IMINCFNECIDYAK                     9980778     10607803      9567532
+      ITWTSER                           14337010     14149094     13645510
+      IVGLSELPK                         14289693     16073002     14996138
+      IVTEAVEIEQR                       15306459     15447061     14547581
+      NKPDPAIVEK                        15909316     16597573     15547880
+      SISIVGSYVGNR                     205461152    215511840    209203904
+      SLEEIVDEYSTFSESK                   5226790      5974976      7167488
+      SLEQIVNEYSTFSENK                  32713454     21769342     28367608
+      STATGPSEAVWYGPPK                  27358150     33949196     38355960
+      VDIALPCATQNEVSGEEAK               37412504     39527008     38788088
+      VGDLAGIK                                NA           NA           NA
+      VHFDQAGK                          11492012     10871177      9369949
+      VHFDQAGKK                           903016           NA           NA
+      VIELGGTVVSLSDSK                   13474723     12315129     11844407
+      VKVHFDQAGK                              NA           NA           NA
+      VLGIDAGEEK                              NA      3838526      3578399
+      VLGIDAGEEKEK                       6323847      4187851      6123861
+      VLGIDGGEGK                         9281696      9012668      7929316
+      VLGIDGGEGKEELFR                  362196224    316812064    272619168
+      VLPIVSVPER                        29216640     12491943     27639594
+      VTISGSGNVAQYAALK                        NA           NA           NA
+      VTWENDKGEQEVAQGYR                 35068648     32311864     32133120
+      VTWENDNGEQEVAQGYR                  1929964      2051902      2005732
+      VYDLMEK                                 NA           NA           NA
+      WIQDADALFGER                      13804545     13174386     13514189
+      YFLDALPVALLGMNADLMNQYVEFVADR      18513336     16200191     16814326
+      YHEIWQAYK                               NA           NA           NA
+                                    X25000amol_7 X25000amol_8 X25000amol_9
+      AAADALSDLEIK                      15095092     20916518     18092006
+      AAADALSDLEIKDSK                    6259866      6949910      7377443
+      AAGLTAAYAR                        44923996     62198864     59805652
+      AANLGGVAVSGLEMAQNSQK                    NA           NA           NA
+      AANLGGVAVSGLEMAQNSQR              19574036     27088676     21586448
+      ANELLINVK                         69232104    179650752     76754616
+      ANGTTVLVGMPAGAK                     107905      2735031           NA
+      APEAEQVLSAAATFPIAQPATDVEAR        23631312     30303920           NA
+      ATDGGAHGVINVSVSEAAIEASTR          12925076     12641358     16146998
+      AVQDNGESAFR                       10379728     14145952     14007958
+      CCSDVFNQVVK                       37673056     51322492     44012456
+      CSSDVFNHVVK                             NA      2242423      3574236
+      DAVWFGPPK                               NA           NA           NA
+      DEGLHTDFACLLFAHLK                  3204200      3446689      3775672
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR     15021760     15174610     14032761
+      DIHDWNNR                           1455473           NA      2171138
+      DIPVPEPKPNEILINVK                 30142702     40836680     34420668
+      DIPVPKPK                          56190612     70077224     65515364
+      DIPVPKPKPNELLINVK                       NA           NA           NA
+      DIVGAVLK                          32892946     51391584     45523748
+      DIVSAVVK                                NA           NA           NA
+      EALDFFAR                         133383192    190626192    152814928
+      EALDFFSR                           4256725      5947657      4878852
+      FHPSVNLSILK                       41601388     54020284     46622904
+      FIAEGSNMGSTPEAIAVFETAR            19833616     32803796     27799648
+      GMMPGLTFSNELICR                    7077359      8163223      6933592
+      IAPRPLDLLRPVVR                    12680532     17169764     14584777
+      ICYAFMR                            6328332      7451789      7313330
+      IGDYAGIK                          27150348     42932032     34306332
+      IMINCFNECIDYAK                     8091132     10226996      9032639
+      ITWTSER                           12805046     17750182     16788356
+      IVGLSELPK                         14005584     16640459     14837210
+      IVTEAVEIEQR                       15747279     21721820     17492600
+      NKPDPAIVEK                        14193911     19013752     17844664
+      SISIVGSYVGNR                     202224176    268047360    226595568
+      SLEEIVDEYSTFSESK                   5432682      5712274      5808808
+      SLEQIVNEYSTFSENK                  21781766     24832864     26519944
+      STATGPSEAVWYGPPK                   5157584     43664056     35949992
+      VDIALPCATQNEVSGEEAK               33570404     46171072     39954960
+      VGDLAGIK                                NA           NA           NA
+      VHFDQAGK                           7814195      9689494     10426070
+      VHFDQAGKK                               NA           NA           NA
+      VIELGGTVVSLSDSK                   11620443     15282994     14178375
+      VKVHFDQAGK                              NA           NA           NA
+      VLGIDAGEEK                         1226334      6888371      7021689
+      VLGIDAGEEKEK                            NA           NA           NA
+      VLGIDGGEGK                        16061700     25690674     23413072
+      VLGIDGGEGKEELFR                  235829472    265839488    246467744
+      VLPIVSVPER                        13204528     17506694     33422056
+      VTISGSGNVAQYAALK                        NA           NA           NA
+      VTWENDKGEQEVAQGYR                 25259102     27069982     28076856
+      VTWENDNGEQEVAQGYR                  1538275      1586700      1493910
+      VYDLMEK                                 NA           NA           NA
+      WIQDADALFGER                      14206174     16167786     16288937
+      YFLDALPVALLGMNADLMNQYVEFVADR      17933010     19159070     21521144
+      YHEIWQAYK                               NA           NA           NA
+                                    X02500amol_10 X02500amol_11 X02500amol_12
+      AAADALSDLEIK                       15727362      16415339      16067322
+      AAADALSDLEIKDSK                     6846889       6577292       7582225
+      AAGLTAAYAR                         44056176      44803648      47686492
+      AANLGGVAVSGLEMAQNSQK                1954012       5869354       6083535
+      AANLGGVAVSGLEMAQNSQR               23474020      21675104      22744182
+      ANELLINVK                          81229776     112902888     126811848
+      ANGTTVLVGMPAGAK                          NA            NA            NA
+      APEAEQVLSAAATFPIAQPATDVEAR         23715532      22342180      22624620
+      ATDGGAHGVINVSVSEAAIEASTR            9505271      11907872      13282698
+      AVQDNGESAFR                        11621514      11262419      11520064
+      CCSDVFNQVVK                        44495416      42731896      44967616
+      CSSDVFNHVVK                         1988839       2329175       2406158
+      DAVWFGPPK                                NA            NA            NA
+      DEGLHTDFACLLFAHLK                   2799401       3184805       2634233
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR      12696330      15412163      13156537
+      DIHDWNNR                            1446406       1713295       1055331
+      DIPVPEPKPNEILINVK                  32612942      33114798      34667520
+      DIPVPKPK                           53339164      49666280      49900504
+      DIPVPKPKPNELLINVK                        NA            NA            NA
+      DIVGAVLK                           39307684      37201936      36889784
+      DIVSAVVK                                 NA            NA            NA
+      EALDFFAR                          151561552     149299328     152923792
+      EALDFFSR                            5063661       5087528       4908037
+      FHPSVNLSILK                        44386032      45813012      42011908
+      FIAEGSNMGSTPEAIAVFETAR             28224432      29104368      25264640
+      GMMPGLTFSNELICR                     6192352       6879718       7429992
+      IAPRPLDLLRPVVR                     15982781      16664542      14223124
+      ICYAFMR                             6813593       7275324       7596584
+      IGDYAGIK                           21363350      19312496      18705578
+      IMINCFNECIDYAK                      8176213       9238131       9425569
+      ITWTSER                            13814952      12631795      14107541
+      IVGLSELPK                          14463209      15144304      15906892
+      IVTEAVEIEQR                        13986346      13224527      13915042
+      NKPDPAIVEK                         14516588      14533515      13723346
+      SISIVGSYVGNR                      204803792     192159072     199578448
+      SLEEIVDEYSTFSESK                    6867613       8027432       5862909
+      SLEQIVNEYSTFSENK                   29415838      32582280      24691500
+      STATGPSEAVWYGPPK                   11332475      37267528      35095124
+      VDIALPCATQNEVSGEEAK                38288128      38579240      37499464
+      VGDLAGIK                                 NA            NA            NA
+      VHFDQAGK                            7574634       7476079       8151144
+      VHFDQAGKK                                NA            NA            NA
+      VIELGGTVVSLSDSK                    11673200      11399138      11307663
+      VKVHFDQAGK                               NA            NA            NA
+      VLGIDAGEEK                          4179376       3995589       4299318
+      VLGIDAGEEKEK                        2239575       2994430       4336466
+      VLGIDGGEGK                         14642058      14487706      14797706
+      VLGIDGGEGKEELFR                   230019856     243043776     272961824
+      VLPIVSVPER                         10285411      29658798      32330072
+      VTISGSGNVAQYAALK                         NA            NA            NA
+      VTWENDKGEQEVAQGYR                  26390696      24318492      25980540
+      VTWENDNGEQEVAQGYR                   1940409       2117412       1569083
+      VYDLMEK                                  NA            NA            NA
+      WIQDADALFGER                       15902484      17497958      16881698
+      YFLDALPVALLGMNADLMNQYVEFVADR       17174360      16157694      15929807
+      YHEIWQAYK                                NA            NA            NA
+                                    X00250amol_13 X00250amol_14 X00250amol_15
+      AAADALSDLEIK                       14650810      14184984      15670659
+      AAADALSDLEIKDSK                    10031345      11549492      11755899
+      AAGLTAAYAR                         47915144      46670928      47595672
+      AANLGGVAVSGLEMAQNSQK                6309355       6400828       6299309
+      AANLGGVAVSGLEMAQNSQR               22572020      22591486      24018152
+      ANELLINVK                          71422992     130183680     127739832
+      ANGTTVLVGMPAGAK                      153518            NA        694540
+      APEAEQVLSAAATFPIAQPATDVEAR         12040034      14779541      13757152
+      ATDGGAHGVINVSVSEAAIEASTR           11895755      12689912      13530926
+      AVQDNGESAFR                        11732520      10788664      10429924
+      CCSDVFNQVVK                        41424864      47029724      47235608
+      CSSDVFNHVVK                         2847703       2934318       2814663
+      DAVWFGPPK                                NA            NA      24908776
+      DEGLHTDFACLLFAHLK                   1387920       3157181       2546033
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR      19190556      20985308      18330854
+      DIHDWNNR                            1528941       1409498       1203344
+      DIPVPEPKPNEILINVK                  34813916      14746562      30120776
+      DIPVPKPK                           58639972      61561444      56949416
+      DIPVPKPKPNELLINVK                        NA            NA            NA
+      DIVGAVLK                           36628644      37856056      34209252
+      DIVSAVVK                                 NA            NA            NA
+      EALDFFAR                          142583008     147526608     159145664
+      EALDFFSR                            4927599       4955110       5361476
+      FHPSVNLSILK                        12595698       7563903       7835772
+      FIAEGSNMGSTPEAIAVFETAR             29321504      30145512      30795368
+      GMMPGLTFSNELICR                     5111623       7166785       6644480
+      IAPRPLDLLRPVVR                     20452980      22524234      20525948
+      ICYAFMR                             7981887       9527861       9296609
+      IGDYAGIK                           19220224      25314628      15434977
+      IMINCFNECIDYAK                      9908359       9914862      11501108
+      ITWTSER                            13275469      12883100      12714821
+      IVGLSELPK                          12360754      14196378      15307652
+      IVTEAVEIEQR                        14514474      14110228      15606699
+      NKPDPAIVEK                         15083750      15898443      15632512
+      SISIVGSYVGNR                      187239360     203869008     111068800
+      SLEEIVDEYSTFSESK                    5707765       6294375       5750520
+      SLEQIVNEYSTFSENK                   31463814      31653848      31194010
+      STATGPSEAVWYGPPK                    6921286      34943632       6690481
+      VDIALPCATQNEVSGEEAK                34530488      30436440      37316732
+      VGDLAGIK                                 NA            NA            NA
+      VHFDQAGK                            7661172       8479784       7656383
+      VHFDQAGKK                                NA            NA            NA
+      VIELGGTVVSLSDSK                    10833894      11794306      11652597
+      VKVHFDQAGK                               NA            NA            NA
+      VLGIDAGEEK                          3406792       3459344            NA
+      VLGIDAGEEKEK                        1447752       4310324       7081323
+      VLGIDGGEGK                          8179079       8392483       8722750
+      VLGIDGGEGKEELFR                   254518096     272659168     289409184
+      VLPIVSVPER                         26107066      26715040      30610234
+      VTISGSGNVAQYAALK                         NA            NA            NA
+      VTWENDKGEQEVAQGYR                  26981580      30872694      29173574
+      VTWENDNGEQEVAQGYR                   2244021       1001634       2084472
+      VYDLMEK                                  NA            NA       2658839
+      WIQDADALFGER                       12206578      12963664      13555982
+      YFLDALPVALLGMNADLMNQYVEFVADR       18162096      15603493      17345396
+      YHEIWQAYK                                NA            NA            NA
+                                    X50000amol_16 X50000amol_17 X50000amol_18
+      AAADALSDLEIK                       20097194      20392496      19201432
+      AAADALSDLEIKDSK                     9461958      10013490       8984850
+      AAGLTAAYAR                         59292308      58201012      60803696
+      AANLGGVAVSGLEMAQNSQK                     NA            NA            NA
+      AANLGGVAVSGLEMAQNSQR               24339804      20682242      21185518
+      ANELLINVK                          94227256      77019728      80819888
+      ANGTTVLVGMPAGAK                     1074807       2821098       1409265
+      APEAEQVLSAAATFPIAQPATDVEAR         25559998      22537076      23814924
+      ATDGGAHGVINVSVSEAAIEASTR           18931180      25493680      20995826
+      AVQDNGESAFR                        13291108      13159595      13049649
+      CCSDVFNQVVK                        51749692      50760936      48235872
+      CSSDVFNHVVK                              NA            NA            NA
+      DAVWFGPPK                                NA            NA      37780732
+      DEGLHTDFACLLFAHLK                   5009634       2993043       4318626
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR      12646471      11515427      10895787
+      DIHDWNNR                            2182686       2083162       2213801
+      DIPVPEPKPNEILINVK                  34932416      30299232      34063552
+      DIPVPKPK                           71682888      73035816      39473344
+      DIPVPKPKPNELLINVK                        NA            NA            NA
+      DIVGAVLK                           50729680      48280100      45695764
+      DIVSAVVK                                 NA            NA            NA
+      EALDFFAR                          175977216     170697696     164780160
+      EALDFFSR                            6354003       5840071       5520620
+      FHPSVNLSILK                        49444708      17229064      20283782
+      FIAEGSNMGSTPEAIAVFETAR             29070728      21219730      25778940
+      GMMPGLTFSNELICR                     7346210       7831343       4947371
+      IAPRPLDLLRPVVR                     18632710      15481304      17142548
+      ICYAFMR                             8750931       7505615       8460419
+      IGDYAGIK                           42090052     133881384     134956272
+      IMINCFNECIDYAK                     10632306       9843538       9488800
+      ITWTSER                            14015593       6118963      14362391
+      IVGLSELPK                          17914548      16627818      16910894
+      IVTEAVEIEQR                        23811012      24928354      22857772
+      NKPDPAIVEK                         19934838      19983408      20535144
+      SISIVGSYVGNR                      273990048     271280128     250265200
+      SLEEIVDEYSTFSESK                         NA       5779023       5104555
+      SLEQIVNEYSTFSENK                   24992194      20035476      25192352
+      STATGPSEAVWYGPPK                   38044188       7203258      34957304
+      VDIALPCATQNEVSGEEAK                46458124      42721952      38366632
+      VGDLAGIK                                 NA            NA            NA
+      VHFDQAGK                           14630182      18862436      18720100
+      VHFDQAGKK                                NA            NA            NA
+      VIELGGTVVSLSDSK                    14932316      12424974      13175102
+      VKVHFDQAGK                               NA            NA            NA
+      VLGIDAGEEK                          6501753       3236959            NA
+      VLGIDAGEEKEK                             NA            NA            NA
+      VLGIDGGEGK                         21730918      22729176      22288298
+      VLGIDGGEGKEELFR                   310732800     308248832     293879648
+      VLPIVSVPER                         38321944      36753872      33245134
+      VTISGSGNVAQYAALK                         NA            NA            NA
+      VTWENDKGEQEVAQGYR                  29334850      34406604      31665038
+      VTWENDNGEQEVAQGYR                   2196545       1868024            NA
+      VYDLMEK                                  NA            NA            NA
+      WIQDADALFGER                       14791715      14164882      13211582
+      YFLDALPVALLGMNADLMNQYVEFVADR       18627628      19885972      18657506
+      YHEIWQAYK                                NA            NA            NA
+                                    X05000amol_19 X05000amol_20 X05000amol_21
+      AAADALSDLEIK                       17433138      16814266      16672050
+      AAADALSDLEIKDSK                     8296377       6493854       6648468
+      AAGLTAAYAR                         46950028      47015204      46579580
+      AANLGGVAVSGLEMAQNSQK                6246498       5735264            NA
+      AANLGGVAVSGLEMAQNSQR               23459172      23548334      21888064
+      ANELLINVK                         120102184      81771072     119824456
+      ANGTTVLVGMPAGAK                          NA       1179762            NA
+      APEAEQVLSAAATFPIAQPATDVEAR         19155002      22861380      22084794
+      ATDGGAHGVINVSVSEAAIEASTR           12064686      11937126      13786568
+      AVQDNGESAFR                        10413330      11146405      11243084
+      CCSDVFNQVVK                        45498428      44087808      42410296
+      CSSDVFNHVVK                         2761542       2245315       2207967
+      DAVWFGPPK                                NA            NA            NA
+      DEGLHTDFACLLFAHLK                   2117499       2761318       3260441
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR      14700162      15770297      13345114
+      DIHDWNNR                            1243386       1565316       1232261
+      DIPVPEPKPNEILINVK                  32025276      31038142      33121140
+      DIPVPKPK                           61558740      59991384      52443080
+      DIPVPKPKPNELLINVK                        NA            NA            NA
+      DIVGAVLK                           39581620      36959604      32796010
+      DIVSAVVK                                 NA            NA            NA
+      EALDFFAR                          155374992     151091568     144267088
+      EALDFFSR                            5077645       4679563       5327363
+      FHPSVNLSILK                        43575888      42147152      44000240
+      FIAEGSNMGSTPEAIAVFETAR             26583856      28080308      24253970
+      GMMPGLTFSNELICR                     6268809       5519152       6372899
+      IAPRPLDLLRPVVR                     14334816      14758060      14172892
+      ICYAFMR                             7657606       7176212       7677985
+      IGDYAGIK                           24982260      20317830      23805188
+      IMINCFNECIDYAK                     10079241       9642958       8843318
+      ITWTSER                            12872000      14573153      13076167
+      IVGLSELPK                          14161978      13632104      15540326
+      IVTEAVEIEQR                        14259755      14327966      14350927
+      NKPDPAIVEK                         14202124      14240775      13066058
+      SISIVGSYVGNR                      211530048     218607776     117287408
+      SLEEIVDEYSTFSESK                    5391340       5250193       5621852
+      SLEQIVNEYSTFSENK                   21868472      31877228      31173398
+      STATGPSEAVWYGPPK                   37784276      38599108      38027720
+      VDIALPCATQNEVSGEEAK                36925748      36069692      35994016
+      VGDLAGIK                                 NA            NA            NA
+      VHFDQAGK                            7371118       6982594       6812696
+      VHFDQAGKK                                NA            NA            NA
+      VIELGGTVVSLSDSK                    11648463      12849290      11471655
+      VKVHFDQAGK                               NA            NA            NA
+      VLGIDAGEEK                          4496660       4463742       4143615
+      VLGIDAGEEKEK                        2582995            NA            NA
+      VLGIDGGEGK                         15327436      15764213      15116934
+      VLGIDGGEGKEELFR                   246493248     247013328     251923296
+      VLPIVSVPER                          8668736      31656514      32286958
+      VTISGSGNVAQYAALK                         NA            NA            NA
+      VTWENDKGEQEVAQGYR                  28550234      29106638      23044130
+      VTWENDNGEQEVAQGYR                   1549740       2254093       1893587
+      VYDLMEK                                  NA            NA            NA
+      WIQDADALFGER                       16542025      17730230      16432177
+      YFLDALPVALLGMNADLMNQYVEFVADR       16353712      14952015      14334848
+      YHEIWQAYK                                NA            NA            NA
+                                    X00500amol_22 X00500amol_23 X00500amol_24
+      AAADALSDLEIK                       16241769      16547102      17103176
+      AAADALSDLEIKDSK                    11874900      13444277      11704098
+      AAGLTAAYAR                         52204224      52682908      53819564
+      AANLGGVAVSGLEMAQNSQK                7022846       8644693       7242016
+      AANLGGVAVSGLEMAQNSQR               24304200      24394268      25473692
+      ANELLINVK                         146907280     132657224      94289320
+      ANGTTVLVGMPAGAK                          NA       1580351        583920
+      APEAEQVLSAAATFPIAQPATDVEAR          5336917       2550999      16019116
+      ATDGGAHGVINVSVSEAAIEASTR           12315551      14289372      13368371
+      AVQDNGESAFR                        11790422      12364597      13021226
+      CCSDVFNQVVK                        43381032      49102848      44540428
+      CSSDVFNHVVK                         3142081       2816871       2562534
+      DAVWFGPPK                                NA            NA      93315200
+      DEGLHTDFACLLFAHLK                   2292896       2227303       2777201
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR      17737958      19042758      20067188
+      DIHDWNNR                            1548212       1302651       1412383
+      DIPVPEPKPNEILINVK                  38464368      29523196      12535777
+      DIPVPKPK                           71922168      67592464      66379188
+      DIPVPKPKPNELLINVK                        NA            NA            NA
+      DIVGAVLK                           42382628      33119636      19413478
+      DIVSAVVK                            4910980            NA       7002706
+      EALDFFAR                          164647792     166064016     162734352
+      EALDFFSR                            4975440       5206034       5671098
+      FHPSVNLSILK                        18364534      11798363      13677464
+      FIAEGSNMGSTPEAIAVFETAR             30464300      32652292      35043916
+      GMMPGLTFSNELICR                     8371603       6020977       5213889
+      IAPRPLDLLRPVVR                     21997912      23567238      25495506
+      ICYAFMR                             9975436       9904451      10211527
+      IGDYAGIK                           20843288      21116736      18582498
+      IMINCFNECIDYAK                     11463417      11086691       8852520
+      ITWTSER                            15407992      14821705      14381612
+      IVGLSELPK                          16283978      17830696      17570164
+      IVTEAVEIEQR                        16242140      14818447      12853441
+      NKPDPAIVEK                         17914534      18154344      16417652
+      SISIVGSYVGNR                      228128208     216813840     215999808
+      SLEEIVDEYSTFSESK                    7584804       6661019       5961774
+      SLEQIVNEYSTFSENK                   30297990      29393852      21822246
+      STATGPSEAVWYGPPK                   37336940      39644956      37020460
+      VDIALPCATQNEVSGEEAK                41249888      42061944      39975864
+      VGDLAGIK                                 NA            NA            NA
+      VHFDQAGK                            8492644       9026544       8245127
+      VHFDQAGKK                                NA            NA            NA
+      VIELGGTVVSLSDSK                    12319118      12544567      11599452
+      VKVHFDQAGK                               NA            NA            NA
+      VLGIDAGEEK                          3357659       3395739       3344494
+      VLGIDAGEEKEK                        3540508       3736505       7323935
+      VLGIDGGEGK                          8632876       8205715       8250291
+      VLGIDGGEGKEELFR                   268017216     307231744     301406848
+      VLPIVSVPER                         34275200      32848434      16070409
+      VTISGSGNVAQYAALK                         NA            NA            NA
+      VTWENDKGEQEVAQGYR                  31237008      31587380      31373820
+      VTWENDNGEQEVAQGYR                   2870480       2511262       1913293
+      VYDLMEK                                  NA            NA            NA
+      WIQDADALFGER                       12794925      13238218      13029265
+      YFLDALPVALLGMNADLMNQYVEFVADR       18498924      16480001      17736366
+      YHEIWQAYK                                NA            NA            NA
+                                    X00050amol_25 X00050amol_26 X00050amol_27
+      AAADALSDLEIK                       15837018      15777189            NA
+      AAADALSDLEIKDSK                    12706037      11765338      12136474
+      AAGLTAAYAR                         42405088      48333608      48317352
+      AANLGGVAVSGLEMAQNSQK                1194559       1853151       5294388
+      AANLGGVAVSGLEMAQNSQR               25183894      24311752      25558928
+      ANELLINVK                         143336576     135581888     141564000
+      ANGTTVLVGMPAGAK                    17193102      15542036      15307682
+      APEAEQVLSAAATFPIAQPATDVEAR          3471052      15154679      16427805
+      ATDGGAHGVINVSVSEAAIEASTR           20650100      13667376      12610883
+      AVQDNGESAFR                        14142187      13486527        507371
+      CCSDVFNQVVK                        59145592      56774912      56625780
+      CSSDVFNHVVK                         5384400       3588276       4056206
+      DAVWFGPPK                                NA            NA            NA
+      DEGLHTDFACLLFAHLK                  11195082       6491462       3889718
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR      24432896      21866640      23865398
+      DIHDWNNR                            1702219       1900529       1832860
+      DIPVPEPKPNEILINVK                  36582944      32649746      30100972
+      DIPVPKPK                           59278012       9145546      22971464
+      DIPVPKPKPNELLINVK                   6593733       4241591            NA
+      DIVGAVLK                           45896880      43342528      40862788
+      DIVSAVVK                            3263568       2988573            NA
+      EALDFFAR                          170965168      92982664     160002416
+      EALDFFSR                            5460676       5175909       4441995
+      FHPSVNLSILK                        18622360      13428560      10306000
+      FIAEGSNMGSTPEAIAVFETAR             32234260      31165588      32545120
+      GMMPGLTFSNELICR                          NA            NA            NA
+      IAPRPLDLLRPVVR                     32737580      18788580      16102506
+      ICYAFMR                             8751272       8884152       9116933
+      IGDYAGIK                           95170600       6080862      19934776
+      IMINCFNECIDYAK                      9688477       9144634       8501619
+      ITWTSER                            14285334      14726336      13141825
+      IVGLSELPK                          12282748      12649121      13683276
+      IVTEAVEIEQR                        25305092      18366724      17996860
+      NKPDPAIVEK                         19266104      17568268      17775552
+      SISIVGSYVGNR                      102885368     115985832     106570152
+      SLEEIVDEYSTFSESK                    7220500       6186694       5781150
+      SLEQIVNEYSTFSENK                   23743364      21521876      29627912
+      STATGPSEAVWYGPPK                   35844740      35257408      32226714
+      VDIALPCATQNEVSGEEAK                35204192      35064372      35982932
+      VGDLAGIK                            3677480       3333635       3321837
+      VHFDQAGK                            9956600      11518706      11343584
+      VHFDQAGKK                           2187463       1714627       1220787
+      VIELGGTVVSLSDSK                    16078928      12727207      12856061
+      VKVHFDQAGK                          2425199        879337            NA
+      VLGIDAGEEK                               NA            NA            NA
+      VLGIDAGEEKEK                             NA            NA       3672124
+      VLGIDGGEGK                               NA            NA            NA
+      VLGIDGGEGKEELFR                   346066688     370226496     396314560
+      VLPIVSVPER                         26081848      26217462      27275988
+      VTISGSGNVAQYAALK                    3796744            NA            NA
+      VTWENDKGEQEVAQGYR                  50633064      42086216      38650968
+      VTWENDNGEQEVAQGYR                   2417310       1646049       1778972
+      VYDLMEK                                  NA            NA            NA
+      WIQDADALFGER                       12766219      12002842      11118362
+      YFLDALPVALLGMNADLMNQYVEFVADR       23721054      22924006      17723496
+      YHEIWQAYK                                NA            NA        947156
+
+---
+
+    Code
+      as.data.frame(tail(SummarizedExperiment::rowData(D1), n = 1000))
+    Output
+                                                         Sequence
+      AAADALSDLEIK                                   AAADALSDLEIK
+      AAADALSDLEIKDSK                             AAADALSDLEIKDSK
+      AAGLTAAYAR                                       AAGLTAAYAR
+      AANLGGVAVSGLEMAQNSQK                   AANLGGVAVSGLEMAQNSQK
+      AANLGGVAVSGLEMAQNSQR                   AANLGGVAVSGLEMAQNSQR
+      ANELLINVK                                         ANELLINVK
+      ANGTTVLVGMPAGAK                             ANGTTVLVGMPAGAK
+      APEAEQVLSAAATFPIAQPATDVEAR       APEAEQVLSAAATFPIAQPATDVEAR
+      ATDGGAHGVINVSVSEAAIEASTR           ATDGGAHGVINVSVSEAAIEASTR
+      AVQDNGESAFR                                     AVQDNGESAFR
+      CCSDVFNQVVK                                     CCSDVFNQVVK
+      CSSDVFNHVVK                                     CSSDVFNHVVK
+      DAVWFGPPK                                         DAVWFGPPK
+      DEGLHTDFACLLFAHLK                         DEGLHTDFACLLFAHLK
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR DGKAPEAEQVLSAAATFPIAQPATDVEAR
+      DIHDWNNR                                           DIHDWNNR
+      DIPVPEPKPNEILINVK                         DIPVPEPKPNEILINVK
+      DIPVPKPK                                           DIPVPKPK
+      DIPVPKPKPNELLINVK                         DIPVPKPKPNELLINVK
+      DIVGAVLK                                           DIVGAVLK
+      DIVSAVVK                                           DIVSAVVK
+      EALDFFAR                                           EALDFFAR
+      EALDFFSR                                           EALDFFSR
+      FHPSVNLSILK                                     FHPSVNLSILK
+      FIAEGSNMGSTPEAIAVFETAR               FIAEGSNMGSTPEAIAVFETAR
+      GMMPGLTFSNELICR                             GMMPGLTFSNELICR
+      IAPRPLDLLRPVVR                               IAPRPLDLLRPVVR
+      ICYAFMR                                             ICYAFMR
+      IGDYAGIK                                           IGDYAGIK
+      IMINCFNECIDYAK                               IMINCFNECIDYAK
+      ITWTSER                                             ITWTSER
+      IVGLSELPK                                         IVGLSELPK
+      IVTEAVEIEQR                                     IVTEAVEIEQR
+      NKPDPAIVEK                                       NKPDPAIVEK
+      SISIVGSYVGNR                                   SISIVGSYVGNR
+      SLEEIVDEYSTFSESK                           SLEEIVDEYSTFSESK
+      SLEQIVNEYSTFSENK                           SLEQIVNEYSTFSENK
+      STATGPSEAVWYGPPK                           STATGPSEAVWYGPPK
+      VDIALPCATQNEVSGEEAK                     VDIALPCATQNEVSGEEAK
+      VGDLAGIK                                           VGDLAGIK
+      VHFDQAGK                                           VHFDQAGK
+      VHFDQAGKK                                         VHFDQAGKK
+      VIELGGTVVSLSDSK                             VIELGGTVVSLSDSK
+      VKVHFDQAGK                                       VKVHFDQAGK
+      VLGIDAGEEK                                       VLGIDAGEEK
+      VLGIDAGEEKEK                                   VLGIDAGEEKEK
+      VLGIDGGEGK                                       VLGIDGGEGK
+      VLGIDGGEGKEELFR                             VLGIDGGEGKEELFR
+      VLPIVSVPER                                       VLPIVSVPER
+      VTISGSGNVAQYAALK                           VTISGSGNVAQYAALK
+      VTWENDKGEQEVAQGYR                         VTWENDKGEQEVAQGYR
+      VTWENDNGEQEVAQGYR                         VTWENDNGEQEVAQGYR
+      VYDLMEK                                             VYDLMEK
+      WIQDADALFGER                                   WIQDADALFGER
+      YFLDALPVALLGMNADLMNQYVEFVADR   YFLDALPVALLGMNADLMNQYVEFVADR
+      YHEIWQAYK                                         YHEIWQAYK
+
+---
+
+    Code
+      as.data.frame(tail(SummarizedExperiment::colData(D1), n = 1000))
+    Output
+                           sample
+      X12500amol_1   X12500amol_1
+      X12500amol_2   X12500amol_2
+      X12500amol_3   X12500amol_3
+      X00125amol_4   X00125amol_4
+      X00125amol_5   X00125amol_5
+      X00125amol_6   X00125amol_6
+      X25000amol_7   X25000amol_7
+      X25000amol_8   X25000amol_8
+      X25000amol_9   X25000amol_9
+      X02500amol_10 X02500amol_10
+      X02500amol_11 X02500amol_11
+      X02500amol_12 X02500amol_12
+      X00250amol_13 X00250amol_13
+      X00250amol_14 X00250amol_14
+      X00250amol_15 X00250amol_15
+      X50000amol_16 X50000amol_16
+      X50000amol_17 X50000amol_17
+      X50000amol_18 X50000amol_18
+      X05000amol_19 X05000amol_19
+      X05000amol_20 X05000amol_20
+      X05000amol_21 X05000amol_21
+      X00500amol_22 X00500amol_22
+      X00500amol_23 X00500amol_23
+      X00500amol_24 X00500amol_24
+      X00050amol_25 X00050amol_25
+      X00050amol_26 X00050amol_26
+      X00050amol_27 X00050amol_27
+
+---
+
+    Code
+      D2
+    Output
+      class: SummarizedExperiment 
+      dim: 56 27 
+      metadata(0):
+      assays(1): intensities
+      rownames(56): AAADALSDLEIK AAADALSDLEIKDSK ...
+        YFLDALPVALLGMNADLMNQYVEFVADR YHEIWQAYK
+      rowData names(3): Sequence Protein Mapped.Proteins
+      colnames(27): X12500amol_1 X12500amol_2 ... X00050amol_26 X00050amol_27
+      colData names(1): sample
+
+---
+
+    Code
+      ceiling(SummarizedExperiment::assays(D2)$intensities)
+    Output
+                                    X12500amol_1 X12500amol_2 X12500amol_3
+      AAADALSDLEIK                      16660091     16323178     17298806
+      AAADALSDLEIKDSK                    6175501      6883170      6649613
+      AAGLTAAYAR                        50664624     45957620     42893008
+      AANLGGVAVSGLEMAQNSQK                    NA           NA           NA
+      AANLGGVAVSGLEMAQNSQR              23208640     21944222     19847992
+      ANELLINVK                        131499184     72217464     58916684
+      ANGTTVLVGMPAGAK                         NA      2615513      1956361
+      APEAEQVLSAAATFPIAQPATDVEAR        22257000     21787972     23117052
+      ATDGGAHGVINVSVSEAAIEASTR          12705491     14613132     16281006
+      AVQDNGESAFR                       10152627     10655229      9850081
+      CCSDVFNQVVK                       41217368     40702972     40272800
+      CSSDVFNHVVK                        2854209           NA           NA
+      DAVWFGPPK                               NA           NA           NA
+      DEGLHTDFACLLFAHLK                  2316547      3489598      2413868
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR     11484816     13142636     12704731
+      DIHDWNNR                           1432927      1572426      1258790
+      DIPVPEPKPNEILINVK                 31843328     30538440     30665996
+      DIPVPKPK                          52647740     51280264     49098492
+      DIPVPKPKPNELLINVK                       NA           NA           NA
+      DIVGAVLK                          35849292     38611148     36694012
+      DIVSAVVK                                NA           NA           NA
+      EALDFFAR                         144335696    143663200    142131168
+      EALDFFSR                           5409440      4937898      5096693
+      FHPSVNLSILK                       41675920     41795460     42734532
+      FIAEGSNMGSTPEAIAVFETAR            26768948     25924216     27617288
+      GMMPGLTFSNELICR                    6749334           NA      6009475
+      IAPRPLDLLRPVVR                    12983798     14764920     16258448
+      ICYAFMR                            7077311      6615372      7313773
+      IGDYAGIK                          17597812     24632956     89244856
+      IMINCFNECIDYAK                    10248893      8864130      8868753
+      ITWTSER                           14094202     14257148     12166455
+      IVGLSELPK                         14039759     12656728     12722021
+      IVTEAVEIEQR                       15241349     15443454     14426457
+      NKPDPAIVEK                        13822061     13179719     12401665
+      SISIVGSYVGNR                     197416112    210896720    197820176
+      SLEEIVDEYSTFSESK                   7038281      5773411      6717431
+      SLEQIVNEYSTFSENK                  31163504     23231938     21285180
+      STATGPSEAVWYGPPK                  33732536     33050214     31739314
+      VDIALPCATQNEVSGEEAK               37521188     34652660     35182592
+      VGDLAGIK                                NA           NA           NA
+      VHFDQAGK                           7162539      7493533      8393470
+      VHFDQAGKK                               NA           NA           NA
+      VIELGGTVVSLSDSK                   12409758     12194792     11933417
+      VKVHFDQAGK                              NA           NA           NA
+      VLGIDAGEEK                         4412748      4592458      2400780
+      VLGIDAGEEKEK                            NA      3150520      2653663
+      VLGIDGGEGK                        16923064     15676497     16576612
+      VLGIDGGEGKEELFR                  245174528    253224576    250229696
+      VLPIVSVPER                        13399222     30700562     30214328
+      VTISGSGNVAQYAALK                        NA           NA           NA
+      VTWENDKGEQEVAQGYR                 27211094     24460330     26592682
+      VTWENDNGEQEVAQGYR                  2225339      1492535      1091158
+      VYDLMEK                                 NA           NA           NA
+      WIQDADALFGER                      15335661     13639781     14241814
+      YFLDALPVALLGMNADLMNQYVEFVADR      17406602     19890862     17477080
+      YHEIWQAYK                               NA           NA           NA
+                                    X00125amol_4 X00125amol_5 X00125amol_6
+      AAADALSDLEIK                      18720484           NA           NA
+      AAADALSDLEIKDSK                   10972898     11342712     11448656
+      AAGLTAAYAR                        52237876     50498304     52709796
+      AANLGGVAVSGLEMAQNSQK               6238824      6468571      7061726
+      AANLGGVAVSGLEMAQNSQR              24656808     26069882     22964484
+      ANELLINVK                        128104856     82886408    133627024
+      ANGTTVLVGMPAGAK                     115822      1379707           NA
+      APEAEQVLSAAATFPIAQPATDVEAR         3283849     19588008           NA
+      ATDGGAHGVINVSVSEAAIEASTR           9060527     10369961     12119284
+      AVQDNGESAFR                       12683695     12009032     12704845
+      CCSDVFNQVVK                       48827036     48742680     45231516
+      CSSDVFNHVVK                        3700082      3772577      3133452
+      DAVWFGPPK                               NA     27085950           NA
+      DEGLHTDFACLLFAHLK                  1310320      2435262      3021355
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR     22002296     18430470     23525034
+      DIHDWNNR                           1448929      1576699      1340544
+      DIPVPEPKPNEILINVK                 16754882     28370870     31989026
+      DIPVPKPK                          30310182     68830344     10355419
+      DIPVPKPKPNELLINVK                       NA           NA           NA
+      DIVGAVLK                          40575636     23610014     39584316
+      DIVSAVVK                                NA           NA           NA
+      EALDFFAR                         158724608    162808080    156249664
+      EALDFFSR                           5116663      5538260      4975929
+      FHPSVNLSILK                        7892668      8670908      7371482
+      FIAEGSNMGSTPEAIAVFETAR            34401144     33077780     29619612
+      GMMPGLTFSNELICR                    6237984      5110547      5691994
+      IAPRPLDLLRPVVR                    20587516     24595374     25337666
+      ICYAFMR                           10218990      9588106           NA
+      IGDYAGIK                          18897402     16543222     20737782
+      IMINCFNECIDYAK                     9980778     10607803      9567532
+      ITWTSER                           14337010     14149094     13645510
+      IVGLSELPK                         14289693     16073002     14996138
+      IVTEAVEIEQR                       15306459     15447061     14547581
+      NKPDPAIVEK                        15909316     16597573     15547880
+      SISIVGSYVGNR                     205461152    215511840    209203904
+      SLEEIVDEYSTFSESK                   5226790      5974976      7167488
+      SLEQIVNEYSTFSENK                  32713454     21769342     28367608
+      STATGPSEAVWYGPPK                  27358150     33949196     38355960
+      VDIALPCATQNEVSGEEAK               37412504     39527008     38788088
+      VGDLAGIK                                NA           NA           NA
+      VHFDQAGK                          11492012     10871177      9369949
+      VHFDQAGKK                           903016           NA           NA
+      VIELGGTVVSLSDSK                   13474723     12315129     11844407
+      VKVHFDQAGK                              NA           NA           NA
+      VLGIDAGEEK                              NA      3838526      3578399
+      VLGIDAGEEKEK                       6323847      4187851      6123861
+      VLGIDGGEGK                         9281696      9012668      7929316
+      VLGIDGGEGKEELFR                  362196224    316812064    272619168
+      VLPIVSVPER                        29216640     12491943     27639594
+      VTISGSGNVAQYAALK                        NA           NA           NA
+      VTWENDKGEQEVAQGYR                 35068648     32311864     32133120
+      VTWENDNGEQEVAQGYR                  1929964      2051902      2005732
+      VYDLMEK                                 NA           NA           NA
+      WIQDADALFGER                      13804545     13174386     13514189
+      YFLDALPVALLGMNADLMNQYVEFVADR      18513336     16200191     16814326
+      YHEIWQAYK                               NA           NA           NA
+                                    X25000amol_7 X25000amol_8 X25000amol_9
+      AAADALSDLEIK                      15095092     20916518     18092006
+      AAADALSDLEIKDSK                    6259866      6949910      7377443
+      AAGLTAAYAR                        44923996     62198864     59805652
+      AANLGGVAVSGLEMAQNSQK                    NA           NA           NA
+      AANLGGVAVSGLEMAQNSQR              19574036     27088676     21586448
+      ANELLINVK                         69232104    179650752     76754616
+      ANGTTVLVGMPAGAK                     107905      2735031           NA
+      APEAEQVLSAAATFPIAQPATDVEAR        23631312     30303920           NA
+      ATDGGAHGVINVSVSEAAIEASTR          12925076     12641358     16146998
+      AVQDNGESAFR                       10379728     14145952     14007958
+      CCSDVFNQVVK                       37673056     51322492     44012456
+      CSSDVFNHVVK                             NA      2242423      3574236
+      DAVWFGPPK                               NA           NA           NA
+      DEGLHTDFACLLFAHLK                  3204200      3446689      3775672
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR     15021760     15174610     14032761
+      DIHDWNNR                           1455473           NA      2171138
+      DIPVPEPKPNEILINVK                 30142702     40836680     34420668
+      DIPVPKPK                          56190612     70077224     65515364
+      DIPVPKPKPNELLINVK                       NA           NA           NA
+      DIVGAVLK                          32892946     51391584     45523748
+      DIVSAVVK                                NA           NA           NA
+      EALDFFAR                         133383192    190626192    152814928
+      EALDFFSR                           4256725      5947657      4878852
+      FHPSVNLSILK                       41601388     54020284     46622904
+      FIAEGSNMGSTPEAIAVFETAR            19833616     32803796     27799648
+      GMMPGLTFSNELICR                    7077359      8163223      6933592
+      IAPRPLDLLRPVVR                    12680532     17169764     14584777
+      ICYAFMR                            6328332      7451789      7313330
+      IGDYAGIK                          27150348     42932032     34306332
+      IMINCFNECIDYAK                     8091132     10226996      9032639
+      ITWTSER                           12805046     17750182     16788356
+      IVGLSELPK                         14005584     16640459     14837210
+      IVTEAVEIEQR                       15747279     21721820     17492600
+      NKPDPAIVEK                        14193911     19013752     17844664
+      SISIVGSYVGNR                     202224176    268047360    226595568
+      SLEEIVDEYSTFSESK                   5432682      5712274      5808808
+      SLEQIVNEYSTFSENK                  21781766     24832864     26519944
+      STATGPSEAVWYGPPK                   5157584     43664056     35949992
+      VDIALPCATQNEVSGEEAK               33570404     46171072     39954960
+      VGDLAGIK                                NA           NA           NA
+      VHFDQAGK                           7814195      9689494     10426070
+      VHFDQAGKK                               NA           NA           NA
+      VIELGGTVVSLSDSK                   11620443     15282994     14178375
+      VKVHFDQAGK                              NA           NA           NA
+      VLGIDAGEEK                         1226334      6888371      7021689
+      VLGIDAGEEKEK                            NA           NA           NA
+      VLGIDGGEGK                        16061700     25690674     23413072
+      VLGIDGGEGKEELFR                  235829472    265839488    246467744
+      VLPIVSVPER                        13204528     17506694     33422056
+      VTISGSGNVAQYAALK                        NA           NA           NA
+      VTWENDKGEQEVAQGYR                 25259102     27069982     28076856
+      VTWENDNGEQEVAQGYR                  1538275      1586700      1493910
+      VYDLMEK                                 NA           NA           NA
+      WIQDADALFGER                      14206174     16167786     16288937
+      YFLDALPVALLGMNADLMNQYVEFVADR      17933010     19159070     21521144
+      YHEIWQAYK                               NA           NA           NA
+                                    X02500amol_10 X02500amol_11 X02500amol_12
+      AAADALSDLEIK                       15727362      16415339      16067322
+      AAADALSDLEIKDSK                     6846889       6577292       7582225
+      AAGLTAAYAR                         44056176      44803648      47686492
+      AANLGGVAVSGLEMAQNSQK                1954012       5869354       6083535
+      AANLGGVAVSGLEMAQNSQR               23474020      21675104      22744182
+      ANELLINVK                          81229776     112902888     126811848
+      ANGTTVLVGMPAGAK                          NA            NA            NA
+      APEAEQVLSAAATFPIAQPATDVEAR         23715532      22342180      22624620
+      ATDGGAHGVINVSVSEAAIEASTR            9505271      11907872      13282698
+      AVQDNGESAFR                        11621514      11262419      11520064
+      CCSDVFNQVVK                        44495416      42731896      44967616
+      CSSDVFNHVVK                         1988839       2329175       2406158
+      DAVWFGPPK                                NA            NA            NA
+      DEGLHTDFACLLFAHLK                   2799401       3184805       2634233
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR      12696330      15412163      13156537
+      DIHDWNNR                            1446406       1713295       1055331
+      DIPVPEPKPNEILINVK                  32612942      33114798      34667520
+      DIPVPKPK                           53339164      49666280      49900504
+      DIPVPKPKPNELLINVK                        NA            NA            NA
+      DIVGAVLK                           39307684      37201936      36889784
+      DIVSAVVK                                 NA            NA            NA
+      EALDFFAR                          151561552     149299328     152923792
+      EALDFFSR                            5063661       5087528       4908037
+      FHPSVNLSILK                        44386032      45813012      42011908
+      FIAEGSNMGSTPEAIAVFETAR             28224432      29104368      25264640
+      GMMPGLTFSNELICR                     6192352       6879718       7429992
+      IAPRPLDLLRPVVR                     15982781      16664542      14223124
+      ICYAFMR                             6813593       7275324       7596584
+      IGDYAGIK                           21363350      19312496      18705578
+      IMINCFNECIDYAK                      8176213       9238131       9425569
+      ITWTSER                            13814952      12631795      14107541
+      IVGLSELPK                          14463209      15144304      15906892
+      IVTEAVEIEQR                        13986346      13224527      13915042
+      NKPDPAIVEK                         14516588      14533515      13723346
+      SISIVGSYVGNR                      204803792     192159072     199578448
+      SLEEIVDEYSTFSESK                    6867613       8027432       5862909
+      SLEQIVNEYSTFSENK                   29415838      32582280      24691500
+      STATGPSEAVWYGPPK                   11332475      37267528      35095124
+      VDIALPCATQNEVSGEEAK                38288128      38579240      37499464
+      VGDLAGIK                                 NA            NA            NA
+      VHFDQAGK                            7574634       7476079       8151144
+      VHFDQAGKK                                NA            NA            NA
+      VIELGGTVVSLSDSK                    11673200      11399138      11307663
+      VKVHFDQAGK                               NA            NA            NA
+      VLGIDAGEEK                          4179376       3995589       4299318
+      VLGIDAGEEKEK                        2239575       2994430       4336466
+      VLGIDGGEGK                         14642058      14487706      14797706
+      VLGIDGGEGKEELFR                   230019856     243043776     272961824
+      VLPIVSVPER                         10285411      29658798      32330072
+      VTISGSGNVAQYAALK                         NA            NA            NA
+      VTWENDKGEQEVAQGYR                  26390696      24318492      25980540
+      VTWENDNGEQEVAQGYR                   1940409       2117412       1569083
+      VYDLMEK                                  NA            NA            NA
+      WIQDADALFGER                       15902484      17497958      16881698
+      YFLDALPVALLGMNADLMNQYVEFVADR       17174360      16157694      15929807
+      YHEIWQAYK                                NA            NA            NA
+                                    X00250amol_13 X00250amol_14 X00250amol_15
+      AAADALSDLEIK                       14650810      14184984      15670659
+      AAADALSDLEIKDSK                    10031345      11549492      11755899
+      AAGLTAAYAR                         47915144      46670928      47595672
+      AANLGGVAVSGLEMAQNSQK                6309355       6400828       6299309
+      AANLGGVAVSGLEMAQNSQR               22572020      22591486      24018152
+      ANELLINVK                          71422992     130183680     127739832
+      ANGTTVLVGMPAGAK                      153518            NA        694540
+      APEAEQVLSAAATFPIAQPATDVEAR         12040034      14779541      13757152
+      ATDGGAHGVINVSVSEAAIEASTR           11895755      12689912      13530926
+      AVQDNGESAFR                        11732520      10788664      10429924
+      CCSDVFNQVVK                        41424864      47029724      47235608
+      CSSDVFNHVVK                         2847703       2934318       2814663
+      DAVWFGPPK                                NA            NA      24908776
+      DEGLHTDFACLLFAHLK                   1387920       3157181       2546033
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR      19190556      20985308      18330854
+      DIHDWNNR                            1528941       1409498       1203344
+      DIPVPEPKPNEILINVK                  34813916      14746562      30120776
+      DIPVPKPK                           58639972      61561444      56949416
+      DIPVPKPKPNELLINVK                        NA            NA            NA
+      DIVGAVLK                           36628644      37856056      34209252
+      DIVSAVVK                                 NA            NA            NA
+      EALDFFAR                          142583008     147526608     159145664
+      EALDFFSR                            4927599       4955110       5361476
+      FHPSVNLSILK                        12595698       7563903       7835772
+      FIAEGSNMGSTPEAIAVFETAR             29321504      30145512      30795368
+      GMMPGLTFSNELICR                     5111623       7166785       6644480
+      IAPRPLDLLRPVVR                     20452980      22524234      20525948
+      ICYAFMR                             7981887       9527861       9296609
+      IGDYAGIK                           19220224      25314628      15434977
+      IMINCFNECIDYAK                      9908359       9914862      11501108
+      ITWTSER                            13275469      12883100      12714821
+      IVGLSELPK                          12360754      14196378      15307652
+      IVTEAVEIEQR                        14514474      14110228      15606699
+      NKPDPAIVEK                         15083750      15898443      15632512
+      SISIVGSYVGNR                      187239360     203869008     111068800
+      SLEEIVDEYSTFSESK                    5707765       6294375       5750520
+      SLEQIVNEYSTFSENK                   31463814      31653848      31194010
+      STATGPSEAVWYGPPK                    6921286      34943632       6690481
+      VDIALPCATQNEVSGEEAK                34530488      30436440      37316732
+      VGDLAGIK                                 NA            NA            NA
+      VHFDQAGK                            7661172       8479784       7656383
+      VHFDQAGKK                                NA            NA            NA
+      VIELGGTVVSLSDSK                    10833894      11794306      11652597
+      VKVHFDQAGK                               NA            NA            NA
+      VLGIDAGEEK                          3406792       3459344            NA
+      VLGIDAGEEKEK                        1447752       4310324       7081323
+      VLGIDGGEGK                          8179079       8392483       8722750
+      VLGIDGGEGKEELFR                   254518096     272659168     289409184
+      VLPIVSVPER                         26107066      26715040      30610234
+      VTISGSGNVAQYAALK                         NA            NA            NA
+      VTWENDKGEQEVAQGYR                  26981580      30872694      29173574
+      VTWENDNGEQEVAQGYR                   2244021       1001634       2084472
+      VYDLMEK                                  NA            NA       2658839
+      WIQDADALFGER                       12206578      12963664      13555982
+      YFLDALPVALLGMNADLMNQYVEFVADR       18162096      15603493      17345396
+      YHEIWQAYK                                NA            NA            NA
+                                    X50000amol_16 X50000amol_17 X50000amol_18
+      AAADALSDLEIK                       20097194      20392496      19201432
+      AAADALSDLEIKDSK                     9461958      10013490       8984850
+      AAGLTAAYAR                         59292308      58201012      60803696
+      AANLGGVAVSGLEMAQNSQK                     NA            NA            NA
+      AANLGGVAVSGLEMAQNSQR               24339804      20682242      21185518
+      ANELLINVK                          94227256      77019728      80819888
+      ANGTTVLVGMPAGAK                     1074807       2821098       1409265
+      APEAEQVLSAAATFPIAQPATDVEAR         25559998      22537076      23814924
+      ATDGGAHGVINVSVSEAAIEASTR           18931180      25493680      20995826
+      AVQDNGESAFR                        13291108      13159595      13049649
+      CCSDVFNQVVK                        51749692      50760936      48235872
+      CSSDVFNHVVK                              NA            NA            NA
+      DAVWFGPPK                                NA            NA      37780732
+      DEGLHTDFACLLFAHLK                   5009634       2993043       4318626
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR      12646471      11515427      10895787
+      DIHDWNNR                            2182686       2083162       2213801
+      DIPVPEPKPNEILINVK                  34932416      30299232      34063552
+      DIPVPKPK                           71682888      73035816      39473344
+      DIPVPKPKPNELLINVK                        NA            NA            NA
+      DIVGAVLK                           50729680      48280100      45695764
+      DIVSAVVK                                 NA            NA            NA
+      EALDFFAR                          175977216     170697696     164780160
+      EALDFFSR                            6354003       5840071       5520620
+      FHPSVNLSILK                        49444708      17229064      20283782
+      FIAEGSNMGSTPEAIAVFETAR             29070728      21219730      25778940
+      GMMPGLTFSNELICR                     7346210       7831343       4947371
+      IAPRPLDLLRPVVR                     18632710      15481304      17142548
+      ICYAFMR                             8750931       7505615       8460419
+      IGDYAGIK                           42090052     133881384     134956272
+      IMINCFNECIDYAK                     10632306       9843538       9488800
+      ITWTSER                            14015593       6118963      14362391
+      IVGLSELPK                          17914548      16627818      16910894
+      IVTEAVEIEQR                        23811012      24928354      22857772
+      NKPDPAIVEK                         19934838      19983408      20535144
+      SISIVGSYVGNR                      273990048     271280128     250265200
+      SLEEIVDEYSTFSESK                         NA       5779023       5104555
+      SLEQIVNEYSTFSENK                   24992194      20035476      25192352
+      STATGPSEAVWYGPPK                   38044188       7203258      34957304
+      VDIALPCATQNEVSGEEAK                46458124      42721952      38366632
+      VGDLAGIK                                 NA            NA            NA
+      VHFDQAGK                           14630182      18862436      18720100
+      VHFDQAGKK                                NA            NA            NA
+      VIELGGTVVSLSDSK                    14932316      12424974      13175102
+      VKVHFDQAGK                               NA            NA            NA
+      VLGIDAGEEK                          6501753       3236959            NA
+      VLGIDAGEEKEK                             NA            NA            NA
+      VLGIDGGEGK                         21730918      22729176      22288298
+      VLGIDGGEGKEELFR                   310732800     308248832     293879648
+      VLPIVSVPER                         38321944      36753872      33245134
+      VTISGSGNVAQYAALK                         NA            NA            NA
+      VTWENDKGEQEVAQGYR                  29334850      34406604      31665038
+      VTWENDNGEQEVAQGYR                   2196545       1868024            NA
+      VYDLMEK                                  NA            NA            NA
+      WIQDADALFGER                       14791715      14164882      13211582
+      YFLDALPVALLGMNADLMNQYVEFVADR       18627628      19885972      18657506
+      YHEIWQAYK                                NA            NA            NA
+                                    X05000amol_19 X05000amol_20 X05000amol_21
+      AAADALSDLEIK                       17433138      16814266      16672050
+      AAADALSDLEIKDSK                     8296377       6493854       6648468
+      AAGLTAAYAR                         46950028      47015204      46579580
+      AANLGGVAVSGLEMAQNSQK                6246498       5735264            NA
+      AANLGGVAVSGLEMAQNSQR               23459172      23548334      21888064
+      ANELLINVK                         120102184      81771072     119824456
+      ANGTTVLVGMPAGAK                          NA       1179762            NA
+      APEAEQVLSAAATFPIAQPATDVEAR         19155002      22861380      22084794
+      ATDGGAHGVINVSVSEAAIEASTR           12064686      11937126      13786568
+      AVQDNGESAFR                        10413330      11146405      11243084
+      CCSDVFNQVVK                        45498428      44087808      42410296
+      CSSDVFNHVVK                         2761542       2245315       2207967
+      DAVWFGPPK                                NA            NA            NA
+      DEGLHTDFACLLFAHLK                   2117499       2761318       3260441
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR      14700162      15770297      13345114
+      DIHDWNNR                            1243386       1565316       1232261
+      DIPVPEPKPNEILINVK                  32025276      31038142      33121140
+      DIPVPKPK                           61558740      59991384      52443080
+      DIPVPKPKPNELLINVK                        NA            NA            NA
+      DIVGAVLK                           39581620      36959604      32796010
+      DIVSAVVK                                 NA            NA            NA
+      EALDFFAR                          155374992     151091568     144267088
+      EALDFFSR                            5077645       4679563       5327363
+      FHPSVNLSILK                        43575888      42147152      44000240
+      FIAEGSNMGSTPEAIAVFETAR             26583856      28080308      24253970
+      GMMPGLTFSNELICR                     6268809       5519152       6372899
+      IAPRPLDLLRPVVR                     14334816      14758060      14172892
+      ICYAFMR                             7657606       7176212       7677985
+      IGDYAGIK                           24982260      20317830      23805188
+      IMINCFNECIDYAK                     10079241       9642958       8843318
+      ITWTSER                            12872000      14573153      13076167
+      IVGLSELPK                          14161978      13632104      15540326
+      IVTEAVEIEQR                        14259755      14327966      14350927
+      NKPDPAIVEK                         14202124      14240775      13066058
+      SISIVGSYVGNR                      211530048     218607776     117287408
+      SLEEIVDEYSTFSESK                    5391340       5250193       5621852
+      SLEQIVNEYSTFSENK                   21868472      31877228      31173398
+      STATGPSEAVWYGPPK                   37784276      38599108      38027720
+      VDIALPCATQNEVSGEEAK                36925748      36069692      35994016
+      VGDLAGIK                                 NA            NA            NA
+      VHFDQAGK                            7371118       6982594       6812696
+      VHFDQAGKK                                NA            NA            NA
+      VIELGGTVVSLSDSK                    11648463      12849290      11471655
+      VKVHFDQAGK                               NA            NA            NA
+      VLGIDAGEEK                          4496660       4463742       4143615
+      VLGIDAGEEKEK                        2582995            NA            NA
+      VLGIDGGEGK                         15327436      15764213      15116934
+      VLGIDGGEGKEELFR                   246493248     247013328     251923296
+      VLPIVSVPER                          8668736      31656514      32286958
+      VTISGSGNVAQYAALK                         NA            NA            NA
+      VTWENDKGEQEVAQGYR                  28550234      29106638      23044130
+      VTWENDNGEQEVAQGYR                   1549740       2254093       1893587
+      VYDLMEK                                  NA            NA            NA
+      WIQDADALFGER                       16542025      17730230      16432177
+      YFLDALPVALLGMNADLMNQYVEFVADR       16353712      14952015      14334848
+      YHEIWQAYK                                NA            NA            NA
+                                    X00500amol_22 X00500amol_23 X00500amol_24
+      AAADALSDLEIK                       16241769      16547102      17103176
+      AAADALSDLEIKDSK                    11874900      13444277      11704098
+      AAGLTAAYAR                         52204224      52682908      53819564
+      AANLGGVAVSGLEMAQNSQK                7022846       8644693       7242016
+      AANLGGVAVSGLEMAQNSQR               24304200      24394268      25473692
+      ANELLINVK                         146907280     132657224      94289320
+      ANGTTVLVGMPAGAK                          NA       1580351        583920
+      APEAEQVLSAAATFPIAQPATDVEAR          5336917       2550999      16019116
+      ATDGGAHGVINVSVSEAAIEASTR           12315551      14289372      13368371
+      AVQDNGESAFR                        11790422      12364597      13021226
+      CCSDVFNQVVK                        43381032      49102848      44540428
+      CSSDVFNHVVK                         3142081       2816871       2562534
+      DAVWFGPPK                                NA            NA      93315200
+      DEGLHTDFACLLFAHLK                   2292896       2227303       2777201
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR      17737958      19042758      20067188
+      DIHDWNNR                            1548212       1302651       1412383
+      DIPVPEPKPNEILINVK                  38464368      29523196      12535777
+      DIPVPKPK                           71922168      67592464      66379188
+      DIPVPKPKPNELLINVK                        NA            NA            NA
+      DIVGAVLK                           42382628      33119636      19413478
+      DIVSAVVK                            4910980            NA       7002706
+      EALDFFAR                          164647792     166064016     162734352
+      EALDFFSR                            4975440       5206034       5671098
+      FHPSVNLSILK                        18364534      11798363      13677464
+      FIAEGSNMGSTPEAIAVFETAR             30464300      32652292      35043916
+      GMMPGLTFSNELICR                     8371603       6020977       5213889
+      IAPRPLDLLRPVVR                     21997912      23567238      25495506
+      ICYAFMR                             9975436       9904451      10211527
+      IGDYAGIK                           20843288      21116736      18582498
+      IMINCFNECIDYAK                     11463417      11086691       8852520
+      ITWTSER                            15407992      14821705      14381612
+      IVGLSELPK                          16283978      17830696      17570164
+      IVTEAVEIEQR                        16242140      14818447      12853441
+      NKPDPAIVEK                         17914534      18154344      16417652
+      SISIVGSYVGNR                      228128208     216813840     215999808
+      SLEEIVDEYSTFSESK                    7584804       6661019       5961774
+      SLEQIVNEYSTFSENK                   30297990      29393852      21822246
+      STATGPSEAVWYGPPK                   37336940      39644956      37020460
+      VDIALPCATQNEVSGEEAK                41249888      42061944      39975864
+      VGDLAGIK                                 NA            NA            NA
+      VHFDQAGK                            8492644       9026544       8245127
+      VHFDQAGKK                                NA            NA            NA
+      VIELGGTVVSLSDSK                    12319118      12544567      11599452
+      VKVHFDQAGK                               NA            NA            NA
+      VLGIDAGEEK                          3357659       3395739       3344494
+      VLGIDAGEEKEK                        3540508       3736505       7323935
+      VLGIDGGEGK                          8632876       8205715       8250291
+      VLGIDGGEGKEELFR                   268017216     307231744     301406848
+      VLPIVSVPER                         34275200      32848434      16070409
+      VTISGSGNVAQYAALK                         NA            NA            NA
+      VTWENDKGEQEVAQGYR                  31237008      31587380      31373820
+      VTWENDNGEQEVAQGYR                   2870480       2511262       1913293
+      VYDLMEK                                  NA            NA            NA
+      WIQDADALFGER                       12794925      13238218      13029265
+      YFLDALPVALLGMNADLMNQYVEFVADR       18498924      16480001      17736366
+      YHEIWQAYK                                NA            NA            NA
+                                    X00050amol_25 X00050amol_26 X00050amol_27
+      AAADALSDLEIK                       15837018      15777189            NA
+      AAADALSDLEIKDSK                    12706037      11765338      12136474
+      AAGLTAAYAR                         42405088      48333608      48317352
+      AANLGGVAVSGLEMAQNSQK                1194559       1853151       5294388
+      AANLGGVAVSGLEMAQNSQR               25183894      24311752      25558928
+      ANELLINVK                         143336576     135581888     141564000
+      ANGTTVLVGMPAGAK                    17193102      15542036      15307682
+      APEAEQVLSAAATFPIAQPATDVEAR          3471052      15154679      16427805
+      ATDGGAHGVINVSVSEAAIEASTR           20650100      13667376      12610883
+      AVQDNGESAFR                        14142187      13486527        507371
+      CCSDVFNQVVK                        59145592      56774912      56625780
+      CSSDVFNHVVK                         5384400       3588276       4056206
+      DAVWFGPPK                                NA            NA            NA
+      DEGLHTDFACLLFAHLK                  11195082       6491462       3889718
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR      24432896      21866640      23865398
+      DIHDWNNR                            1702219       1900529       1832860
+      DIPVPEPKPNEILINVK                  36582944      32649746      30100972
+      DIPVPKPK                           59278012       9145546      22971464
+      DIPVPKPKPNELLINVK                   6593733       4241591            NA
+      DIVGAVLK                           45896880      43342528      40862788
+      DIVSAVVK                            3263568       2988573            NA
+      EALDFFAR                          170965168      92982664     160002416
+      EALDFFSR                            5460676       5175909       4441995
+      FHPSVNLSILK                        18622360      13428560      10306000
+      FIAEGSNMGSTPEAIAVFETAR             32234260      31165588      32545120
+      GMMPGLTFSNELICR                          NA            NA            NA
+      IAPRPLDLLRPVVR                     32737580      18788580      16102506
+      ICYAFMR                             8751272       8884152       9116933
+      IGDYAGIK                           95170600       6080862      19934776
+      IMINCFNECIDYAK                      9688477       9144634       8501619
+      ITWTSER                            14285334      14726336      13141825
+      IVGLSELPK                          12282748      12649121      13683276
+      IVTEAVEIEQR                        25305092      18366724      17996860
+      NKPDPAIVEK                         19266104      17568268      17775552
+      SISIVGSYVGNR                      102885368     115985832     106570152
+      SLEEIVDEYSTFSESK                    7220500       6186694       5781150
+      SLEQIVNEYSTFSENK                   23743364      21521876      29627912
+      STATGPSEAVWYGPPK                   35844740      35257408      32226714
+      VDIALPCATQNEVSGEEAK                35204192      35064372      35982932
+      VGDLAGIK                            3677480       3333635       3321837
+      VHFDQAGK                            9956600      11518706      11343584
+      VHFDQAGKK                           2187463       1714627       1220787
+      VIELGGTVVSLSDSK                    16078928      12727207      12856061
+      VKVHFDQAGK                          2425199        879337            NA
+      VLGIDAGEEK                               NA            NA            NA
+      VLGIDAGEEKEK                             NA            NA       3672124
+      VLGIDGGEGK                               NA            NA            NA
+      VLGIDGGEGKEELFR                   346066688     370226496     396314560
+      VLPIVSVPER                         26081848      26217462      27275988
+      VTISGSGNVAQYAALK                    3796744            NA            NA
+      VTWENDKGEQEVAQGYR                  50633064      42086216      38650968
+      VTWENDNGEQEVAQGYR                   2417310       1646049       1778972
+      VYDLMEK                                  NA            NA            NA
+      WIQDADALFGER                       12766219      12002842      11118362
+      YFLDALPVALLGMNADLMNQYVEFVADR       23721054      22924006      17723496
+      YHEIWQAYK                                NA            NA        947156
+
+---
+
+    Code
+      as.data.frame(tail(SummarizedExperiment::rowData(D2), n = 1000))
+    Output
+                                                         Sequence
+      AAADALSDLEIK                                   AAADALSDLEIK
+      AAADALSDLEIKDSK                             AAADALSDLEIKDSK
+      AAGLTAAYAR                                       AAGLTAAYAR
+      AANLGGVAVSGLEMAQNSQK                   AANLGGVAVSGLEMAQNSQK
+      AANLGGVAVSGLEMAQNSQR                   AANLGGVAVSGLEMAQNSQR
+      ANELLINVK                                         ANELLINVK
+      ANGTTVLVGMPAGAK                             ANGTTVLVGMPAGAK
+      APEAEQVLSAAATFPIAQPATDVEAR       APEAEQVLSAAATFPIAQPATDVEAR
+      ATDGGAHGVINVSVSEAAIEASTR           ATDGGAHGVINVSVSEAAIEASTR
+      AVQDNGESAFR                                     AVQDNGESAFR
+      CCSDVFNQVVK                                     CCSDVFNQVVK
+      CSSDVFNHVVK                                     CSSDVFNHVVK
+      DAVWFGPPK                                         DAVWFGPPK
+      DEGLHTDFACLLFAHLK                         DEGLHTDFACLLFAHLK
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR DGKAPEAEQVLSAAATFPIAQPATDVEAR
+      DIHDWNNR                                           DIHDWNNR
+      DIPVPEPKPNEILINVK                         DIPVPEPKPNEILINVK
+      DIPVPKPK                                           DIPVPKPK
+      DIPVPKPKPNELLINVK                         DIPVPKPKPNELLINVK
+      DIVGAVLK                                           DIVGAVLK
+      DIVSAVVK                                           DIVSAVVK
+      EALDFFAR                                           EALDFFAR
+      EALDFFSR                                           EALDFFSR
+      FHPSVNLSILK                                     FHPSVNLSILK
+      FIAEGSNMGSTPEAIAVFETAR               FIAEGSNMGSTPEAIAVFETAR
+      GMMPGLTFSNELICR                             GMMPGLTFSNELICR
+      IAPRPLDLLRPVVR                               IAPRPLDLLRPVVR
+      ICYAFMR                                             ICYAFMR
+      IGDYAGIK                                           IGDYAGIK
+      IMINCFNECIDYAK                               IMINCFNECIDYAK
+      ITWTSER                                             ITWTSER
+      IVGLSELPK                                         IVGLSELPK
+      IVTEAVEIEQR                                     IVTEAVEIEQR
+      NKPDPAIVEK                                       NKPDPAIVEK
+      SISIVGSYVGNR                                   SISIVGSYVGNR
+      SLEEIVDEYSTFSESK                           SLEEIVDEYSTFSESK
+      SLEQIVNEYSTFSENK                           SLEQIVNEYSTFSENK
+      STATGPSEAVWYGPPK                           STATGPSEAVWYGPPK
+      VDIALPCATQNEVSGEEAK                     VDIALPCATQNEVSGEEAK
+      VGDLAGIK                                           VGDLAGIK
+      VHFDQAGK                                           VHFDQAGK
+      VHFDQAGKK                                         VHFDQAGKK
+      VIELGGTVVSLSDSK                             VIELGGTVVSLSDSK
+      VKVHFDQAGK                                       VKVHFDQAGK
+      VLGIDAGEEK                                       VLGIDAGEEK
+      VLGIDAGEEKEK                                   VLGIDAGEEKEK
+      VLGIDGGEGK                                       VLGIDGGEGK
+      VLGIDGGEGKEELFR                             VLGIDGGEGKEELFR
+      VLPIVSVPER                                       VLPIVSVPER
+      VTISGSGNVAQYAALK                           VTISGSGNVAQYAALK
+      VTWENDKGEQEVAQGYR                         VTWENDKGEQEVAQGYR
+      VTWENDNGEQEVAQGYR                         VTWENDNGEQEVAQGYR
+      VYDLMEK                                             VYDLMEK
+      WIQDADALFGER                                   WIQDADALFGER
+      YFLDALPVALLGMNADLMNQYVEFVADR   YFLDALPVALLGMNADLMNQYVEFVADR
+      YHEIWQAYK                                         YHEIWQAYK
+                                                  Protein
+      AAADALSDLEIK                   sp|P09938|RIR2_YEAST
+      AAADALSDLEIKDSK                sp|P09938|RIR2_YEAST
+      AAGLTAAYAR                    sp|P40212|RL13B_YEAST
+      AANLGGVAVSGLEMAQNSQK           sp|P39708|DHE5_YEAST
+      AANLGGVAVSGLEMAQNSQR           sp|P07262|DHE4_YEAST
+      ANELLINVK                      sp|P00330|ADH1_YEAST
+      ANGTTVLVGMPAGAK                sp|P00330|ADH1_YEAST
+      APEAEQVLSAAATFPIAQPATDVEAR    sp|P40212|RL13B_YEAST
+      ATDGGAHGVINVSVSEAAIEASTR       sp|P00330|ADH1_YEAST
+      AVQDNGESAFR                   sp|P40212|RL13B_YEAST
+      CCSDVFNQVVK                    sp|P00330|ADH1_YEAST
+      CSSDVFNHVVK                    sp|P00331|ADH2_YEAST
+      DAVWFGPPK                      sp|P39708|DHE5_YEAST
+      DEGLHTDFACLLFAHLK              sp|P09938|RIR2_YEAST
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR sp|P40212|RL13B_YEAST
+      DIHDWNNR                       sp|P09938|RIR2_YEAST
+      DIPVPEPKPNEILINVK              sp|P07246|ADH3_YEAST
+      DIPVPKPK                       sp|P00330|ADH1_YEAST
+      DIPVPKPKPNELLINVK              sp|P00331|ADH2_YEAST
+      DIVGAVLK                       sp|P00330|ADH1_YEAST
+      DIVSAVVK                       sp|P00331|ADH2_YEAST
+      EALDFFAR                       sp|P00330|ADH1_YEAST
+      EALDFFSR                       sp|P07246|ADH3_YEAST
+      FHPSVNLSILK                    sp|P07262|DHE4_YEAST
+      FIAEGSNMGSTPEAIAVFETAR         sp|P07262|DHE4_YEAST
+      GMMPGLTFSNELICR                sp|P09938|RIR2_YEAST
+      IAPRPLDLLRPVVR                sp|P40212|RL13B_YEAST
+      ICYAFMR                        sp|P07262|DHE4_YEAST
+      IGDYAGIK                       sp|P00330|ADH1_YEAST
+      IMINCFNECIDYAK                 sp|P07262|DHE4_YEAST
+      ITWTSER                        sp|P07262|DHE4_YEAST
+      IVGLSELPK                      sp|P07246|ADH3_YEAST
+      IVTEAVEIEQR                    sp|P09938|RIR2_YEAST
+      NKPDPAIVEK                     sp|P09938|RIR2_YEAST
+      SISIVGSYVGNR                   sp|P00330|ADH1_YEAST
+      SLEEIVDEYSTFSESK               sp|P39708|DHE5_YEAST
+      SLEQIVNEYSTFSENK               sp|P07262|DHE4_YEAST
+      STATGPSEAVWYGPPK               sp|P07262|DHE4_YEAST
+      VDIALPCATQNEVSGEEAK            sp|P07262|DHE4_YEAST
+      VGDLAGIK                       sp|P07246|ADH3_YEAST
+      VHFDQAGK                      sp|P40212|RL13B_YEAST
+      VHFDQAGKK                     sp|P40212|RL13B_YEAST
+      VIELGGTVVSLSDSK                sp|P07262|DHE4_YEAST
+      VKVHFDQAGK                    sp|P40212|RL13B_YEAST
+      VLGIDAGEEK                     sp|P07246|ADH3_YEAST
+      VLGIDAGEEKEK                   sp|P07246|ADH3_YEAST
+      VLGIDGGEGK                     sp|P00330|ADH1_YEAST
+      VLGIDGGEGKEELFR                sp|P00330|ADH1_YEAST
+      VLPIVSVPER                     sp|P07262|DHE4_YEAST
+      VTISGSGNVAQYAALK               sp|P07262|DHE4_YEAST
+      VTWENDKGEQEVAQGYR              sp|P07262|DHE4_YEAST
+      VTWENDNGEQEVAQGYR              sp|P39708|DHE5_YEAST
+      VYDLMEK                        sp|P07246|ADH3_YEAST
+      WIQDADALFGER                   sp|P09938|RIR2_YEAST
+      YFLDALPVALLGMNADLMNQYVEFVADR   sp|P09938|RIR2_YEAST
+      YHEIWQAYK                      sp|P09938|RIR2_YEAST
+                                                               Mapped.Proteins
+      AAADALSDLEIK                                                            
+      AAADALSDLEIKDSK                                                         
+      AAGLTAAYAR                                         sp|Q12690|RL13A_YEAST
+      AANLGGVAVSGLEMAQNSQK                                                    
+      AANLGGVAVSGLEMAQNSQR                                                    
+      ANELLINVK                                                               
+      ANGTTVLVGMPAGAK                                                         
+      APEAEQVLSAAATFPIAQPATDVEAR                         sp|Q12690|RL13A_YEAST
+      ATDGGAHGVINVSVSEAAIEASTR                                                
+      AVQDNGESAFR                                        sp|Q12690|RL13A_YEAST
+      CCSDVFNQVVK                                                             
+      CSSDVFNHVVK                                                             
+      DAVWFGPPK                                                               
+      DEGLHTDFACLLFAHLK                                                       
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR                                           
+      DIHDWNNR                                                                
+      DIPVPEPKPNEILINVK                                                       
+      DIPVPKPK                                                                
+      DIPVPKPKPNELLINVK                                                       
+      DIVGAVLK                                                                
+      DIVSAVVK                                                                
+      EALDFFAR                      sp|P00331|ADH2_YEAST, sp|P38113|ADH5_YEAST
+      EALDFFSR                                                                
+      FHPSVNLSILK                                         sp|P39708|DHE5_YEAST
+      FIAEGSNMGSTPEAIAVFETAR                                                  
+      GMMPGLTFSNELICR                                                         
+      IAPRPLDLLRPVVR                                     sp|Q12690|RL13A_YEAST
+      ICYAFMR                                             sp|P39708|DHE5_YEAST
+      IGDYAGIK                                            sp|P00331|ADH2_YEAST
+      IMINCFNECIDYAK                                                          
+      ITWTSER                                                                 
+      IVGLSELPK                                                               
+      IVTEAVEIEQR                                                             
+      NKPDPAIVEK                                                              
+      SISIVGSYVGNR                                        sp|P00331|ADH2_YEAST
+      SLEEIVDEYSTFSESK                                                        
+      SLEQIVNEYSTFSENK                                                        
+      STATGPSEAVWYGPPK                                                        
+      VDIALPCATQNEVSGEEAK                                                     
+      VGDLAGIK                                                                
+      VHFDQAGK                                           sp|Q12690|RL13A_YEAST
+      VHFDQAGKK                                          sp|Q12690|RL13A_YEAST
+      VIELGGTVVSLSDSK                                                         
+      VKVHFDQAGK                                         sp|Q12690|RL13A_YEAST
+      VLGIDAGEEK                                                              
+      VLGIDAGEEKEK                                                            
+      VLGIDGGEGK                                                              
+      VLGIDGGEGKEELFR                                                         
+      VLPIVSVPER                                          sp|P39708|DHE5_YEAST
+      VTISGSGNVAQYAALK                                    sp|P39708|DHE5_YEAST
+      VTWENDKGEQEVAQGYR                                                       
+      VTWENDNGEQEVAQGYR                                                       
+      VYDLMEK                                                                 
+      WIQDADALFGER                                                            
+      YFLDALPVALLGMNADLMNQYVEFVADR                                            
+      YHEIWQAYK                                                               
+
+---
+
+    Code
+      as.data.frame(tail(SummarizedExperiment::colData(D2), n = 1000))
+    Output
+                           sample
+      X12500amol_1   X12500amol_1
+      X12500amol_2   X12500amol_2
+      X12500amol_3   X12500amol_3
+      X00125amol_4   X00125amol_4
+      X00125amol_5   X00125amol_5
+      X00125amol_6   X00125amol_6
+      X25000amol_7   X25000amol_7
+      X25000amol_8   X25000amol_8
+      X25000amol_9   X25000amol_9
+      X02500amol_10 X02500amol_10
+      X02500amol_11 X02500amol_11
+      X02500amol_12 X02500amol_12
+      X00250amol_13 X00250amol_13
+      X00250amol_14 X00250amol_14
+      X00250amol_15 X00250amol_15
+      X50000amol_16 X50000amol_16
+      X50000amol_17 X50000amol_17
+      X50000amol_18 X50000amol_18
+      X05000amol_19 X05000amol_19
+      X05000amol_20 X05000amol_20
+      X05000amol_21 X05000amol_21
+      X00500amol_22 X00500amol_22
+      X00500amol_23 X00500amol_23
+      X00500amol_24 X00500amol_24
+      X00050amol_25 X00050amol_25
+      X00050amol_26 X00050amol_26
+      X00050amol_27 X00050amol_27
+
+---
+
+    Code
+      D3
+    Output
+      class: SummarizedExperiment 
+      dim: 56 27 
+      metadata(0):
+      assays(1): intensities
+      rownames(56): AAADALSDLEIK AAADALSDLEIKDSK ...
+        YFLDALPVALLGMNADLMNQYVEFVADR YHEIWQAYK
+      rowData names(3): Sequence X2 X3
+      colnames(27): X12500amol_1 X12500amol_2 ... X00050amol_26 X00050amol_27
+      colData names(1): sample
+
+---
+
+    Code
+      as.data.frame(tail(SummarizedExperiment::rowData(D3), n = 1000))
+    Output
+                                                         Sequence X2 X3
+      AAADALSDLEIK                                   AAADALSDLEIK  K  D
+      AAADALSDLEIKDSK                             AAADALSDLEIKDSK  K  S
+      AAGLTAAYAR                                       AAGLTAAYAR  K  T
+      AANLGGVAVSGLEMAQNSQK                   AANLGGVAVSGLEMAQNSQK  K  V
+      AANLGGVAVSGLEMAQNSQR                   AANLGGVAVSGLEMAQNSQR  K  I
+      ANELLINVK                                         ANELLINVK  K  Y
+      ANGTTVLVGMPAGAK                             ANGTTVLVGMPAGAK  R  C
+      APEAEQVLSAAATFPIAQPATDVEAR       APEAEQVLSAAATFPIAQPATDVEAR  K  A
+      ATDGGAHGVINVSVSEAAIEASTR           ATDGGAHGVINVSVSEAAIEASTR  K  Y
+      AVQDNGESAFR                                     AVQDNGESAFR  R  T
+      CCSDVFNQVVK                                     CCSDVFNQVVK  K  S
+      CSSDVFNHVVK                                     CSSDVFNHVVK  K  S
+      DAVWFGPPK                                         DAVWFGPPK  K  A
+      DEGLHTDFACLLFAHLK                         DEGLHTDFACLLFAHLK  R  N
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR DGKAPEAEQVLSAAATFPIAQPATDVEAR  R  A
+      DIHDWNNR                                           DIHDWNNR  K  M
+      DIPVPEPKPNEILINVK                         DIPVPEPKPNEILINVK  K  Y
+      DIPVPKPK                                           DIPVPKPK  K  A
+      DIPVPKPKPNELLINVK                         DIPVPKPKPNELLINVK  K  Y
+      DIVGAVLK                                           DIVGAVLK  K  A
+      DIVSAVVK                                           DIVSAVVK  K  A
+      EALDFFAR                                           EALDFFAR  R  G
+      EALDFFSR                                           EALDFFSR  R  G
+      FHPSVNLSILK                                     FHPSVNLSILK  R  F
+      FIAEGSNMGSTPEAIAVFETAR               FIAEGSNMGSTPEAIAVFETAR  K  S
+      GMMPGLTFSNELICR                             GMMPGLTFSNELICR  R  D
+      IAPRPLDLLRPVVR                               IAPRPLDLLRPVVR  K  A
+      ICYAFMR                                             ICYAFMR  R  E
+      IGDYAGIK                                           IGDYAGIK  K  W
+      IMINCFNECIDYAK                               IMINCFNECIDYAK  R  K
+      ITWTSER                                             ITWTSER  R  V
+      IVGLSELPK                                         IVGLSELPK  K  V
+      IVTEAVEIEQR                                     IVTEAVEIEQR  K  Y
+      NKPDPAIVEK                                       NKPDPAIVEK  K  I
+      SISIVGSYVGNR                                   SISIVGSYVGNR  K  A
+      SLEEIVDEYSTFSESK                           SLEEIVDEYSTFSESK  K  M
+      SLEQIVNEYSTFSENK                           SLEQIVNEYSTFSENK  K  V
+      STATGPSEAVWYGPPK                           STATGPSEAVWYGPPK  R  A
+      VDIALPCATQNEVSGEEAK                     VDIALPCATQNEVSGEEAK  K  A
+      VGDLAGIK                                           VGDLAGIK  K  W
+      VHFDQAGK                                           VHFDQAGK  K  K
+      VHFDQAGKK                                         VHFDQAGKK  K  V
+      VIELGGTVVSLSDSK                             VIELGGTVVSLSDSK  K  G
+      VKVHFDQAGK                                       VKVHFDQAGK  R  K
+      VLGIDAGEEK                                       VLGIDAGEEK  R  E
+      VLGIDAGEEKEK                                   VLGIDAGEEKEK  R  L
+      VLGIDGGEGK                                       VLGIDGGEGK  R  E
+      VLGIDGGEGKEELFR                             VLGIDGGEGKEELFR  R  S
+      VLPIVSVPER                                       VLPIVSVPER  K  I
+      VTISGSGNVAQYAALK                           VTISGSGNVAQYAALK  R  V
+      VTWENDKGEQEVAQGYR                         VTWENDKGEQEVAQGYR  R  V
+      VTWENDNGEQEVAQGYR                         VTWENDNGEQEVAQGYR  R  V
+      VYDLMEK                                             VYDLMEK  K  G
+      WIQDADALFGER                                   WIQDADALFGER  R  L
+      YFLDALPVALLGMNADLMNQYVEFVADR   YFLDALPVALLGMNADLMNQYVEFVADR  R  L
+      YHEIWQAYK                                         YHEIWQAYK  K  R
+
 # read MaxQuant Output table
 
     Code
@@ -949,7 +2403,7 @@
       assays(1): intensities
       rownames(87): AAADALSDLEIK AAADALSDLEIKDSK ... NMVSDIQEATK VLGIDAGEEK
       rowData names(3): Sequence Proteins Score
-      colnames(27): 12500amol_R1 12500amol_R2 ... 50amol_R2 50amol_R3
+      colnames(27): 12500amol_R1 12500amol_R2 ... 00050amol_R2 00050amol_R3
       colData names(1): sample
 
 ---
@@ -1045,622 +2499,710 @@
       IVGLSELPK                            17116000     16903000     18721000
       NMVSDIQEATK                           5862500      6922900      5567500
       VLGIDAGEEK                                 NA           NA           NA
-                                       125amol_R1 125amol_R2 125amol_R3 25000amol_R1
-      AAADALSDLEIK                             NA         NA         NA           NA
-      AAADALSDLEIKDSK                    12535000   12650000   12914000      7401800
-      AEWALR                              5886400    5541000    5128600      4750000
-      DEGLHTDFACLLFAHLK                   2918700    4592400    4020300      5027600
-      DIHDWNNR                            2016200         NA    2459200      2537200
-      ELETLREENR                          5044000    4592700    6420100           NA
-      ESEFLFNAIHTIPEIGEK                 32775000   30116000   38596000     32349000
-      GMMPGLTFSNELICR                     6410400    7156500    7707300      7887300
-      IVTEAVEIEQR                        17074000   17950000   18123000     18931000
-      LLVAFGNK                            6318600    7032200    7450800     10795000
-      LLVAFGNKK                           1617900    1922000    1758300           NA
-      NKPDPAIVEK                         18798000   17543000   16623000     15232000
-      TNFFEK                              5626500    4881700    4805400      5658100
-      TVLFPIK                            11262000    9855900   10123000     12106000
-      VENPFDFMENISLAGK                   18194000   16374000   14859000     17741000
-      WIQDADALFGER                       16198000   15526000   16581000     18736000
-      YFLDALPVALLGMNADLMNQYVEFVADR       24598000   21163000   20556000     30426000
-      AANLGGVAVSGLEMAQNSQK                9637200    8951900    9468500      9042000
-      DAVWFGPPK                                NA         NA         NA    164440000
-      EIGYLFGAYR                         23975000   24214000   23049000           NA
-      FHPSVNLSILK                         4761100    4566800    4932100      5824900
-      FLGFEQIFK                          48344000   42988000   45800000     36591000
-      GANIASFVMVADAMLDQGDVF              78191000   78934000   77210000     52637000
-      GCIISETGITSEQIHDIASAK               8114600    7191500    8416900      7610000
-      GGLCVDLK                           10639000         NA         NA     10081000
-      ICYAFMR                            11386000   12635000   11527000      8519100
-      NSWEGVLTGK                         12799000   16737000         NA     13811000
-      SLEEIVDEYSTFSESK                    9072200    9319500    8774500      9935600
-      VLPIVSVPER                         32628000   36498000   31489000     38915000
-      VTISGSGNVAQYAALK                    6602200     107990         NA      1857800
-      VTWENDNGEQEVAQGYR                        NA    2820200    2282200      2482000
-      YVAGARPWTHVSNVDIALPCATQNEVSGDEAK         NA         NA    1790400           NA
-      AANLGGVAVSGLEMAQNSQR                9409000   33196000   33261000     30710000
-      ALVAQGVK                           14090000   13305000   13422000     12354000
-      FIAEGSNMGSTPEAIAVFETAR             39925000   39763000   42135000     38018000
-      GANIASFIK                          18180000   17768000   18940000     17563000
-      GCIISETGITSEQVADISSAK               2851800    2931900    2648400      2982100
-      HIGQDTDVPAGDIGVGGR                 33815000   33476000   32333000     29277000
-      IMINCFNECIDYAK                     12242000   12196000   12046000     11376000
-      ITWTSER                            16961000   16113000     515960     17454000
-      SEPEFQQAYEEVVSSLEDSTLFEQHPEYR       9245600  105750000   96463000     96838000
-      SLEQIVNEYSTFSENK                   45184000   48337000   43716000     54289000
-      STATGPSEAVWYGPPK                   37407000   40732000   45507000     41070000
-      VDIALPCATQNEVSGEEAK                45972000   49351000   48412000     48984000
-      VIELGGTVVSLSDSK                    12814000   12436000   12776000     13786000
-      VQYIAGARPWTHVQK                     3603500         NA    3652800      3555600
-      VTWENDKGEQEVAQGYR                  42150000   38839000   43270000     33313000
-      AAGLTAAYAR                         57292000   56821000   59909000     56708000
-      APEAEQVLSAAATFPIAQPATDVEAR         19276000   23141000   20579000     31078000
-      AVQDNGESAFR                        14132000   12807000   14194000     11641000
-      DGKAPEAEQVLSAAATFPIAQPATDVEAR      39555000   40572000   40075000     18878000
-      GFTLAEVK                           31231000   31843000   31087000     29366000
-      IAPRPLDLLRPVVR                     22593000   26704000   26954000     16956000
-      IIVFPR                             40028000   41502000    3146600     50223000
-      NQEIFDANVQR                        77218000   74951000   76925000     79339000
-      TIGIAVDHR                          19422000   18351000   16928000     24726000
-      VHFDQAGK                                 NA         NA   13287000     11753000
-      VHFDQAGKK                                NA         NA         NA           NA
-      ANELLINVK                         156250000  162970000  160710000    175030000
-      ANGTTVLVGMPAGAK                          NA         NA         NA           NA
-      ATDGGAHGVINVSVSEAAIEASTR           78673000   59114000   77899000     81553000
-      CCSDVFNQVVK                        54965000   55758000   52645000     45459000
-      DIVGAVLK                                 NA   54211000   49563000     47512000
-      EALDFFAR                          187870000  188160000  190960000    187090000
-      EKDIVGAVLK                         30932000   31701000   33596000     37427000
-      GVIFYESHGK                        111700000  108790000  104130000     92680000
-      IGDYAGIK                          128550000  124470000  132530000    140860000
-      LPLVGGHEGAGVVVGMGENVK             107330000   78272000  142440000    121090000
-      SANLMAGHWVAISGAAGGLGSLAVQYAK       22033000   27413000   31741000     27627000
-      SIGGEVFIDFTK                       77111000   58227000   73145000     89950000
-      SIPETQK                            26348000   44054000   46080000     23624000
-      SISIVGSYVGNR                      239120000  256900000  261340000    268050000
-      VLGIDGGEGK                          9609600   11221000   10503000     20146000
-      VLGIDGGEGKEELFR                   383050000  355750000  310680000    298300000
-      VVGLSTLPEIYEK                     500750000  499990000  510720000    492600000
-      YSGVCHTDLHAWHGDWPLPVK              86925000   97304000  111570000    109910000
-      ANGTVVLVGLPAGAK                     4540500    5673900    4842000      4344900
-      CSSDVFNHVVK                         3969400    4748900    4075800      4227700
-      DIPVPKPKPNELLINVK                        NA    1188800         NA           NA
-      VVGLSSLPEIYEK                      35070000   34282000   34474000     39022000
-      DIPVPEPKPNEILINVK                  17538000   20456000   20083000     21322000
-      EALDFFSR                            6564500    6941500    6239000      6284000
-      GVIFYENK                                 NA    5730800    5494500      4564900
-      IQQGTDLAEVAPILCAGVTVYK              7604500    7188900    7865100      8015500
-      IVGLSELPK                          18118000   18386000   20462000     18717000
-      NMVSDIQEATK                         3543100    4131200         NA      5690000
-      VLGIDAGEEK                               NA         NA         NA           NA
-                                       25000amol_R2 25000amol_R3 2500amol_R1
-      AAADALSDLEIK                               NA     31031000          NA
-      AAADALSDLEIKDSK                       8947400      5334500     6136200
-      AEWALR                                5040800      5368400     5957600
-      DEGLHTDFACLLFAHLK                     3054200      5661000     5267400
-      DIHDWNNR                               594660      1966900      670810
-      ELETLREENR                             991370           NA          NA
-      ESEFLFNAIHTIPEIGEK                   27488000     34607000    36682000
-      GMMPGLTFSNELICR                       8045400      7319400     8917400
-      IVTEAVEIEQR                          20324000     22839000    18746000
-      LLVAFGNK                             13952000     11907000    11477000
-      LLVAFGNKK                                  NA           NA      812840
-      NKPDPAIVEK                           15531000     19733000    15359000
-      TNFFEK                                6115700      7342800     7093800
-      TVLFPIK                              13714000     13279000    10853000
-      VENPFDFMENISLAGK                     15629000     14853000    17804000
-      WIQDADALFGER                         17277000     17286000    20448000
-      YFLDALPVALLGMNADLMNQYVEFVADR         21571000     22501000    26373000
-      AANLGGVAVSGLEMAQNSQK                  9672700      8450500    11468000
-      DAVWFGPPK                                  NA           NA          NA
-      EIGYLFGAYR                                 NA           NA          NA
-      FHPSVNLSILK                           6678000      6571000     5795700
-      FLGFEQIFK                            36452000     33500000    42337000
-      GANIASFVMVADAMLDQGDVF                40938000     43741000    53492000
-      GCIISETGITSEQIHDIASAK                 6353500      8576800     6487200
-      GGLCVDLK                             10871000     11769000    10390000
-      ICYAFMR                               6256900      8973500     9011900
-      NSWEGVLTGK                           14103000     13184000    13538000
-      SLEEIVDEYSTFSESK                      6729600      8751600     8935700
-      VLPIVSVPER                           48419000     40096000    43658000
-      VTISGSGNVAQYAALK                      4924100       955960     7304200
-      VTWENDNGEQEVAQGYR                          NA      1882300     3591000
-      YVAGARPWTHVSNVDIALPCATQNEVSGDEAK           NA           NA          NA
-      AANLGGVAVSGLEMAQNSQR                 30190000     27414000    33938000
-      ALVAQGVK                             16352000     17099000          NA
-      FIAEGSNMGSTPEAIAVFETAR               40932000     36395000    38443000
-      GANIASFIK                            16593000           NA    19074000
-      GCIISETGITSEQVADISSAK                 2920400      3289600     3964200
-      HIGQDTDVPAGDIGVGGR                   32548000     35047000    36245000
-      IMINCFNECIDYAK                       11134000     11175000    13813000
-      ITWTSER                              20639000     20497000          NA
-      SEPEFQQAYEEVVSSLEDSTLFEQHPEYR        66771000     82458000    93842000
-      SLEQIVNEYSTFSENK                     48529000     55413000    55704000
-      STATGPSEAVWYGPPK                     48208000     40245000    51951000
-      VDIALPCATQNEVSGEEAK                  51460000     48491000    56650000
-      VIELGGTVVSLSDSK                      15033000     14579000    14685000
-      VQYIAGARPWTHVQK                       6063400      2822500     8729600
-      VTWENDKGEQEVAQGYR                    29170000     30885000    36113000
-      AAGLTAAYAR                           64624000     67064000    57938000
-      APEAEQVLSAAATFPIAQPATDVEAR           28494000     32203000    28101000
-      AVQDNGESAFR                          12948000     14337000    14091000
-      DGKAPEAEQVLSAAATFPIAQPATDVEAR        22654000     23250000    29886000
-      GFTLAEVK                             27287000     27300000    31813000
-      IAPRPLDLLRPVVR                       13445000     18669000     9304100
-      IIVFPR                               57016000     50919000    62763000
-      NQEIFDANVQR                          85649000     85974000    90602000
-      TIGIAVDHR                            24372000     28093000    23628000
-      VHFDQAGK                             10328000     12035000     9722900
-      VHFDQAGKK                                  NA           NA          NA
-      ANELLINVK                           179560000    171910000   162450000
-      ANGTTVLVGMPAGAK                            NA           NA          NA
-      ATDGGAHGVINVSVSEAAIEASTR             84460000    109120000    75336000
-      CCSDVFNQVVK                          48760000     47025000    55132000
-      DIVGAVLK                             54924000     49717000    50133000
-      EALDFFAR                            202670000    172850000   204860000
-      EKDIVGAVLK                           30443000     31028000    31296000
-      GVIFYESHGK                           88425000     94108000    89749000
-      IGDYAGIK                            164480000    163970000   144240000
-      LPLVGGHEGAGVVVGMGENVK                91603000    112810000   106610000
-      SANLMAGHWVAISGAAGGLGSLAVQYAK         41993000     31996000    39722000
-      SIGGEVFIDFTK                         54981000     48927000    55031000
-      SIPETQK                              20399000     14067000    42448000
-      SISIVGSYVGNR                        271070000    266050000   275740000
-      VLGIDGGEGK                           27612000     29202000    20516000
-      VLGIDGGEGKEELFR                     254790000    265170000   292470000
-      VVGLSTLPEIYEK                       515000000    484600000   554590000
-      YSGVCHTDLHAWHGDWPLPVK                83720000    104270000   154610000
-      ANGTVVLVGLPAGAK                       4760500      4648500     5258200
-      CSSDVFNHVVK                                NA           NA          NA
-      DIPVPKPKPNELLINVK                          NA           NA          NA
-      VVGLSSLPEIYEK                        40275000     37821000    38612000
-      DIPVPEPKPNEILINVK                    22581000     22346000    23169000
-      EALDFFSR                              6514300      5086900     7582400
-      GVIFYENK                              4010700      6011100     5259400
-      IQQGTDLAEVAPILCAGVTVYK                6748800      6188500     7065700
-      IVGLSELPK                            16968000     16518000    20302000
-      NMVSDIQEATK                           6231300      6148900     6636100
-      VLGIDAGEEK                                 NA           NA          NA
-                                       2500amol_R2 2500amol_R3 250amol_R1 250amol_R2
-      AAADALSDLEIK                              NA          NA         NA         NA
-      AAADALSDLEIKDSK                      7674900     8591400   10380000   13746000
-      AEWALR                               4786100     4816700    5012800    6114900
-      DEGLHTDFACLLFAHLK                    5164700     3786000         NA         NA
-      DIHDWNNR                                  NA          NA         NA    1825600
-      ELETLREENR                                NA     4589300    4025500    4004000
-      ESEFLFNAIHTIPEIGEK                  26819000    35535000   27081000   24408000
-      GMMPGLTFSNELICR                      9855100     9280200    7410700         NA
-      IVTEAVEIEQR                         18706000    18415000   17715000   17130000
-      LLVAFGNK                            10808000     9501100    6810300    6424100
-      LLVAFGNKK                                 NA          NA         NA    1740700
-      NKPDPAIVEK                          15020000    18017000   16117000   19753000
-      TNFFEK                               5883800     6104500    6529300    5708000
-      TVLFPIK                             11873000    12222000    9138900    9832600
-      VENPFDFMENISLAGK                    16232000    16165000   17183000   17946000
-      WIQDADALFGER                        22291000    19101000   14187000   14929000
-      YFLDALPVALLGMNADLMNQYVEFVADR        24192000    24640000   23393000   23187000
-      AANLGGVAVSGLEMAQNSQK                10733000     8357800   10497000   10396000
-      DAVWFGPPK                                 NA          NA         NA         NA
-      EIGYLFGAYR                                NA          NA         NA   20789000
-      FHPSVNLSILK                          4869500     7744400    4717400    6559500
-      FLGFEQIFK                           43369000    39303000   45668000   45045000
-      GANIASFVMVADAMLDQGDVF               57457000    57307000   73167000   83465000
-      GCIISETGITSEQIHDIASAK                8265500     8534100    8476100    8914100
-      GGLCVDLK                             9708100    11243000   11181000   11518000
-      ICYAFMR                              9064700     9718700   10124000   10851000
-      NSWEGVLTGK                          13777000    11775000   11992000   13991000
-      SLEEIVDEYSTFSESK                    11227000     8276900    8527400    8284100
-      VLPIVSVPER                          40543000    42875000   32525000   33201000
-      VTISGSGNVAQYAALK                      179200          NA    3240200         NA
-      VTWENDNGEQEVAQGYR                    2945800     3175700    2868800    2686600
-      YVAGARPWTHVSNVDIALPCATQNEVSGDEAK          NA          NA         NA         NA
-      AANLGGVAVSGLEMAQNSQR                34882000    32829000   35789000   34526000
-      ALVAQGVK                            12826000    13388000   13542000   13044000
-      FIAEGSNMGSTPEAIAVFETAR              38338000    36175000   41508000   27338000
-      GANIASFIK                           18107000    18392000   17281000   18179000
-      GCIISETGITSEQVADISSAK                3266500     3577100    4058200    3657600
-      HIGQDTDVPAGDIGVGGR                  29174000    32116000   32401000   36486000
-      IMINCFNECIDYAK                      14105000    13601000   14150000   13363000
-      ITWTSER                             17431000    16695000   17054000   17019000
-      SEPEFQQAYEEVVSSLEDSTLFEQHPEYR       97643000    84389000  101740000   97755000
-      SLEQIVNEYSTFSENK                    53728000    58928000   52612000   53220000
-      STATGPSEAVWYGPPK                    50880000    44896000   45311000   44881000
-      VDIALPCATQNEVSGEEAK                 57853000    54369000   47434000   42819000
-      VIELGGTVVSLSDSK                     14603000    13641000   13370000   13250000
-      VQYIAGARPWTHVQK                           NA     6308900   10381000   10087000
-      VTWENDKGEQEVAQGYR                   32947000    33843000   35518000   41844000
-      AAGLTAAYAR                          56413000    56256000   60960000   57043000
-      APEAEQVLSAAATFPIAQPATDVEAR          28751000    28906000   19621000   18375000
-      AVQDNGESAFR                         13395000    13574000     269700   13867000
-      DGKAPEAEQVLSAAATFPIAQPATDVEAR       23200000    21104000   26657000   26955000
-      GFTLAEVK                            32480000    30047000   29878000   34205000
-      IAPRPLDLLRPVVR                      20256000    10159000   12654000   24344000
-      IIVFPR                              57768000    51498000   42278000   47828000
-      NQEIFDANVQR                         88374000    87222000   87783000   81450000
-      TIGIAVDHR                           23605000    23287000   20533000   23004000
-      VHFDQAGK                                  NA    10828000   10571000   10919000
-      VHFDQAGKK                                 NA          NA         NA         NA
-      ANELLINVK                          148300000   153900000  159080000  167590000
-      ANGTTVLVGMPAGAK                           NA          NA         NA         NA
-      ATDGGAHGVINVSVSEAAIEASTR            93820000    89931000   75309000   76271000
-      CCSDVFNQVVK                         52541000    53446000   50214000   56420000
-      DIVGAVLK                                  NA    49281000   51955000   54844000
-      EALDFFAR                           200500000   196980000  184980000  181450000
-      EKDIVGAVLK                          31366000    36342000   33061000   36486000
-      GVIFYESHGK                          87816000    91649000   96308000   90249000
-      IGDYAGIK                           130430000   142680000  130140000  128400000
-      LPLVGGHEGAGVVVGMGENVK              116970000   153450000  115130000  120610000
-      SANLMAGHWVAISGAAGGLGSLAVQYAK        21790000    28665000   26111000   30362000
-      SIGGEVFIDFTK                        72442000    73249000   61958000   60162000
-      SIPETQK                             21952000    23849000   27172000   23612000
-      SISIVGSYVGNR                       266050000   256290000  237620000  249250000
-      VLGIDGGEGK                          19955000    21155000    9815400   10868000
-      VLGIDGGEGKEELFR                    310500000   331300000  306510000  323320000
-      VVGLSTLPEIYEK                      524410000   503030000  516470000  485840000
-      YSGVCHTDLHAWHGDWPLPVK              153570000   142580000   95987000  111420000
-      ANGTVVLVGLPAGAK                      4035000     5106900    4616100    4648000
-      CSSDVFNHVVK                               NA          NA         NA    3847200
-      DIPVPKPKPNELLINVK                         NA          NA         NA         NA
-      VVGLSSLPEIYEK                       39130000    34649000   35915000   33743000
-      DIPVPEPKPNEILINVK                   24205000    22123000     740560   19561000
-      EALDFFSR                             6551000     8855600    7199100         NA
-      GVIFYENK                             5296400     5683000         NA    5594700
-      IQQGTDLAEVAPILCAGVTVYK               8628700     6986100    9389500    6423700
-      IVGLSELPK                           19966000    19687000   17391000   18277000
-      NMVSDIQEATK                          6956800     6133800    5782900    5473300
-      VLGIDAGEEK                                NA          NA         NA         NA
-                                       250amol_R3 50000amol_R1 50000amol_R2
-      AAADALSDLEIK                             NA           NA           NA
-      AAADALSDLEIKDSK                    12170000      3703600      2446900
-      AEWALR                              4947400      4289200      4344300
-      DEGLHTDFACLLFAHLK                        NA           NA      4253200
-      DIHDWNNR                            2114800      2370700      1081100
-      ELETLREENR                          3990500      4575300      4366000
-      ESEFLFNAIHTIPEIGEK                 36055000     33140000     31659000
-      GMMPGLTFSNELICR                     7451800      7754600      6896300
-      IVTEAVEIEQR                        18822000     21817000     21914000
-      LLVAFGNK                            7090500     13680000     14222000
-      LLVAFGNKK                                NA           NA           NA
-      NKPDPAIVEK                         18334000     18843000     20608000
-      TNFFEK                              5312500      4697500      5281600
-      TVLFPIK                            11313000     13729000     13299000
-      VENPFDFMENISLAGK                   17716000     11665000     11872000
-      WIQDADALFGER                       16711000     13153000     11702000
-      YFLDALPVALLGMNADLMNQYVEFVADR       23672000     22177000     21612000
-      AANLGGVAVSGLEMAQNSQK                5805700      8643300      8194800
-      DAVWFGPPK                                NA           NA           NA
-      EIGYLFGAYR                         21193000           NA           NA
-      FHPSVNLSILK                         5245400     11080000      5334300
-      FLGFEQIFK                          43176000     34041000     36167000
-      GANIASFVMVADAMLDQGDVF              75361000     37545000     37532000
-      GCIISETGITSEQIHDIASAK               6826000      6588900      6994200
-      GGLCVDLK                           10404000     10352000     11960000
-      ICYAFMR                            11857000      8104300      8011600
-      NSWEGVLTGK                         13850000     13947000     13245000
-      SLEEIVDEYSTFSESK                    7982700      4872000      6396000
-      VLPIVSVPER                         38620000     39256000     37835000
-      VTISGSGNVAQYAALK                     156250      5208600      4380800
-      VTWENDNGEQEVAQGYR                   3136100           NA      2258800
-      YVAGARPWTHVSNVDIALPCATQNEVSGDEAK         NA           NA           NA
-      AANLGGVAVSGLEMAQNSQR               38517000     27270000     20562000
-      ALVAQGVK                           11838000     13872000     13282000
-      FIAEGSNMGSTPEAIAVFETAR             41691000     17129000     26417000
-      GANIASFIK                          18688000     17478000     17191000
-      GCIISETGITSEQVADISSAK               3434100      3230700      3464700
-      HIGQDTDVPAGDIGVGGR                 30704000     38034000     40391000
-      IMINCFNECIDYAK                     12834000     13534000     10107000
-      ITWTSER                            16202000     14538000     15590000
-      SEPEFQQAYEEVVSSLEDSTLFEQHPEYR      95275000     66737000      9158900
-      SLEQIVNEYSTFSENK                   58148000     47860000     42581000
-      STATGPSEAVWYGPPK                   37105000     36156000           NA
-      VDIALPCATQNEVSGEEAK                49205000     47847000     45558000
-      VIELGGTVVSLSDSK                    12850000     12599000     11492000
-      VQYIAGARPWTHVQK                     4458900      3681500      3936800
-      VTWENDKGEQEVAQGYR                  38159000     30270000     34966000
-      AAGLTAAYAR                         57159000     57364000     58738000
-      APEAEQVLSAAATFPIAQPATDVEAR         14559000     25193000     27335000
-      AVQDNGESAFR                        11392000     12240000     11697000
-      DGKAPEAEQVLSAAATFPIAQPATDVEAR      28359000     12678000     10626000
-      GFTLAEVK                           30478000     27870000     26299000
-      IAPRPLDLLRPVVR                     23507000     17641000      9939700
-      IIVFPR                             42543000     51313000     49871000
-      NQEIFDANVQR                        75827000     73191000     78296000
-      TIGIAVDHR                          20200000           NA     22093000
-      VHFDQAGK                           10085000     17013000     20518000
-      VHFDQAGKK                                NA           NA           NA
-      ANELLINVK                         153580000    198260000    191720000
-      ANGTTVLVGMPAGAK                          NA     19256000     16874000
-      ATDGGAHGVINVSVSEAAIEASTR           63890000     89756000    111000000
-      CCSDVFNQVVK                        54110000     44246000     47935000
-      DIVGAVLK                                 NA     49650000     49719000
-      EALDFFAR                          197260000    174330000    172780000
-      EKDIVGAVLK                         36213000     36816000     38991000
-      GVIFYESHGK                         97108000     99804000    109170000
-      IGDYAGIK                                 NA    132230000    135550000
-      LPLVGGHEGAGVVVGMGENVK              82944000    123760000    129860000
-      SANLMAGHWVAISGAAGGLGSLAVQYAK       28730000     17410000     16738000
-      SIGGEVFIDFTK                       51938000     49071000     55065000
-      SIPETQK                            24499000     11766000      8904900
-      SISIVGSYVGNR                      250840000    270350000    269280000
-      VLGIDGGEGK                         10356000     20590000     22233000
-      VLGIDGGEGKEELFR                   334480000    292840000    293270000
-      VVGLSTLPEIYEK                     510680000    459770000    407920000
-      YSGVCHTDLHAWHGDWPLPVK             106180000     93467000     84064000
-      ANGTVVLVGLPAGAK                     5237800      5179700      5371700
-      CSSDVFNHVVK                         4005300      3778200      3326000
-      DIPVPKPKPNELLINVK                        NA           NA           NA
-      VVGLSSLPEIYEK                      33084000     30894000     32084000
-      DIPVPEPKPNEILINVK                  20542000     18674000     17646000
-      EALDFFSR                            6770800      6357900      6490200
-      GVIFYENK                            5905600           NA      6128500
-      IQQGTDLAEVAPILCAGVTVYK              8971900      6082700      6198200
-      IVGLSELPK                          19449000     19145000     17049000
-      NMVSDIQEATK                         6290900      4727600      3754100
-      VLGIDAGEEK                               NA           NA           NA
-                                       50000amol_R3 5000amol_R1 5000amol_R2
-      AAADALSDLEIK                               NA          NA          NA
-      AAADALSDLEIKDSK                       9229300          NA     2319400
-      AEWALR                                4488100     6002800     5114900
-      DEGLHTDFACLLFAHLK                     2208400     5568200          NA
-      DIHDWNNR                                   NA          NA          NA
-      ELETLREENR                            5064500          NA     4624700
-      ESEFLFNAIHTIPEIGEK                   27406000    30103000    33905000
-      GMMPGLTFSNELICR                       5400100    12353000    10467000
-      IVTEAVEIEQR                          20292000    16967000    17416000
-      LLVAFGNK                             12507000    10885000          NA
-      LLVAFGNKK                                  NA          NA     1451700
-      NKPDPAIVEK                           20069000    16412000    17181000
-      TNFFEK                                4999000     6651600     7765000
-      TVLFPIK                              12643000    12079000    12616000
-      VENPFDFMENISLAGK                     11978000    19687000    17320000
-      WIQDADALFGER                         14635000    20132000    21875000
-      YFLDALPVALLGMNADLMNQYVEFVADR         21594000    24065000    23794000
-      AANLGGVAVSGLEMAQNSQK                  7711700     9402200     6105500
-      DAVWFGPPK                                  NA   168100000          NA
-      EIGYLFGAYR                                 NA          NA          NA
-      FHPSVNLSILK                           6894900     5687100     5015800
-      FLGFEQIFK                            34068000    42678000    45195000
-      GANIASFVMVADAMLDQGDVF                39235000    55759000    52321000
-      GCIISETGITSEQIHDIASAK                 8345100     7712500     8008600
-      GGLCVDLK                             10222000    11469000          NA
-      ICYAFMR                               7782900    10018000    10295000
-      NSWEGVLTGK                           12318000    11090000    12783000
-      SLEEIVDEYSTFSESK                      4971500     9284100     8622200
-      VLPIVSVPER                           33234000    45280000    46849000
-      VTISGSGNVAQYAALK                           NA          NA     6736000
-      VTWENDNGEQEVAQGYR                          NA     3892600     3425900
-      YVAGARPWTHVSNVDIALPCATQNEVSGDEAK           NA          NA          NA
-      AANLGGVAVSGLEMAQNSQR                 21709000    37395000    31941000
-      ALVAQGVK                             12761000    12174000    13689000
-      FIAEGSNMGSTPEAIAVFETAR               29255000    42050000    40438000
-      GANIASFIK                            16950000    19813000    17133000
-      GCIISETGITSEQVADISSAK                 4252600     4548600     4296900
-      HIGQDTDVPAGDIGVGGR                   32215000    34057000    32529000
-      IMINCFNECIDYAK                        9706900    15481000    12230000
-      ITWTSER                                    NA    18309000    22076000
-      SEPEFQQAYEEVVSSLEDSTLFEQHPEYR         8643600    84026000    96163000
-      SLEQIVNEYSTFSENK                     48531000    64794000    60452000
-      STATGPSEAVWYGPPK                     35781000    45786000    49940000
-      VDIALPCATQNEVSGEEAK                  39866000    54533000    50768000
-      VIELGGTVVSLSDSK                      11850000    14217000    14995000
-      VQYIAGARPWTHVQK                            NA    14317000     4478000
-      VTWENDKGEQEVAQGYR                    35124000    35739000    36945000
-      AAGLTAAYAR                           59985000    58098000    61842000
-      APEAEQVLSAAATFPIAQPATDVEAR           24084000    29316000    28472000
-      AVQDNGESAFR                          13328000    14721000    14815000
-      DGKAPEAEQVLSAAATFPIAQPATDVEAR        12979000    33210000    28942000
-      GFTLAEVK                             29279000    29344000    31401000
-      IAPRPLDLLRPVVR                       10611000    19935000    17489000
-      IIVFPR                               45102000    56431000    56129000
-      NQEIFDANVQR                          78450000    99760000    91874000
-      TIGIAVDHR                            24448000    29090000    29064000
-      VHFDQAGK                             19688000     9718300     9716100
-      VHFDQAGKK                                  NA          NA          NA
-      ANELLINVK                           186800000   169270000   172980000
-      ANGTTVLVGMPAGAK                      17825000    22994000    18922000
-      ATDGGAHGVINVSVSEAAIEASTR            136510000    86084000    92691000
-      CCSDVFNQVVK                          44835000    50782000    52078000
-      DIVGAVLK                             49755000          NA    56118000
-      EALDFFAR                            168220000   203790000   208200000
-      EKDIVGAVLK                           35420000    32587000    35299000
-      GVIFYESHGK                          120870000    91400000    89993000
-      IGDYAGIK                            135680000   142660000   150680000
-      LPLVGGHEGAGVVVGMGENVK               105610000   129820000   133520000
-      SANLMAGHWVAISGAAGGLGSLAVQYAK         31758000    25956000    15221000
-      SIGGEVFIDFTK                         41315000    68054000    67284000
-      SIPETQK                               8231800    35942000    34669000
-      SISIVGSYVGNR                        257160000   279620000   283950000
-      VLGIDGGEGK                           24503000    20004000    21552000
-      VLGIDGGEGKEELFR                     274920000   308090000   315240000
-      VVGLSTLPEIYEK                       451610000   556180000   554100000
-      YSGVCHTDLHAWHGDWPLPVK                94859000   126910000   141040000
-      ANGTVVLVGLPAGAK                       3510600     4279600     5050500
-      CSSDVFNHVVK                           3527800          NA     3718200
-      DIPVPKPKPNELLINVK                          NA          NA          NA
-      VVGLSSLPEIYEK                        32351000    41354000    42361000
-      DIPVPEPKPNEILINVK                    16548000    20423000    21950000
-      EALDFFSR                                   NA     6979600     7014000
-      GVIFYENK                              4108200          NA          NA
-      IQQGTDLAEVAPILCAGVTVYK                5510900     7733200     9367100
-      IVGLSELPK                            17766000    19068000    20819000
-      NMVSDIQEATK                           5500300     5627200     6096600
-      VLGIDAGEEK                                 NA          NA          NA
-                                       5000amol_R3 500amol_R1 500amol_R2 500amol_R3
-      AAADALSDLEIK                              NA         NA         NA         NA
-      AAADALSDLEIKDSK                           NA   12430000    3551700    3185400
-      AEWALR                               5323300    5474900    5120900    4816200
-      DEGLHTDFACLLFAHLK                         NA         NA         NA         NA
-      DIHDWNNR                                  NA    1890600         NA         NA
-      ELETLREENR                                NA    4159400    3316400    5679100
-      ESEFLFNAIHTIPEIGEK                  35694000   30873000   33219000   31653000
-      GMMPGLTFSNELICR                      9166100   10068000    7937100    7645000
-      IVTEAVEIEQR                         18849000   18228000   16698000   16945000
-      LLVAFGNK                            11609000    7185000    8445600    8822100
-      LLVAFGNKK                                 NA    2228600         NA         NA
-      NKPDPAIVEK                          18364000   17999000   19254000   19921000
-      TNFFEK                               6350700    6682700    5222900    5941000
-      TVLFPIK                             11166000    9288900    9368000   11870000
-      VENPFDFMENISLAGK                    19087000   17042000   14294000   16618000
-      WIQDADALFGER                        20868000   16356000   14620000   14637000
-      YFLDALPVALLGMNADLMNQYVEFVADR        24599000   26241000   24364000   22849000
-      AANLGGVAVSGLEMAQNSQK                10052000   10190000    9236600   10077000
-      DAVWFGPPK                                 NA         NA         NA  162240000
-      EIGYLFGAYR                                NA         NA         NA         NA
-      FHPSVNLSILK                          5156900    4621900    4984200    4575900
-      FLGFEQIFK                           40231000   40895000   45615000   42830000
-      GANIASFVMVADAMLDQGDVF               56000000   67092000   65982000   68095000
-      GCIISETGITSEQIHDIASAK                7036300    6439300    8720400    8040200
-      GGLCVDLK                             9341500   10093000    9609600         NA
-      ICYAFMR                              9371100   11042000   12284000   11144000
-      NSWEGVLTGK                          13149000   13061000   11848000   14395000
-      SLEEIVDEYSTFSESK                     9066200    9644500    7901500    8294400
-      VLPIVSVPER                          44505000   39093000   42277000   39600000
-      VTISGSGNVAQYAALK                     3106300         NA         NA     107360
-      VTWENDNGEQEVAQGYR                    3704000    3056600    2446300    2574000
-      YVAGARPWTHVSNVDIALPCATQNEVSGDEAK          NA         NA         NA         NA
-      AANLGGVAVSGLEMAQNSQR                 9314500   32638000    9025300   35240000
-      ALVAQGVK                            12886000   12333000   13737000   13526000
-      FIAEGSNMGSTPEAIAVFETAR              39385000   37811000   40558000   40101000
-      GANIASFIK                           19576000   19753000   20290000   21401000
-      GCIISETGITSEQVADISSAK                2796400    3881300    3279200    3299700
-      HIGQDTDVPAGDIGVGGR                  28836000   33306000   39919000   32388000
-      IMINCFNECIDYAK                      13964000   12639000   13008000   13244000
-      ITWTSER                             18989000   17186000   18518000   19299000
-      SEPEFQQAYEEVVSSLEDSTLFEQHPEYR       82639000   89999000   92656000   97006000
-      SLEQIVNEYSTFSENK                    57386000   52336000   48548000   49232000
-      STATGPSEAVWYGPPK                    51955000   41838000   46227000   42926000
-      VDIALPCATQNEVSGEEAK                 57527000   55275000   52430000   52067000
-      VIELGGTVVSLSDSK                     13773000   14320000   14735000   13049000
-      VQYIAGARPWTHVQK                      9884700    5991700    8594800         NA
-      VTWENDKGEQEVAQGYR                   36574000   38079000   38609000   37705000
-      AAGLTAAYAR                          59206000   61924000   63195000   63969000
-      APEAEQVLSAAATFPIAQPATDVEAR          29076000   18581000   17293000   13597000
-      AVQDNGESAFR                         12935000   12171000   13703000   14450000
-      DGKAPEAEQVLSAAATFPIAQPATDVEAR       28558000   22959000   27263000   25386000
-      GFTLAEVK                            29920000   29422000   32822000   33278000
-      IAPRPLDLLRPVVR                       9980900   28847000   22957000   27395000
-      IIVFPR                              57652000   46519000   48272000   47305000
-      NQEIFDANVQR                         97495000   90508000   85070000   84295000
-      TIGIAVDHR                           26246000   21839000   21551000   23459000
-      VHFDQAGK                             9815000   10995000   10787000   10301000
-      VHFDQAGKK                                 NA         NA         NA         NA
-      ANELLINVK                          169350000  167560000  156560000  142110000
-      ANGTTVLVGMPAGAK                     21239000         NA         NA         NA
-      ATDGGAHGVINVSVSEAAIEASTR           101030000   79510000   89063000   94301000
-      CCSDVFNQVVK                         52187000   46389000   52294000   49976000
-      DIVGAVLK                                  NA   56206000   45768000   47895000
-      EALDFFAR                           201530000  197460000  200680000  195850000
-      EKDIVGAVLK                          36369000   35261000   35123000   32565000
-      GVIFYESHGK                          98023000   93002000   94236000   92246000
-      IGDYAGIK                           137280000  120730000  117720000  127270000
-      LPLVGGHEGAGVVVGMGENVK              134870000  136600000  113660000  141550000
-      SANLMAGHWVAISGAAGGLGSLAVQYAK        24012000   37393000   28546000   35063000
-      SIGGEVFIDFTK                        61965000   53395000   65277000   74933000
-      SIPETQK                             19017000   23379000   19595000   18727000
-      SISIVGSYVGNR                       284190000  263690000  267040000  260500000
-      VLGIDGGEGK                          21515000    9824200    8182700    9363600
-      VLGIDGGEGKEELFR                    315590000  312430000  338470000  340580000
-      VVGLSTLPEIYEK                      568420000  504530000  556620000  518920000
-      YSGVCHTDLHAWHGDWPLPVK              155530000  118790000   85029000  111370000
-      ANGTVVLVGLPAGAK                      4395400    4737300    5406200    4699300
-      CSSDVFNHVVK                          1385500    4236600         NA    1002400
-      DIPVPKPKPNELLINVK                         NA         NA         NA         NA
-      VVGLSSLPEIYEK                       40157000   33901000   31556000   33487000
-      DIPVPEPKPNEILINVK                   21496000         NA   18806000   21051000
-      EALDFFSR                             6830400    6413200    6356600    9639200
-      GVIFYENK                                  NA    5029500    4781000    5784600
-      IQQGTDLAEVAPILCAGVTVYK               8372800    8426200    8015900    7577400
-      IVGLSELPK                           19606000   18468000   21092000   20688000
-      NMVSDIQEATK                          7379400    5963000    6346800    4587900
-      VLGIDAGEEK                           4576600         NA         NA         NA
-                                       50amol_R1 50amol_R2 50amol_R3
-      AAADALSDLEIK                      15959000        NA        NA
-      AAADALSDLEIKDSK                    1692400        NA        NA
-      AEWALR                             4391400   5061500   4888800
-      DEGLHTDFACLLFAHLK                 10591000   7086500   5466000
-      DIHDWNNR                                NA   1863500   1890800
-      ELETLREENR                         6494400   7013800   6783800
-      ESEFLFNAIHTIPEIGEK                29300000  30287000  25566000
-      GMMPGLTFSNELICR                    4700600        NA        NA
-      IVTEAVEIEQR                       23396000  21146000  19843000
-      LLVAFGNK                           6210100   5933900   6785700
-      LLVAFGNKK                          1805500   2323300   3048700
-      NKPDPAIVEK                        17325000  15126000  19103000
-      TNFFEK                             4757300   6086000   5267300
-      TVLFPIK                            8121400   8950100  10062000
-      VENPFDFMENISLAGK                  11243000  12737000  13617000
-      WIQDADALFGER                      13179000  12271000  13676000
-      YFLDALPVALLGMNADLMNQYVEFVADR      25257000  26369000  25570000
-      AANLGGVAVSGLEMAQNSQK                    NA   9790800   7712000
-      DAVWFGPPK                               NA        NA        NA
-      EIGYLFGAYR                        24702000  21271000  24710000
-      FHPSVNLSILK                       10793000   7127700   7376100
-      FLGFEQIFK                         50225000  51168000  50125000
-      GANIASFVMVADAMLDQGDVF            101090000  82319000  79792000
-      GCIISETGITSEQIHDIASAK              8236100   9479200   7203200
-      GGLCVDLK                           9623000   9412400  10337000
-      ICYAFMR                            8463300   9066000   9133000
-      NSWEGVLTGK                         9933800  12459000  13323000
-      SLEEIVDEYSTFSESK                   8531500   7086900   5533000
-      VLPIVSVPER                        27842000  28190000  31250000
-      VTISGSGNVAQYAALK                   3415800   2767600        NA
-      VTWENDNGEQEVAQGYR                  2741900   2620000   2972900
-      YVAGARPWTHVSNVDIALPCATQNEVSGDEAK   7305500   5124500   4483200
-      AANLGGVAVSGLEMAQNSQR              24970000  25107000  27161000
-      ALVAQGVK                                NA    627040        NA
-      FIAEGSNMGSTPEAIAVFETAR            33815000  36216000  36718000
-      GANIASFIK                         13626000  15858000  16235000
-      GCIISETGITSEQVADISSAK              6216600   4625600        NA
-      HIGQDTDVPAGDIGVGGR                36853000  33019000  31281000
-      IMINCFNECIDYAK                    10727000  12729000  12141000
-      ITWTSER                                 NA  16764000  15870000
-      SEPEFQQAYEEVVSSLEDSTLFEQHPEYR     77437000        NA  91002000
-      SLEQIVNEYSTFSENK                  41118000   8652100  41947000
-      STATGPSEAVWYGPPK                  35420000  34634000  35493000
-      VDIALPCATQNEVSGEEAK                6883200  40397000  42828000
-      VIELGGTVVSLSDSK                   15966000  13700000  12572000
-      VQYIAGARPWTHVQK                         NA        NA        NA
-      VTWENDKGEQEVAQGYR                 49706000  45450000  45511000
-      AAGLTAAYAR                        42384000  51513000  50661000
-      APEAEQVLSAAATFPIAQPATDVEAR         4065200   2493700   2703800
-      AVQDNGESAFR                       13853000  15309000  13296000
-      DGKAPEAEQVLSAAATFPIAQPATDVEAR     25646000  20835000  27629000
-      GFTLAEVK                          26552000  31188000  31481000
-      IAPRPLDLLRPVVR                    16224000   9072200   9069600
-      IIVFPR                             1713200   1827500  39743000
-      NQEIFDANVQR                       62089000  71286000  72922000
-      TIGIAVDHR                         27022000  27046000  23572000
-      VHFDQAGK                          10752000  13184000  13631000
-      VHFDQAGKK                          2167800   1738600   1553600
-      ANELLINVK                        141310000 148290000 156950000
-      ANGTTVLVGMPAGAK                   17328000  17065000  17900000
-      ATDGGAHGVINVSVSEAAIEASTR          95165000  83763000  77765000
-      CCSDVFNQVVK                       54871000  55217000  59297000
-      DIVGAVLK                          45878000  50659000  50399000
-      EALDFFAR                         173510000 174430000 182280000
-      EKDIVGAVLK                        47700000  29396000  29120000
-      GVIFYESHGK                       175120000 188140000 146880000
-      IGDYAGIK                                NA 107540000 110400000
-      LPLVGGHEGAGVVVGMGENVK             97824000  91234000 117110000
-      SANLMAGHWVAISGAAGGLGSLAVQYAK      47157000  38196000  38193000
-      SIGGEVFIDFTK                      68462000  36787000  55916000
-      SIPETQK                           25681000  26642000  51120000
-      SISIVGSYVGNR                     228880000 220110000 233240000
-      VLGIDGGEGK                         8615500   7892100   8450300
-      VLGIDGGEGKEELFR                  346850000 381800000 418900000
-      VVGLSTLPEIYEK                    430530000 436840000 478320000
-      YSGVCHTDLHAWHGDWPLPVK             64912000 102920000  91098000
-      ANGTVVLVGLPAGAK                    4806300   4870300   4820400
-      CSSDVFNHVVK                        5009000   3682300   4707200
-      DIPVPKPKPNELLINVK                  6549800   5467100   3854200
-      VVGLSSLPEIYEK                     26152000  26500000  30764000
-      DIPVPEPKPNEILINVK                  3252300  23229000  18069000
-      EALDFFSR                           5981300   5778900   5265400
-      GVIFYENK                           5578200   6298300   5816500
-      IQQGTDLAEVAPILCAGVTVYK             5917100   7120900   7280200
-      IVGLSELPK                         12722000  14532000  14635000
-      NMVSDIQEATK                        5816400   6432300   6460400
-      VLGIDAGEEK                              NA        NA        NA
+                                       00125amol_R1 00125amol_R2 00125amol_R3
+      AAADALSDLEIK                               NA           NA           NA
+      AAADALSDLEIKDSK                      12535000     12650000     12914000
+      AEWALR                                5886400      5541000      5128600
+      DEGLHTDFACLLFAHLK                     2918700      4592400      4020300
+      DIHDWNNR                              2016200           NA      2459200
+      ELETLREENR                            5044000      4592700      6420100
+      ESEFLFNAIHTIPEIGEK                   32775000     30116000     38596000
+      GMMPGLTFSNELICR                       6410400      7156500      7707300
+      IVTEAVEIEQR                          17074000     17950000     18123000
+      LLVAFGNK                              6318600      7032200      7450800
+      LLVAFGNKK                             1617900      1922000      1758300
+      NKPDPAIVEK                           18798000     17543000     16623000
+      TNFFEK                                5626500      4881700      4805400
+      TVLFPIK                              11262000      9855900     10123000
+      VENPFDFMENISLAGK                     18194000     16374000     14859000
+      WIQDADALFGER                         16198000     15526000     16581000
+      YFLDALPVALLGMNADLMNQYVEFVADR         24598000     21163000     20556000
+      AANLGGVAVSGLEMAQNSQK                  9637200      8951900      9468500
+      DAVWFGPPK                                  NA           NA           NA
+      EIGYLFGAYR                           23975000     24214000     23049000
+      FHPSVNLSILK                           4761100      4566800      4932100
+      FLGFEQIFK                            48344000     42988000     45800000
+      GANIASFVMVADAMLDQGDVF                78191000     78934000     77210000
+      GCIISETGITSEQIHDIASAK                 8114600      7191500      8416900
+      GGLCVDLK                             10639000           NA           NA
+      ICYAFMR                              11386000     12635000     11527000
+      NSWEGVLTGK                           12799000     16737000           NA
+      SLEEIVDEYSTFSESK                      9072200      9319500      8774500
+      VLPIVSVPER                           32628000     36498000     31489000
+      VTISGSGNVAQYAALK                      6602200       107990           NA
+      VTWENDNGEQEVAQGYR                          NA      2820200      2282200
+      YVAGARPWTHVSNVDIALPCATQNEVSGDEAK           NA           NA      1790400
+      AANLGGVAVSGLEMAQNSQR                  9409000     33196000     33261000
+      ALVAQGVK                             14090000     13305000     13422000
+      FIAEGSNMGSTPEAIAVFETAR               39925000     39763000     42135000
+      GANIASFIK                            18180000     17768000     18940000
+      GCIISETGITSEQVADISSAK                 2851800      2931900      2648400
+      HIGQDTDVPAGDIGVGGR                   33815000     33476000     32333000
+      IMINCFNECIDYAK                       12242000     12196000     12046000
+      ITWTSER                              16961000     16113000       515960
+      SEPEFQQAYEEVVSSLEDSTLFEQHPEYR         9245600    105750000     96463000
+      SLEQIVNEYSTFSENK                     45184000     48337000     43716000
+      STATGPSEAVWYGPPK                     37407000     40732000     45507000
+      VDIALPCATQNEVSGEEAK                  45972000     49351000     48412000
+      VIELGGTVVSLSDSK                      12814000     12436000     12776000
+      VQYIAGARPWTHVQK                       3603500           NA      3652800
+      VTWENDKGEQEVAQGYR                    42150000     38839000     43270000
+      AAGLTAAYAR                           57292000     56821000     59909000
+      APEAEQVLSAAATFPIAQPATDVEAR           19276000     23141000     20579000
+      AVQDNGESAFR                          14132000     12807000     14194000
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR        39555000     40572000     40075000
+      GFTLAEVK                             31231000     31843000     31087000
+      IAPRPLDLLRPVVR                       22593000     26704000     26954000
+      IIVFPR                               40028000     41502000      3146600
+      NQEIFDANVQR                          77218000     74951000     76925000
+      TIGIAVDHR                            19422000     18351000     16928000
+      VHFDQAGK                                   NA           NA     13287000
+      VHFDQAGKK                                  NA           NA           NA
+      ANELLINVK                           156250000    162970000    160710000
+      ANGTTVLVGMPAGAK                            NA           NA           NA
+      ATDGGAHGVINVSVSEAAIEASTR             78673000     59114000     77899000
+      CCSDVFNQVVK                          54965000     55758000     52645000
+      DIVGAVLK                                   NA     54211000     49563000
+      EALDFFAR                            187870000    188160000    190960000
+      EKDIVGAVLK                           30932000     31701000     33596000
+      GVIFYESHGK                          111700000    108790000    104130000
+      IGDYAGIK                            128550000    124470000    132530000
+      LPLVGGHEGAGVVVGMGENVK               107330000     78272000    142440000
+      SANLMAGHWVAISGAAGGLGSLAVQYAK         22033000     27413000     31741000
+      SIGGEVFIDFTK                         77111000     58227000     73145000
+      SIPETQK                              26348000     44054000     46080000
+      SISIVGSYVGNR                        239120000    256900000    261340000
+      VLGIDGGEGK                            9609600     11221000     10503000
+      VLGIDGGEGKEELFR                     383050000    355750000    310680000
+      VVGLSTLPEIYEK                       500750000    499990000    510720000
+      YSGVCHTDLHAWHGDWPLPVK                86925000     97304000    111570000
+      ANGTVVLVGLPAGAK                       4540500      5673900      4842000
+      CSSDVFNHVVK                           3969400      4748900      4075800
+      DIPVPKPKPNELLINVK                          NA      1188800           NA
+      VVGLSSLPEIYEK                        35070000     34282000     34474000
+      DIPVPEPKPNEILINVK                    17538000     20456000     20083000
+      EALDFFSR                              6564500      6941500      6239000
+      GVIFYENK                                   NA      5730800      5494500
+      IQQGTDLAEVAPILCAGVTVYK                7604500      7188900      7865100
+      IVGLSELPK                            18118000     18386000     20462000
+      NMVSDIQEATK                           3543100      4131200           NA
+      VLGIDAGEEK                                 NA           NA           NA
+                                       25000amol_R1 25000amol_R2 25000amol_R3
+      AAADALSDLEIK                               NA           NA     31031000
+      AAADALSDLEIKDSK                       7401800      8947400      5334500
+      AEWALR                                4750000      5040800      5368400
+      DEGLHTDFACLLFAHLK                     5027600      3054200      5661000
+      DIHDWNNR                              2537200       594660      1966900
+      ELETLREENR                                 NA       991370           NA
+      ESEFLFNAIHTIPEIGEK                   32349000     27488000     34607000
+      GMMPGLTFSNELICR                       7887300      8045400      7319400
+      IVTEAVEIEQR                          18931000     20324000     22839000
+      LLVAFGNK                             10795000     13952000     11907000
+      LLVAFGNKK                                  NA           NA           NA
+      NKPDPAIVEK                           15232000     15531000     19733000
+      TNFFEK                                5658100      6115700      7342800
+      TVLFPIK                              12106000     13714000     13279000
+      VENPFDFMENISLAGK                     17741000     15629000     14853000
+      WIQDADALFGER                         18736000     17277000     17286000
+      YFLDALPVALLGMNADLMNQYVEFVADR         30426000     21571000     22501000
+      AANLGGVAVSGLEMAQNSQK                  9042000      9672700      8450500
+      DAVWFGPPK                           164440000           NA           NA
+      EIGYLFGAYR                                 NA           NA           NA
+      FHPSVNLSILK                           5824900      6678000      6571000
+      FLGFEQIFK                            36591000     36452000     33500000
+      GANIASFVMVADAMLDQGDVF                52637000     40938000     43741000
+      GCIISETGITSEQIHDIASAK                 7610000      6353500      8576800
+      GGLCVDLK                             10081000     10871000     11769000
+      ICYAFMR                               8519100      6256900      8973500
+      NSWEGVLTGK                           13811000     14103000     13184000
+      SLEEIVDEYSTFSESK                      9935600      6729600      8751600
+      VLPIVSVPER                           38915000     48419000     40096000
+      VTISGSGNVAQYAALK                      1857800      4924100       955960
+      VTWENDNGEQEVAQGYR                     2482000           NA      1882300
+      YVAGARPWTHVSNVDIALPCATQNEVSGDEAK           NA           NA           NA
+      AANLGGVAVSGLEMAQNSQR                 30710000     30190000     27414000
+      ALVAQGVK                             12354000     16352000     17099000
+      FIAEGSNMGSTPEAIAVFETAR               38018000     40932000     36395000
+      GANIASFIK                            17563000     16593000           NA
+      GCIISETGITSEQVADISSAK                 2982100      2920400      3289600
+      HIGQDTDVPAGDIGVGGR                   29277000     32548000     35047000
+      IMINCFNECIDYAK                       11376000     11134000     11175000
+      ITWTSER                              17454000     20639000     20497000
+      SEPEFQQAYEEVVSSLEDSTLFEQHPEYR        96838000     66771000     82458000
+      SLEQIVNEYSTFSENK                     54289000     48529000     55413000
+      STATGPSEAVWYGPPK                     41070000     48208000     40245000
+      VDIALPCATQNEVSGEEAK                  48984000     51460000     48491000
+      VIELGGTVVSLSDSK                      13786000     15033000     14579000
+      VQYIAGARPWTHVQK                       3555600      6063400      2822500
+      VTWENDKGEQEVAQGYR                    33313000     29170000     30885000
+      AAGLTAAYAR                           56708000     64624000     67064000
+      APEAEQVLSAAATFPIAQPATDVEAR           31078000     28494000     32203000
+      AVQDNGESAFR                          11641000     12948000     14337000
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR        18878000     22654000     23250000
+      GFTLAEVK                             29366000     27287000     27300000
+      IAPRPLDLLRPVVR                       16956000     13445000     18669000
+      IIVFPR                               50223000     57016000     50919000
+      NQEIFDANVQR                          79339000     85649000     85974000
+      TIGIAVDHR                            24726000     24372000     28093000
+      VHFDQAGK                             11753000     10328000     12035000
+      VHFDQAGKK                                  NA           NA           NA
+      ANELLINVK                           175030000    179560000    171910000
+      ANGTTVLVGMPAGAK                            NA           NA           NA
+      ATDGGAHGVINVSVSEAAIEASTR             81553000     84460000    109120000
+      CCSDVFNQVVK                          45459000     48760000     47025000
+      DIVGAVLK                             47512000     54924000     49717000
+      EALDFFAR                            187090000    202670000    172850000
+      EKDIVGAVLK                           37427000     30443000     31028000
+      GVIFYESHGK                           92680000     88425000     94108000
+      IGDYAGIK                            140860000    164480000    163970000
+      LPLVGGHEGAGVVVGMGENVK               121090000     91603000    112810000
+      SANLMAGHWVAISGAAGGLGSLAVQYAK         27627000     41993000     31996000
+      SIGGEVFIDFTK                         89950000     54981000     48927000
+      SIPETQK                              23624000     20399000     14067000
+      SISIVGSYVGNR                        268050000    271070000    266050000
+      VLGIDGGEGK                           20146000     27612000     29202000
+      VLGIDGGEGKEELFR                     298300000    254790000    265170000
+      VVGLSTLPEIYEK                       492600000    515000000    484600000
+      YSGVCHTDLHAWHGDWPLPVK               109910000     83720000    104270000
+      ANGTVVLVGLPAGAK                       4344900      4760500      4648500
+      CSSDVFNHVVK                           4227700           NA           NA
+      DIPVPKPKPNELLINVK                          NA           NA           NA
+      VVGLSSLPEIYEK                        39022000     40275000     37821000
+      DIPVPEPKPNEILINVK                    21322000     22581000     22346000
+      EALDFFSR                              6284000      6514300      5086900
+      GVIFYENK                              4564900      4010700      6011100
+      IQQGTDLAEVAPILCAGVTVYK                8015500      6748800      6188500
+      IVGLSELPK                            18717000     16968000     16518000
+      NMVSDIQEATK                           5690000      6231300      6148900
+      VLGIDAGEEK                                 NA           NA           NA
+                                       02500amol_R1 02500amol_R2 02500amol_R3
+      AAADALSDLEIK                               NA           NA           NA
+      AAADALSDLEIKDSK                       6136200      7674900      8591400
+      AEWALR                                5957600      4786100      4816700
+      DEGLHTDFACLLFAHLK                     5267400      5164700      3786000
+      DIHDWNNR                               670810           NA           NA
+      ELETLREENR                                 NA           NA      4589300
+      ESEFLFNAIHTIPEIGEK                   36682000     26819000     35535000
+      GMMPGLTFSNELICR                       8917400      9855100      9280200
+      IVTEAVEIEQR                          18746000     18706000     18415000
+      LLVAFGNK                             11477000     10808000      9501100
+      LLVAFGNKK                              812840           NA           NA
+      NKPDPAIVEK                           15359000     15020000     18017000
+      TNFFEK                                7093800      5883800      6104500
+      TVLFPIK                              10853000     11873000     12222000
+      VENPFDFMENISLAGK                     17804000     16232000     16165000
+      WIQDADALFGER                         20448000     22291000     19101000
+      YFLDALPVALLGMNADLMNQYVEFVADR         26373000     24192000     24640000
+      AANLGGVAVSGLEMAQNSQK                 11468000     10733000      8357800
+      DAVWFGPPK                                  NA           NA           NA
+      EIGYLFGAYR                                 NA           NA           NA
+      FHPSVNLSILK                           5795700      4869500      7744400
+      FLGFEQIFK                            42337000     43369000     39303000
+      GANIASFVMVADAMLDQGDVF                53492000     57457000     57307000
+      GCIISETGITSEQIHDIASAK                 6487200      8265500      8534100
+      GGLCVDLK                             10390000      9708100     11243000
+      ICYAFMR                               9011900      9064700      9718700
+      NSWEGVLTGK                           13538000     13777000     11775000
+      SLEEIVDEYSTFSESK                      8935700     11227000      8276900
+      VLPIVSVPER                           43658000     40543000     42875000
+      VTISGSGNVAQYAALK                      7304200       179200           NA
+      VTWENDNGEQEVAQGYR                     3591000      2945800      3175700
+      YVAGARPWTHVSNVDIALPCATQNEVSGDEAK           NA           NA           NA
+      AANLGGVAVSGLEMAQNSQR                 33938000     34882000     32829000
+      ALVAQGVK                                   NA     12826000     13388000
+      FIAEGSNMGSTPEAIAVFETAR               38443000     38338000     36175000
+      GANIASFIK                            19074000     18107000     18392000
+      GCIISETGITSEQVADISSAK                 3964200      3266500      3577100
+      HIGQDTDVPAGDIGVGGR                   36245000     29174000     32116000
+      IMINCFNECIDYAK                       13813000     14105000     13601000
+      ITWTSER                                    NA     17431000     16695000
+      SEPEFQQAYEEVVSSLEDSTLFEQHPEYR        93842000     97643000     84389000
+      SLEQIVNEYSTFSENK                     55704000     53728000     58928000
+      STATGPSEAVWYGPPK                     51951000     50880000     44896000
+      VDIALPCATQNEVSGEEAK                  56650000     57853000     54369000
+      VIELGGTVVSLSDSK                      14685000     14603000     13641000
+      VQYIAGARPWTHVQK                       8729600           NA      6308900
+      VTWENDKGEQEVAQGYR                    36113000     32947000     33843000
+      AAGLTAAYAR                           57938000     56413000     56256000
+      APEAEQVLSAAATFPIAQPATDVEAR           28101000     28751000     28906000
+      AVQDNGESAFR                          14091000     13395000     13574000
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR        29886000     23200000     21104000
+      GFTLAEVK                             31813000     32480000     30047000
+      IAPRPLDLLRPVVR                        9304100     20256000     10159000
+      IIVFPR                               62763000     57768000     51498000
+      NQEIFDANVQR                          90602000     88374000     87222000
+      TIGIAVDHR                            23628000     23605000     23287000
+      VHFDQAGK                              9722900           NA     10828000
+      VHFDQAGKK                                  NA           NA           NA
+      ANELLINVK                           162450000    148300000    153900000
+      ANGTTVLVGMPAGAK                            NA           NA           NA
+      ATDGGAHGVINVSVSEAAIEASTR             75336000     93820000     89931000
+      CCSDVFNQVVK                          55132000     52541000     53446000
+      DIVGAVLK                             50133000           NA     49281000
+      EALDFFAR                            204860000    200500000    196980000
+      EKDIVGAVLK                           31296000     31366000     36342000
+      GVIFYESHGK                           89749000     87816000     91649000
+      IGDYAGIK                            144240000    130430000    142680000
+      LPLVGGHEGAGVVVGMGENVK               106610000    116970000    153450000
+      SANLMAGHWVAISGAAGGLGSLAVQYAK         39722000     21790000     28665000
+      SIGGEVFIDFTK                         55031000     72442000     73249000
+      SIPETQK                              42448000     21952000     23849000
+      SISIVGSYVGNR                        275740000    266050000    256290000
+      VLGIDGGEGK                           20516000     19955000     21155000
+      VLGIDGGEGKEELFR                     292470000    310500000    331300000
+      VVGLSTLPEIYEK                       554590000    524410000    503030000
+      YSGVCHTDLHAWHGDWPLPVK               154610000    153570000    142580000
+      ANGTVVLVGLPAGAK                       5258200      4035000      5106900
+      CSSDVFNHVVK                                NA           NA           NA
+      DIPVPKPKPNELLINVK                          NA           NA           NA
+      VVGLSSLPEIYEK                        38612000     39130000     34649000
+      DIPVPEPKPNEILINVK                    23169000     24205000     22123000
+      EALDFFSR                              7582400      6551000      8855600
+      GVIFYENK                              5259400      5296400      5683000
+      IQQGTDLAEVAPILCAGVTVYK                7065700      8628700      6986100
+      IVGLSELPK                            20302000     19966000     19687000
+      NMVSDIQEATK                           6636100      6956800      6133800
+      VLGIDAGEEK                                 NA           NA           NA
+                                       00250amol_R1 00250amol_R2 00250amol_R3
+      AAADALSDLEIK                               NA           NA           NA
+      AAADALSDLEIKDSK                      10380000     13746000     12170000
+      AEWALR                                5012800      6114900      4947400
+      DEGLHTDFACLLFAHLK                          NA           NA           NA
+      DIHDWNNR                                   NA      1825600      2114800
+      ELETLREENR                            4025500      4004000      3990500
+      ESEFLFNAIHTIPEIGEK                   27081000     24408000     36055000
+      GMMPGLTFSNELICR                       7410700           NA      7451800
+      IVTEAVEIEQR                          17715000     17130000     18822000
+      LLVAFGNK                              6810300      6424100      7090500
+      LLVAFGNKK                                  NA      1740700           NA
+      NKPDPAIVEK                           16117000     19753000     18334000
+      TNFFEK                                6529300      5708000      5312500
+      TVLFPIK                               9138900      9832600     11313000
+      VENPFDFMENISLAGK                     17183000     17946000     17716000
+      WIQDADALFGER                         14187000     14929000     16711000
+      YFLDALPVALLGMNADLMNQYVEFVADR         23393000     23187000     23672000
+      AANLGGVAVSGLEMAQNSQK                 10497000     10396000      5805700
+      DAVWFGPPK                                  NA           NA           NA
+      EIGYLFGAYR                                 NA     20789000     21193000
+      FHPSVNLSILK                           4717400      6559500      5245400
+      FLGFEQIFK                            45668000     45045000     43176000
+      GANIASFVMVADAMLDQGDVF                73167000     83465000     75361000
+      GCIISETGITSEQIHDIASAK                 8476100      8914100      6826000
+      GGLCVDLK                             11181000     11518000     10404000
+      ICYAFMR                              10124000     10851000     11857000
+      NSWEGVLTGK                           11992000     13991000     13850000
+      SLEEIVDEYSTFSESK                      8527400      8284100      7982700
+      VLPIVSVPER                           32525000     33201000     38620000
+      VTISGSGNVAQYAALK                      3240200           NA       156250
+      VTWENDNGEQEVAQGYR                     2868800      2686600      3136100
+      YVAGARPWTHVSNVDIALPCATQNEVSGDEAK           NA           NA           NA
+      AANLGGVAVSGLEMAQNSQR                 35789000     34526000     38517000
+      ALVAQGVK                             13542000     13044000     11838000
+      FIAEGSNMGSTPEAIAVFETAR               41508000     27338000     41691000
+      GANIASFIK                            17281000     18179000     18688000
+      GCIISETGITSEQVADISSAK                 4058200      3657600      3434100
+      HIGQDTDVPAGDIGVGGR                   32401000     36486000     30704000
+      IMINCFNECIDYAK                       14150000     13363000     12834000
+      ITWTSER                              17054000     17019000     16202000
+      SEPEFQQAYEEVVSSLEDSTLFEQHPEYR       101740000     97755000     95275000
+      SLEQIVNEYSTFSENK                     52612000     53220000     58148000
+      STATGPSEAVWYGPPK                     45311000     44881000     37105000
+      VDIALPCATQNEVSGEEAK                  47434000     42819000     49205000
+      VIELGGTVVSLSDSK                      13370000     13250000     12850000
+      VQYIAGARPWTHVQK                      10381000     10087000      4458900
+      VTWENDKGEQEVAQGYR                    35518000     41844000     38159000
+      AAGLTAAYAR                           60960000     57043000     57159000
+      APEAEQVLSAAATFPIAQPATDVEAR           19621000     18375000     14559000
+      AVQDNGESAFR                            269700     13867000     11392000
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR        26657000     26955000     28359000
+      GFTLAEVK                             29878000     34205000     30478000
+      IAPRPLDLLRPVVR                       12654000     24344000     23507000
+      IIVFPR                               42278000     47828000     42543000
+      NQEIFDANVQR                          87783000     81450000     75827000
+      TIGIAVDHR                            20533000     23004000     20200000
+      VHFDQAGK                             10571000     10919000     10085000
+      VHFDQAGKK                                  NA           NA           NA
+      ANELLINVK                           159080000    167590000    153580000
+      ANGTTVLVGMPAGAK                            NA           NA           NA
+      ATDGGAHGVINVSVSEAAIEASTR             75309000     76271000     63890000
+      CCSDVFNQVVK                          50214000     56420000     54110000
+      DIVGAVLK                             51955000     54844000           NA
+      EALDFFAR                            184980000    181450000    197260000
+      EKDIVGAVLK                           33061000     36486000     36213000
+      GVIFYESHGK                           96308000     90249000     97108000
+      IGDYAGIK                            130140000    128400000           NA
+      LPLVGGHEGAGVVVGMGENVK               115130000    120610000     82944000
+      SANLMAGHWVAISGAAGGLGSLAVQYAK         26111000     30362000     28730000
+      SIGGEVFIDFTK                         61958000     60162000     51938000
+      SIPETQK                              27172000     23612000     24499000
+      SISIVGSYVGNR                        237620000    249250000    250840000
+      VLGIDGGEGK                            9815400     10868000     10356000
+      VLGIDGGEGKEELFR                     306510000    323320000    334480000
+      VVGLSTLPEIYEK                       516470000    485840000    510680000
+      YSGVCHTDLHAWHGDWPLPVK                95987000    111420000    106180000
+      ANGTVVLVGLPAGAK                       4616100      4648000      5237800
+      CSSDVFNHVVK                                NA      3847200      4005300
+      DIPVPKPKPNELLINVK                          NA           NA           NA
+      VVGLSSLPEIYEK                        35915000     33743000     33084000
+      DIPVPEPKPNEILINVK                      740560     19561000     20542000
+      EALDFFSR                              7199100           NA      6770800
+      GVIFYENK                                   NA      5594700      5905600
+      IQQGTDLAEVAPILCAGVTVYK                9389500      6423700      8971900
+      IVGLSELPK                            17391000     18277000     19449000
+      NMVSDIQEATK                           5782900      5473300      6290900
+      VLGIDAGEEK                                 NA           NA           NA
+                                       50000amol_R1 50000amol_R2 50000amol_R3
+      AAADALSDLEIK                               NA           NA           NA
+      AAADALSDLEIKDSK                       3703600      2446900      9229300
+      AEWALR                                4289200      4344300      4488100
+      DEGLHTDFACLLFAHLK                          NA      4253200      2208400
+      DIHDWNNR                              2370700      1081100           NA
+      ELETLREENR                            4575300      4366000      5064500
+      ESEFLFNAIHTIPEIGEK                   33140000     31659000     27406000
+      GMMPGLTFSNELICR                       7754600      6896300      5400100
+      IVTEAVEIEQR                          21817000     21914000     20292000
+      LLVAFGNK                             13680000     14222000     12507000
+      LLVAFGNKK                                  NA           NA           NA
+      NKPDPAIVEK                           18843000     20608000     20069000
+      TNFFEK                                4697500      5281600      4999000
+      TVLFPIK                              13729000     13299000     12643000
+      VENPFDFMENISLAGK                     11665000     11872000     11978000
+      WIQDADALFGER                         13153000     11702000     14635000
+      YFLDALPVALLGMNADLMNQYVEFVADR         22177000     21612000     21594000
+      AANLGGVAVSGLEMAQNSQK                  8643300      8194800      7711700
+      DAVWFGPPK                                  NA           NA           NA
+      EIGYLFGAYR                                 NA           NA           NA
+      FHPSVNLSILK                          11080000      5334300      6894900
+      FLGFEQIFK                            34041000     36167000     34068000
+      GANIASFVMVADAMLDQGDVF                37545000     37532000     39235000
+      GCIISETGITSEQIHDIASAK                 6588900      6994200      8345100
+      GGLCVDLK                             10352000     11960000     10222000
+      ICYAFMR                               8104300      8011600      7782900
+      NSWEGVLTGK                           13947000     13245000     12318000
+      SLEEIVDEYSTFSESK                      4872000      6396000      4971500
+      VLPIVSVPER                           39256000     37835000     33234000
+      VTISGSGNVAQYAALK                      5208600      4380800           NA
+      VTWENDNGEQEVAQGYR                          NA      2258800           NA
+      YVAGARPWTHVSNVDIALPCATQNEVSGDEAK           NA           NA           NA
+      AANLGGVAVSGLEMAQNSQR                 27270000     20562000     21709000
+      ALVAQGVK                             13872000     13282000     12761000
+      FIAEGSNMGSTPEAIAVFETAR               17129000     26417000     29255000
+      GANIASFIK                            17478000     17191000     16950000
+      GCIISETGITSEQVADISSAK                 3230700      3464700      4252600
+      HIGQDTDVPAGDIGVGGR                   38034000     40391000     32215000
+      IMINCFNECIDYAK                       13534000     10107000      9706900
+      ITWTSER                              14538000     15590000           NA
+      SEPEFQQAYEEVVSSLEDSTLFEQHPEYR        66737000      9158900      8643600
+      SLEQIVNEYSTFSENK                     47860000     42581000     48531000
+      STATGPSEAVWYGPPK                     36156000           NA     35781000
+      VDIALPCATQNEVSGEEAK                  47847000     45558000     39866000
+      VIELGGTVVSLSDSK                      12599000     11492000     11850000
+      VQYIAGARPWTHVQK                       3681500      3936800           NA
+      VTWENDKGEQEVAQGYR                    30270000     34966000     35124000
+      AAGLTAAYAR                           57364000     58738000     59985000
+      APEAEQVLSAAATFPIAQPATDVEAR           25193000     27335000     24084000
+      AVQDNGESAFR                          12240000     11697000     13328000
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR        12678000     10626000     12979000
+      GFTLAEVK                             27870000     26299000     29279000
+      IAPRPLDLLRPVVR                       17641000      9939700     10611000
+      IIVFPR                               51313000     49871000     45102000
+      NQEIFDANVQR                          73191000     78296000     78450000
+      TIGIAVDHR                                  NA     22093000     24448000
+      VHFDQAGK                             17013000     20518000     19688000
+      VHFDQAGKK                                  NA           NA           NA
+      ANELLINVK                           198260000    191720000    186800000
+      ANGTTVLVGMPAGAK                      19256000     16874000     17825000
+      ATDGGAHGVINVSVSEAAIEASTR             89756000    111000000    136510000
+      CCSDVFNQVVK                          44246000     47935000     44835000
+      DIVGAVLK                             49650000     49719000     49755000
+      EALDFFAR                            174330000    172780000    168220000
+      EKDIVGAVLK                           36816000     38991000     35420000
+      GVIFYESHGK                           99804000    109170000    120870000
+      IGDYAGIK                            132230000    135550000    135680000
+      LPLVGGHEGAGVVVGMGENVK               123760000    129860000    105610000
+      SANLMAGHWVAISGAAGGLGSLAVQYAK         17410000     16738000     31758000
+      SIGGEVFIDFTK                         49071000     55065000     41315000
+      SIPETQK                              11766000      8904900      8231800
+      SISIVGSYVGNR                        270350000    269280000    257160000
+      VLGIDGGEGK                           20590000     22233000     24503000
+      VLGIDGGEGKEELFR                     292840000    293270000    274920000
+      VVGLSTLPEIYEK                       459770000    407920000    451610000
+      YSGVCHTDLHAWHGDWPLPVK                93467000     84064000     94859000
+      ANGTVVLVGLPAGAK                       5179700      5371700      3510600
+      CSSDVFNHVVK                           3778200      3326000      3527800
+      DIPVPKPKPNELLINVK                          NA           NA           NA
+      VVGLSSLPEIYEK                        30894000     32084000     32351000
+      DIPVPEPKPNEILINVK                    18674000     17646000     16548000
+      EALDFFSR                              6357900      6490200           NA
+      GVIFYENK                                   NA      6128500      4108200
+      IQQGTDLAEVAPILCAGVTVYK                6082700      6198200      5510900
+      IVGLSELPK                            19145000     17049000     17766000
+      NMVSDIQEATK                           4727600      3754100      5500300
+      VLGIDAGEEK                                 NA           NA           NA
+                                       05000amol_R1 05000amol_R2 05000amol_R3
+      AAADALSDLEIK                               NA           NA           NA
+      AAADALSDLEIKDSK                            NA      2319400           NA
+      AEWALR                                6002800      5114900      5323300
+      DEGLHTDFACLLFAHLK                     5568200           NA           NA
+      DIHDWNNR                                   NA           NA           NA
+      ELETLREENR                                 NA      4624700           NA
+      ESEFLFNAIHTIPEIGEK                   30103000     33905000     35694000
+      GMMPGLTFSNELICR                      12353000     10467000      9166100
+      IVTEAVEIEQR                          16967000     17416000     18849000
+      LLVAFGNK                             10885000           NA     11609000
+      LLVAFGNKK                                  NA      1451700           NA
+      NKPDPAIVEK                           16412000     17181000     18364000
+      TNFFEK                                6651600      7765000      6350700
+      TVLFPIK                              12079000     12616000     11166000
+      VENPFDFMENISLAGK                     19687000     17320000     19087000
+      WIQDADALFGER                         20132000     21875000     20868000
+      YFLDALPVALLGMNADLMNQYVEFVADR         24065000     23794000     24599000
+      AANLGGVAVSGLEMAQNSQK                  9402200      6105500     10052000
+      DAVWFGPPK                           168100000           NA           NA
+      EIGYLFGAYR                                 NA           NA           NA
+      FHPSVNLSILK                           5687100      5015800      5156900
+      FLGFEQIFK                            42678000     45195000     40231000
+      GANIASFVMVADAMLDQGDVF                55759000     52321000     56000000
+      GCIISETGITSEQIHDIASAK                 7712500      8008600      7036300
+      GGLCVDLK                             11469000           NA      9341500
+      ICYAFMR                              10018000     10295000      9371100
+      NSWEGVLTGK                           11090000     12783000     13149000
+      SLEEIVDEYSTFSESK                      9284100      8622200      9066200
+      VLPIVSVPER                           45280000     46849000     44505000
+      VTISGSGNVAQYAALK                           NA      6736000      3106300
+      VTWENDNGEQEVAQGYR                     3892600      3425900      3704000
+      YVAGARPWTHVSNVDIALPCATQNEVSGDEAK           NA           NA           NA
+      AANLGGVAVSGLEMAQNSQR                 37395000     31941000      9314500
+      ALVAQGVK                             12174000     13689000     12886000
+      FIAEGSNMGSTPEAIAVFETAR               42050000     40438000     39385000
+      GANIASFIK                            19813000     17133000     19576000
+      GCIISETGITSEQVADISSAK                 4548600      4296900      2796400
+      HIGQDTDVPAGDIGVGGR                   34057000     32529000     28836000
+      IMINCFNECIDYAK                       15481000     12230000     13964000
+      ITWTSER                              18309000     22076000     18989000
+      SEPEFQQAYEEVVSSLEDSTLFEQHPEYR        84026000     96163000     82639000
+      SLEQIVNEYSTFSENK                     64794000     60452000     57386000
+      STATGPSEAVWYGPPK                     45786000     49940000     51955000
+      VDIALPCATQNEVSGEEAK                  54533000     50768000     57527000
+      VIELGGTVVSLSDSK                      14217000     14995000     13773000
+      VQYIAGARPWTHVQK                      14317000      4478000      9884700
+      VTWENDKGEQEVAQGYR                    35739000     36945000     36574000
+      AAGLTAAYAR                           58098000     61842000     59206000
+      APEAEQVLSAAATFPIAQPATDVEAR           29316000     28472000     29076000
+      AVQDNGESAFR                          14721000     14815000     12935000
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR        33210000     28942000     28558000
+      GFTLAEVK                             29344000     31401000     29920000
+      IAPRPLDLLRPVVR                       19935000     17489000      9980900
+      IIVFPR                               56431000     56129000     57652000
+      NQEIFDANVQR                          99760000     91874000     97495000
+      TIGIAVDHR                            29090000     29064000     26246000
+      VHFDQAGK                              9718300      9716100      9815000
+      VHFDQAGKK                                  NA           NA           NA
+      ANELLINVK                           169270000    172980000    169350000
+      ANGTTVLVGMPAGAK                      22994000     18922000     21239000
+      ATDGGAHGVINVSVSEAAIEASTR             86084000     92691000    101030000
+      CCSDVFNQVVK                          50782000     52078000     52187000
+      DIVGAVLK                                   NA     56118000           NA
+      EALDFFAR                            203790000    208200000    201530000
+      EKDIVGAVLK                           32587000     35299000     36369000
+      GVIFYESHGK                           91400000     89993000     98023000
+      IGDYAGIK                            142660000    150680000    137280000
+      LPLVGGHEGAGVVVGMGENVK               129820000    133520000    134870000
+      SANLMAGHWVAISGAAGGLGSLAVQYAK         25956000     15221000     24012000
+      SIGGEVFIDFTK                         68054000     67284000     61965000
+      SIPETQK                              35942000     34669000     19017000
+      SISIVGSYVGNR                        279620000    283950000    284190000
+      VLGIDGGEGK                           20004000     21552000     21515000
+      VLGIDGGEGKEELFR                     308090000    315240000    315590000
+      VVGLSTLPEIYEK                       556180000    554100000    568420000
+      YSGVCHTDLHAWHGDWPLPVK               126910000    141040000    155530000
+      ANGTVVLVGLPAGAK                       4279600      5050500      4395400
+      CSSDVFNHVVK                                NA      3718200      1385500
+      DIPVPKPKPNELLINVK                          NA           NA           NA
+      VVGLSSLPEIYEK                        41354000     42361000     40157000
+      DIPVPEPKPNEILINVK                    20423000     21950000     21496000
+      EALDFFSR                              6979600      7014000      6830400
+      GVIFYENK                                   NA           NA           NA
+      IQQGTDLAEVAPILCAGVTVYK                7733200      9367100      8372800
+      IVGLSELPK                            19068000     20819000     19606000
+      NMVSDIQEATK                           5627200      6096600      7379400
+      VLGIDAGEEK                                 NA           NA      4576600
+                                       00500amol_R1 00500amol_R2 00500amol_R3
+      AAADALSDLEIK                               NA           NA           NA
+      AAADALSDLEIKDSK                      12430000      3551700      3185400
+      AEWALR                                5474900      5120900      4816200
+      DEGLHTDFACLLFAHLK                          NA           NA           NA
+      DIHDWNNR                              1890600           NA           NA
+      ELETLREENR                            4159400      3316400      5679100
+      ESEFLFNAIHTIPEIGEK                   30873000     33219000     31653000
+      GMMPGLTFSNELICR                      10068000      7937100      7645000
+      IVTEAVEIEQR                          18228000     16698000     16945000
+      LLVAFGNK                              7185000      8445600      8822100
+      LLVAFGNKK                             2228600           NA           NA
+      NKPDPAIVEK                           17999000     19254000     19921000
+      TNFFEK                                6682700      5222900      5941000
+      TVLFPIK                               9288900      9368000     11870000
+      VENPFDFMENISLAGK                     17042000     14294000     16618000
+      WIQDADALFGER                         16356000     14620000     14637000
+      YFLDALPVALLGMNADLMNQYVEFVADR         26241000     24364000     22849000
+      AANLGGVAVSGLEMAQNSQK                 10190000      9236600     10077000
+      DAVWFGPPK                                  NA           NA    162240000
+      EIGYLFGAYR                                 NA           NA           NA
+      FHPSVNLSILK                           4621900      4984200      4575900
+      FLGFEQIFK                            40895000     45615000     42830000
+      GANIASFVMVADAMLDQGDVF                67092000     65982000     68095000
+      GCIISETGITSEQIHDIASAK                 6439300      8720400      8040200
+      GGLCVDLK                             10093000      9609600           NA
+      ICYAFMR                              11042000     12284000     11144000
+      NSWEGVLTGK                           13061000     11848000     14395000
+      SLEEIVDEYSTFSESK                      9644500      7901500      8294400
+      VLPIVSVPER                           39093000     42277000     39600000
+      VTISGSGNVAQYAALK                           NA           NA       107360
+      VTWENDNGEQEVAQGYR                     3056600      2446300      2574000
+      YVAGARPWTHVSNVDIALPCATQNEVSGDEAK           NA           NA           NA
+      AANLGGVAVSGLEMAQNSQR                 32638000      9025300     35240000
+      ALVAQGVK                             12333000     13737000     13526000
+      FIAEGSNMGSTPEAIAVFETAR               37811000     40558000     40101000
+      GANIASFIK                            19753000     20290000     21401000
+      GCIISETGITSEQVADISSAK                 3881300      3279200      3299700
+      HIGQDTDVPAGDIGVGGR                   33306000     39919000     32388000
+      IMINCFNECIDYAK                       12639000     13008000     13244000
+      ITWTSER                              17186000     18518000     19299000
+      SEPEFQQAYEEVVSSLEDSTLFEQHPEYR        89999000     92656000     97006000
+      SLEQIVNEYSTFSENK                     52336000     48548000     49232000
+      STATGPSEAVWYGPPK                     41838000     46227000     42926000
+      VDIALPCATQNEVSGEEAK                  55275000     52430000     52067000
+      VIELGGTVVSLSDSK                      14320000     14735000     13049000
+      VQYIAGARPWTHVQK                       5991700      8594800           NA
+      VTWENDKGEQEVAQGYR                    38079000     38609000     37705000
+      AAGLTAAYAR                           61924000     63195000     63969000
+      APEAEQVLSAAATFPIAQPATDVEAR           18581000     17293000     13597000
+      AVQDNGESAFR                          12171000     13703000     14450000
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR        22959000     27263000     25386000
+      GFTLAEVK                             29422000     32822000     33278000
+      IAPRPLDLLRPVVR                       28847000     22957000     27395000
+      IIVFPR                               46519000     48272000     47305000
+      NQEIFDANVQR                          90508000     85070000     84295000
+      TIGIAVDHR                            21839000     21551000     23459000
+      VHFDQAGK                             10995000     10787000     10301000
+      VHFDQAGKK                                  NA           NA           NA
+      ANELLINVK                           167560000    156560000    142110000
+      ANGTTVLVGMPAGAK                            NA           NA           NA
+      ATDGGAHGVINVSVSEAAIEASTR             79510000     89063000     94301000
+      CCSDVFNQVVK                          46389000     52294000     49976000
+      DIVGAVLK                             56206000     45768000     47895000
+      EALDFFAR                            197460000    200680000    195850000
+      EKDIVGAVLK                           35261000     35123000     32565000
+      GVIFYESHGK                           93002000     94236000     92246000
+      IGDYAGIK                            120730000    117720000    127270000
+      LPLVGGHEGAGVVVGMGENVK               136600000    113660000    141550000
+      SANLMAGHWVAISGAAGGLGSLAVQYAK         37393000     28546000     35063000
+      SIGGEVFIDFTK                         53395000     65277000     74933000
+      SIPETQK                              23379000     19595000     18727000
+      SISIVGSYVGNR                        263690000    267040000    260500000
+      VLGIDGGEGK                            9824200      8182700      9363600
+      VLGIDGGEGKEELFR                     312430000    338470000    340580000
+      VVGLSTLPEIYEK                       504530000    556620000    518920000
+      YSGVCHTDLHAWHGDWPLPVK               118790000     85029000    111370000
+      ANGTVVLVGLPAGAK                       4737300      5406200      4699300
+      CSSDVFNHVVK                           4236600           NA      1002400
+      DIPVPKPKPNELLINVK                          NA           NA           NA
+      VVGLSSLPEIYEK                        33901000     31556000     33487000
+      DIPVPEPKPNEILINVK                          NA     18806000     21051000
+      EALDFFSR                              6413200      6356600      9639200
+      GVIFYENK                              5029500      4781000      5784600
+      IQQGTDLAEVAPILCAGVTVYK                8426200      8015900      7577400
+      IVGLSELPK                            18468000     21092000     20688000
+      NMVSDIQEATK                           5963000      6346800      4587900
+      VLGIDAGEEK                                 NA           NA           NA
+                                       00050amol_R1 00050amol_R2 00050amol_R3
+      AAADALSDLEIK                         15959000           NA           NA
+      AAADALSDLEIKDSK                       1692400           NA           NA
+      AEWALR                                4391400      5061500      4888800
+      DEGLHTDFACLLFAHLK                    10591000      7086500      5466000
+      DIHDWNNR                                   NA      1863500      1890800
+      ELETLREENR                            6494400      7013800      6783800
+      ESEFLFNAIHTIPEIGEK                   29300000     30287000     25566000
+      GMMPGLTFSNELICR                       4700600           NA           NA
+      IVTEAVEIEQR                          23396000     21146000     19843000
+      LLVAFGNK                              6210100      5933900      6785700
+      LLVAFGNKK                             1805500      2323300      3048700
+      NKPDPAIVEK                           17325000     15126000     19103000
+      TNFFEK                                4757300      6086000      5267300
+      TVLFPIK                               8121400      8950100     10062000
+      VENPFDFMENISLAGK                     11243000     12737000     13617000
+      WIQDADALFGER                         13179000     12271000     13676000
+      YFLDALPVALLGMNADLMNQYVEFVADR         25257000     26369000     25570000
+      AANLGGVAVSGLEMAQNSQK                       NA      9790800      7712000
+      DAVWFGPPK                                  NA           NA           NA
+      EIGYLFGAYR                           24702000     21271000     24710000
+      FHPSVNLSILK                          10793000      7127700      7376100
+      FLGFEQIFK                            50225000     51168000     50125000
+      GANIASFVMVADAMLDQGDVF               101090000     82319000     79792000
+      GCIISETGITSEQIHDIASAK                 8236100      9479200      7203200
+      GGLCVDLK                              9623000      9412400     10337000
+      ICYAFMR                               8463300      9066000      9133000
+      NSWEGVLTGK                            9933800     12459000     13323000
+      SLEEIVDEYSTFSESK                      8531500      7086900      5533000
+      VLPIVSVPER                           27842000     28190000     31250000
+      VTISGSGNVAQYAALK                      3415800      2767600           NA
+      VTWENDNGEQEVAQGYR                     2741900      2620000      2972900
+      YVAGARPWTHVSNVDIALPCATQNEVSGDEAK      7305500      5124500      4483200
+      AANLGGVAVSGLEMAQNSQR                 24970000     25107000     27161000
+      ALVAQGVK                                   NA       627040           NA
+      FIAEGSNMGSTPEAIAVFETAR               33815000     36216000     36718000
+      GANIASFIK                            13626000     15858000     16235000
+      GCIISETGITSEQVADISSAK                 6216600      4625600           NA
+      HIGQDTDVPAGDIGVGGR                   36853000     33019000     31281000
+      IMINCFNECIDYAK                       10727000     12729000     12141000
+      ITWTSER                                    NA     16764000     15870000
+      SEPEFQQAYEEVVSSLEDSTLFEQHPEYR        77437000           NA     91002000
+      SLEQIVNEYSTFSENK                     41118000      8652100     41947000
+      STATGPSEAVWYGPPK                     35420000     34634000     35493000
+      VDIALPCATQNEVSGEEAK                   6883200     40397000     42828000
+      VIELGGTVVSLSDSK                      15966000     13700000     12572000
+      VQYIAGARPWTHVQK                            NA           NA           NA
+      VTWENDKGEQEVAQGYR                    49706000     45450000     45511000
+      AAGLTAAYAR                           42384000     51513000     50661000
+      APEAEQVLSAAATFPIAQPATDVEAR            4065200      2493700      2703800
+      AVQDNGESAFR                          13853000     15309000     13296000
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR        25646000     20835000     27629000
+      GFTLAEVK                             26552000     31188000     31481000
+      IAPRPLDLLRPVVR                       16224000      9072200      9069600
+      IIVFPR                                1713200      1827500     39743000
+      NQEIFDANVQR                          62089000     71286000     72922000
+      TIGIAVDHR                            27022000     27046000     23572000
+      VHFDQAGK                             10752000     13184000     13631000
+      VHFDQAGKK                             2167800      1738600      1553600
+      ANELLINVK                           141310000    148290000    156950000
+      ANGTTVLVGMPAGAK                      17328000     17065000     17900000
+      ATDGGAHGVINVSVSEAAIEASTR             95165000     83763000     77765000
+      CCSDVFNQVVK                          54871000     55217000     59297000
+      DIVGAVLK                             45878000     50659000     50399000
+      EALDFFAR                            173510000    174430000    182280000
+      EKDIVGAVLK                           47700000     29396000     29120000
+      GVIFYESHGK                          175120000    188140000    146880000
+      IGDYAGIK                                   NA    107540000    110400000
+      LPLVGGHEGAGVVVGMGENVK                97824000     91234000    117110000
+      SANLMAGHWVAISGAAGGLGSLAVQYAK         47157000     38196000     38193000
+      SIGGEVFIDFTK                         68462000     36787000     55916000
+      SIPETQK                              25681000     26642000     51120000
+      SISIVGSYVGNR                        228880000    220110000    233240000
+      VLGIDGGEGK                            8615500      7892100      8450300
+      VLGIDGGEGKEELFR                     346850000    381800000    418900000
+      VVGLSTLPEIYEK                       430530000    436840000    478320000
+      YSGVCHTDLHAWHGDWPLPVK                64912000    102920000     91098000
+      ANGTVVLVGLPAGAK                       4806300      4870300      4820400
+      CSSDVFNHVVK                           5009000      3682300      4707200
+      DIPVPKPKPNELLINVK                     6549800      5467100      3854200
+      VVGLSSLPEIYEK                        26152000     26500000     30764000
+      DIPVPEPKPNEILINVK                     3252300     23229000     18069000
+      EALDFFSR                              5981300      5778900      5265400
+      GVIFYENK                              5578200      6298300      5816500
+      IQQGTDLAEVAPILCAGVTVYK                5917100      7120900      7280200
+      IVGLSELPK                            12722000     14532000     14635000
+      NMVSDIQEATK                           5816400      6432300      6460400
+      VLGIDAGEEK                                 NA           NA           NA
 
 ---
 
@@ -1941,28 +3483,224 @@
       12500amol_R1 12500amol_R1
       12500amol_R2 12500amol_R2
       12500amol_R3 12500amol_R3
-      125amol_R1     125amol_R1
-      125amol_R2     125amol_R2
-      125amol_R3     125amol_R3
+      00125amol_R1 00125amol_R1
+      00125amol_R2 00125amol_R2
+      00125amol_R3 00125amol_R3
       25000amol_R1 25000amol_R1
       25000amol_R2 25000amol_R2
       25000amol_R3 25000amol_R3
-      2500amol_R1   2500amol_R1
-      2500amol_R2   2500amol_R2
-      2500amol_R3   2500amol_R3
-      250amol_R1     250amol_R1
-      250amol_R2     250amol_R2
-      250amol_R3     250amol_R3
+      02500amol_R1 02500amol_R1
+      02500amol_R2 02500amol_R2
+      02500amol_R3 02500amol_R3
+      00250amol_R1 00250amol_R1
+      00250amol_R2 00250amol_R2
+      00250amol_R3 00250amol_R3
       50000amol_R1 50000amol_R1
       50000amol_R2 50000amol_R2
       50000amol_R3 50000amol_R3
-      5000amol_R1   5000amol_R1
-      5000amol_R2   5000amol_R2
-      5000amol_R3   5000amol_R3
-      500amol_R1     500amol_R1
-      500amol_R2     500amol_R2
-      500amol_R3     500amol_R3
-      50amol_R1       50amol_R1
-      50amol_R2       50amol_R2
-      50amol_R3       50amol_R3
+      05000amol_R1 05000amol_R1
+      05000amol_R2 05000amol_R2
+      05000amol_R3 05000amol_R3
+      00500amol_R1 00500amol_R1
+      00500amol_R2 00500amol_R2
+      00500amol_R3 00500amol_R3
+      00050amol_R1 00050amol_R1
+      00050amol_R2 00050amol_R2
+      00050amol_R3 00050amol_R3
+
+---
+
+    Code
+      D3
+    Output
+      class: SummarizedExperiment 
+      dim: 87 27 
+      metadata(0):
+      assays(1): intensities
+      rownames(87): AAADALSDLEIK AAADALSDLEIKDSK ... NMVSDIQEATK VLGIDAGEEK
+      rowData names(4): Sequence X3 X4 X7
+      colnames(27): 12500amol_R1 12500amol_R2 ... 00050amol_R2 00050amol_R3
+      colData names(1): sample
+
+---
+
+    Code
+      as.data.frame(tail(SummarizedExperiment::rowData(D3), n = 1000))
+    Output
+                                                               Sequence
+      AAADALSDLEIK                                         AAADALSDLEIK
+      AAADALSDLEIKDSK                                   AAADALSDLEIKDSK
+      AEWALR                                                     AEWALR
+      DEGLHTDFACLLFAHLK                               DEGLHTDFACLLFAHLK
+      DIHDWNNR                                                 DIHDWNNR
+      ELETLREENR                                             ELETLREENR
+      ESEFLFNAIHTIPEIGEK                             ESEFLFNAIHTIPEIGEK
+      GMMPGLTFSNELICR                                   GMMPGLTFSNELICR
+      IVTEAVEIEQR                                           IVTEAVEIEQR
+      LLVAFGNK                                                 LLVAFGNK
+      LLVAFGNKK                                               LLVAFGNKK
+      NKPDPAIVEK                                             NKPDPAIVEK
+      TNFFEK                                                     TNFFEK
+      TVLFPIK                                                   TVLFPIK
+      VENPFDFMENISLAGK                                 VENPFDFMENISLAGK
+      WIQDADALFGER                                         WIQDADALFGER
+      YFLDALPVALLGMNADLMNQYVEFVADR         YFLDALPVALLGMNADLMNQYVEFVADR
+      AANLGGVAVSGLEMAQNSQK                         AANLGGVAVSGLEMAQNSQK
+      DAVWFGPPK                                               DAVWFGPPK
+      EIGYLFGAYR                                             EIGYLFGAYR
+      FHPSVNLSILK                                           FHPSVNLSILK
+      FLGFEQIFK                                               FLGFEQIFK
+      GANIASFVMVADAMLDQGDVF                       GANIASFVMVADAMLDQGDVF
+      GCIISETGITSEQIHDIASAK                       GCIISETGITSEQIHDIASAK
+      GGLCVDLK                                                 GGLCVDLK
+      ICYAFMR                                                   ICYAFMR
+      NSWEGVLTGK                                             NSWEGVLTGK
+      SLEEIVDEYSTFSESK                                 SLEEIVDEYSTFSESK
+      VLPIVSVPER                                             VLPIVSVPER
+      VTISGSGNVAQYAALK                                 VTISGSGNVAQYAALK
+      VTWENDNGEQEVAQGYR                               VTWENDNGEQEVAQGYR
+      YVAGARPWTHVSNVDIALPCATQNEVSGDEAK YVAGARPWTHVSNVDIALPCATQNEVSGDEAK
+      AANLGGVAVSGLEMAQNSQR                         AANLGGVAVSGLEMAQNSQR
+      ALVAQGVK                                                 ALVAQGVK
+      FIAEGSNMGSTPEAIAVFETAR                     FIAEGSNMGSTPEAIAVFETAR
+      GANIASFIK                                               GANIASFIK
+      GCIISETGITSEQVADISSAK                       GCIISETGITSEQVADISSAK
+      HIGQDTDVPAGDIGVGGR                             HIGQDTDVPAGDIGVGGR
+      IMINCFNECIDYAK                                     IMINCFNECIDYAK
+      ITWTSER                                                   ITWTSER
+      SEPEFQQAYEEVVSSLEDSTLFEQHPEYR       SEPEFQQAYEEVVSSLEDSTLFEQHPEYR
+      SLEQIVNEYSTFSENK                                 SLEQIVNEYSTFSENK
+      STATGPSEAVWYGPPK                                 STATGPSEAVWYGPPK
+      VDIALPCATQNEVSGEEAK                           VDIALPCATQNEVSGEEAK
+      VIELGGTVVSLSDSK                                   VIELGGTVVSLSDSK
+      VQYIAGARPWTHVQK                                   VQYIAGARPWTHVQK
+      VTWENDKGEQEVAQGYR                               VTWENDKGEQEVAQGYR
+      AAGLTAAYAR                                             AAGLTAAYAR
+      APEAEQVLSAAATFPIAQPATDVEAR             APEAEQVLSAAATFPIAQPATDVEAR
+      AVQDNGESAFR                                           AVQDNGESAFR
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR       DGKAPEAEQVLSAAATFPIAQPATDVEAR
+      GFTLAEVK                                                 GFTLAEVK
+      IAPRPLDLLRPVVR                                     IAPRPLDLLRPVVR
+      IIVFPR                                                     IIVFPR
+      NQEIFDANVQR                                           NQEIFDANVQR
+      TIGIAVDHR                                               TIGIAVDHR
+      VHFDQAGK                                                 VHFDQAGK
+      VHFDQAGKK                                               VHFDQAGKK
+      ANELLINVK                                               ANELLINVK
+      ANGTTVLVGMPAGAK                                   ANGTTVLVGMPAGAK
+      ATDGGAHGVINVSVSEAAIEASTR                 ATDGGAHGVINVSVSEAAIEASTR
+      CCSDVFNQVVK                                           CCSDVFNQVVK
+      DIVGAVLK                                                 DIVGAVLK
+      EALDFFAR                                                 EALDFFAR
+      EKDIVGAVLK                                             EKDIVGAVLK
+      GVIFYESHGK                                             GVIFYESHGK
+      IGDYAGIK                                                 IGDYAGIK
+      LPLVGGHEGAGVVVGMGENVK                       LPLVGGHEGAGVVVGMGENVK
+      SANLMAGHWVAISGAAGGLGSLAVQYAK         SANLMAGHWVAISGAAGGLGSLAVQYAK
+      SIGGEVFIDFTK                                         SIGGEVFIDFTK
+      SIPETQK                                                   SIPETQK
+      SISIVGSYVGNR                                         SISIVGSYVGNR
+      VLGIDGGEGK                                             VLGIDGGEGK
+      VLGIDGGEGKEELFR                                   VLGIDGGEGKEELFR
+      VVGLSTLPEIYEK                                       VVGLSTLPEIYEK
+      YSGVCHTDLHAWHGDWPLPVK                       YSGVCHTDLHAWHGDWPLPVK
+      ANGTVVLVGLPAGAK                                   ANGTVVLVGLPAGAK
+      CSSDVFNHVVK                                           CSSDVFNHVVK
+      DIPVPKPKPNELLINVK                               DIPVPKPKPNELLINVK
+      VVGLSSLPEIYEK                                       VVGLSSLPEIYEK
+      DIPVPEPKPNEILINVK                               DIPVPEPKPNEILINVK
+      EALDFFSR                                                 EALDFFSR
+      GVIFYENK                                                 GVIFYENK
+      IQQGTDLAEVAPILCAGVTVYK                     IQQGTDLAEVAPILCAGVTVYK
+      IVGLSELPK                                               IVGLSELPK
+      NMVSDIQEATK                                           NMVSDIQEATK
+      VLGIDAGEEK                                             VLGIDAGEEK
+                                                                   X3 X4 X7
+      AAADALSDLEIK                     PSKAAADALSDLEIKDSKSNLNKELETLRE  K  I
+      AAADALSDLEIKDSK                  AAADALSDLEIKDSKSNLNKELETLREENR  K  S
+      AEWALR                           HTIPEIGEKAEWALRWIQDADALFGERLVA  K  L
+      DEGLHTDFACLLFAHLK                GLHTDFACLLFAHLKNKPDPAIVEKIVTEA  R  L
+      DIHDWNNR                         EEIDLSKDIHDWNNRMNENERFFISRVLAF  K  N
+      ELETLREENR                       SNLNKELETLREENRVKSDMLKEKLSKDAE  K  N
+      ESEFLFNAIHTIPEIGEK               FLFNAIHTIPEIGEKAEWALRWIQDADALF  K  E
+      GMMPGLTFSNELICR                  GMMPGLTFSNELICRDEGLHTDFACLLFAH  R  C
+      IVTEAVEIEQR                      IVEKIVTEAVEIEQRYFLDALPVALLGMNA  K  Q
+      LLVAFGNK                         VEFVADRLLVAFGNKKYYKVENPFDFMENI  R  N
+      LLVAFGNKK                        EFVADRLLVAFGNKKYYKVENPFDFMENIS  R  K
+      NKPDPAIVEK                       FAHLKNKPDPAIVEKIVTEAVEIEQRYFLD  K  E
+      TNFFEK                           MENISLAGKTNFFEKRVSDYQKAGVMSKST  K  E
+      TVLFPIK                          LLNEDKERTVLFPIKYHEIWQAYKRAEASF  R  I
+      VENPFDFMENISLAGK                 ENPFDFMENISLAGKTNFFEKRVSDYQKAG  K  G
+      WIQDADALFGER                     ALRWIQDADALFGERLVAFASIEGVFFSGS  R  E
+      YFLDALPVALLGMNADLMNQYVEFVADR     NADLMNQYVEFVADRLLVAFGNKKYYKVEN  R  D
+      AANLGGVAVSGLEMAQNSQK             GVAVSGLEMAQNSQKVTWTAERVDQELKKI  K  Q
+      DAVWFGPPK                        TATNAKDAVWFGPPKAANLGGVAVSGLEMA  K  P
+      EIGYLFGAYR                       GVGGREIGYLFGAYRSYKNSWEGVLTGKGL  R  Y
+      FHPSVNLSILK                      GGLRFHPSVNLSILKFLGFEQIFKNSLTGL  R  L
+      FLGFEQIFK                        NLSILKFLGFEQIFKNSLTGLDMGGGKGGL  K  F
+      GANIASFVMVADAMLDQGDVF            FVMVADAMLDQGDVF_______________  K  V
+      GCIISETGITSEQIHDIASAK            TGITSEQIHDIASAKIRFKSLEEIVDEYST  K  A
+      GGLCVDLK                         LDMGGGKGGLCVDLKGRSNNEIRRICYAFM  K  L
+      ICYAFMR                          RSNNEIRRICYAFMRELSRHIGQDTDVPAG  R  M
+      NSWEGVLTGK                       YRSYKNSWEGVLTGKGLNWGGSLIRPEATG  K  G
+      SLEEIVDEYSTFSESK                 LEEIVDEYSTFSESKMKYVAGARPWTHVSN  K  S
+      VLPIVSVPER                       PEYRKVLPIVSVPERIIQFRVTWENDKGEQ  K  E
+      VTISGSGNVAQYAALK                 TISGSGNVAQYAALKVIELGGTVVSLSDSK  R  L
+      VTWENDNGEQEVAQGYR                WENDNGEQEVAQGYRVQFNSAKGPYKGGLR  R  Y
+      YVAGARPWTHVSNVDIALPCATQNEVSGDEAK LPCATQNEVSGDEAKALVASGVKFVAEGAN  K  A
+      AANLGGVAVSGLEMAQNSQR             GVAVSGLEMAQNSQRITWTSERVDQELKRI  K  Q
+      ALVAQGVK                         VSGEEAKALVAQGVKFIAEGSNMGSTPEAI  K  V
+      FIAEGSNMGSTPEAIAVFETAR           MGSTPEAIAVFETARSTATGPSEAVWYGPP  K  A
+      GANIASFIK                        LPSLVKGANIASFIKVSDAMFDQGDVF___  K  I
+      GCIISETGITSEQVADISSAK            TGITSEQVADISSAKVNFKSLEQIVNEYST  K  A
+      HIGQDTDVPAGDIGVGGR               QDTDVPAGDIGVGGREIGYLFGAYRSYKNS  R  G
+      IMINCFNECIDYAK                   RIMINCFNECIDYAKKYTKDGKVLPSLVKG  R  A
+      ITWTSER                          EMAQNSQRITWTSERVDQELKRIMINCFNE  R  E
+      SEPEFQQAYEEVVSSLEDSTLFEQHPEYR    SLEDSTLFEQHPEYRKVLPIVSVPERIIQF  M  Y
+      SLEQIVNEYSTFSENK                 LEQIVNEYSTFSENKVQYIAGARPWTHVQK  K  N
+      STATGPSEAVWYGPPK                 TATGPSEAVWYGPPKAANLGGVAVSGLEMA  R  P
+      VDIALPCATQNEVSGEEAK              LPCATQNEVSGEEAKALVAQGVKFIAEGSN  K  A
+      VIELGGTVVSLSDSK                  VIELGGTVVSLSDSKGCIISETGITSEQVA  K  S
+      VQYIAGARPWTHVQK                  VQYIAGARPWTHVQKVDIALPCATQNEVSG  K  Q
+      VTWENDKGEQEVAQGYR                WENDKGEQEVAQGYRVQYNSAKGPYKGGLR  R  Y
+      AAGLTAAYAR                       LAEVKAAGLTAAYARTIGIAVDHRRQNRNQ  K  A
+      APEAEQVLSAAATFPIAQPATDVEAR       ATFPIAQPATDVEARAVQDNGESAFRTLRL  K  A
+      AVQDNGESAFR                      VEARAVQDNGESAFRTLRLARSEKKFRGIR  R  F
+      DGKAPEAEQVLSAAATFPIAQPATDVEAR    ATFPIAQPATDVEARAVQDNGESAFRTLRL  R  A
+      GFTLAEVK                         RKVRAGRGFTLAEVKAAGLTAAYARTIGIA  R  V
+      IAPRPLDLLRPVVR                   KIAPRPLDLLRPVVRAPTVKYNRKVRAGRG  K  V
+      IIVFPR                           QRLKEYQSKIIVFPRDGKAPEAEQVLSAAA  K  P
+      NQEIFDANVQR                      RQNRNQEIFDANVQRLKEYQSKIIVFPRDG  R  Q
+      TIGIAVDHR                        TAAYARTIGIAVDHRRQNRNQEIFDANVQR  R  H
+      VHFDQAGK                         HWQERVKVHFDQAGKKVSRRNARAARAAKI  K  G
+      VHFDQAGKK                        WQERVKVHFDQAGKKVSRRNARAARAAKIA  K  K
+      ANELLINVK                        PVPKPKANELLINVKYSGVCHTDLHAWHGD  K  V
+      ANGTTVLVGMPAGAK                  ANGTTVLVGMPAGAKCCSDVFNQVVKSISI  R  A
+      ATDGGAHGVINVSVSEAAIEASTR         INVSVSEAAIEASTRYVRANGTTVLVGMPA  K  T
+      CCSDVFNQVVK                      AGAKCCSDVFNQVVKSISIVGSYVGNRADT  K  V
+      DIVGAVLK                         IDFTKEKDIVGAVLKATDGGAHGVINVSVS  K  L
+      EALDFFAR                         GNRADTREALDFFARGLVKSPIKVVGLSTL  R  A
+      EKDIVGAVLK                       IDFTKEKDIVGAVLKATDGGAHGVINVSVS  K  L
+      GVIFYESHGK                       PETQKGVIFYESHGKLEYKDIPVPKPKANE  K  G
+      IGDYAGIK                         ENVKGWKIGDYAGIKWLNGSCMACEYCELG  K  I
+      LPLVGGHEGAGVVVGMGENVK            HEGAGVVVGMGENVKGWKIGDYAGIKWLNG  K  V
+      SANLMAGHWVAISGAAGGLGSLAVQYAK     GAAGGLGSLAVQYAKAMGYRVLGIDGGEGK  K  A
+      SIGGEVFIDFTK                     LFRSIGGEVFIDFTKEKDIVGAVLKATDGG  R  T
+      SIPETQK                          ______________________________  M  Q
+      SISIVGSYVGNR                     VVKSISIVGSYVGNRADTREALDFFARGLV  K  N
+      VLGIDGGEGK                       AMGYRVLGIDGGEGKEELFRSIGGEVFIDF  R  G
+      VLGIDGGEGKEELFR                  VLGIDGGEGKEELFRSIGGEVFIDFTKEKD  R  F
+      VVGLSTLPEIYEK                    IKVVGLSTLPEIYEKMEKGQIVGRYVVDTS  K  E
+      YSGVCHTDLHAWHGDWPLPVK            TDLHAWHGDWPLPVKLPLVGGHEGAGVVVG  K  V
+      ANGTVVLVGLPAGAK                  ANGTVVLVGLPAGAKCSSDVFNHVVKSISI  R  A
+      CSSDVFNHVVK                      AGAKCSSDVFNHVVKSISIVGSYVGNRADT  K  V
+      DIPVPKPKPNELLINVK                PVPKPKPNELLINVKYSGVCHTDLHAWHGD  K  V
+      VVGLSSLPEIYEK                    IKVVGLSSLPEIYEKMEKGQIAGRYVVDTS  K  E
+      DIPVPEPKPNEILINVK                PVPEPKPNEILINVKYSGVCHTDLHAWHGD  K  V
+      EALDFFSR                         GNRADTREALDFFSRGLIKSPIKIVGLSEL  R  S
+      GVIFYENK                         AIPKTQKGVIFYENKGKLHYKDIPVPEPKP  K  N
+      IQQGTDLAEVAPILCAGVTVYK           AEVAPILCAGVTVYKALKEADLKAGDWVAI  K  Y
+      IVGLSELPK                        IKSPIKIVGLSELPKVYDLMEKGKILGRYV  K  P
+      NMVSDIQEATK                      TKTKNMVSDIQEATKGGPHGVINVSVSEAA  K  T
+      VLGIDAGEEK                       AMGYRVLGIDAGEEKEKLFKKLGGEVFIDF  R  E
 
