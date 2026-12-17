@@ -4244,7 +4244,7 @@
     Code
       igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-      [1]        NA 0.3557531
+      [1]          NA -0.05141194
 
 ---
 
@@ -4271,7 +4271,7 @@
     Code
       igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-      [1]         NA         NA  0.5588557 -0.1453570
+      [1]         NA         NA  0.5588557 -0.1395921
 
 ---
 
@@ -4303,7 +4303,7 @@
     Code
       igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-      [1]         NA         NA -0.0442789 -0.5941723  0.2201182
+      [1]         NA         NA 0.01041366 0.21208082 0.19763615
 
 ---
 
@@ -4339,8 +4339,8 @@
     Code
       igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-       [1]          NA          NA          NA          NA -0.01218242  0.04706106
-       [7]  0.02160615  0.02813466  1.02548590 -0.36123158
+       [1]          NA          NA          NA          NA  0.06290465 -0.06603550
+       [7]  0.02160615  0.02813466  0.14906249  0.08339747
 
 ---
 
@@ -4708,7 +4708,7 @@
     Code
       igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-      [1]        NA 0.1344886
+      [1]         NA 0.02950724
 
 ---
 
@@ -4735,7 +4735,7 @@
     Code
       igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-      [1]          NA          NA -0.34141545  0.06991255
+      [1]         NA         NA -0.3414154  0.1032763
 
 ---
 
@@ -4767,7 +4767,7 @@
     Code
       igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-      [1]          NA          NA  0.03814151  0.35396999 -0.04523356
+      [1]          NA          NA  0.06213858  0.10340645 -0.10097113
 
 ---
 
@@ -4803,8 +4803,8 @@
     Code
       igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-       [1]          NA          NA          NA          NA  0.20454451 -0.08971730
-       [7]  0.04666627  0.06580655  0.07952264  0.02967787
+       [1]           NA           NA           NA           NA  0.001198575
+       [6] -0.068686930  0.046666266  0.065806549  0.079522640  0.001908529
 
 ---
 
@@ -5168,7 +5168,7 @@
     Code
       igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-      [1]          NA 0.006160918
+      [1]          NA -0.05370895
 
 ---
 
@@ -5195,7 +5195,7 @@
     Code
       igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-      [1]         NA         NA -0.1910656 -0.1422725
+      [1]          NA          NA -0.19106557 -0.02596838
 
 ---
 
@@ -5227,7 +5227,7 @@
     Code
       igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-      [1]          NA          NA -0.07508774 -0.37893707  0.22570289
+      [1]         NA         NA 0.02283361 0.02777053 0.01003986
 
 ---
 
@@ -5263,8 +5263,8 @@
     Code
       igraph::vertex_attr(graphsImp[[i]][[j]], "pep_logRatio_mean")
     Output
-       [1]          NA          NA          NA          NA  0.04034994  0.00879977
-       [7]  0.08148863  0.60542461 -0.01254060  0.12446858
+       [1]          NA          NA          NA          NA  0.01601006  0.00136338
+       [7]  0.08148863  0.60542461 -0.01254060  0.13690101
 
 ---
 

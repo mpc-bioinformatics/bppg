@@ -88,7 +88,10 @@ importFrom(igraph,
   simplify,
   vertex_attr
 )
+importFrom(imputeLCMD,impute.QRILC)
 importFrom(limma,normalizeBetweenArrays)
+importFrom(matrixStats,rowMins)
+importFrom(missForest,missForest)
 importFrom(openxlsx,
   addWorksheet,
   createWorkbook,
@@ -100,6 +103,10 @@ importFrom(pbapply,
   pblapply,
   pbmapply,
   pboptions
+)
+importFrom(pcaMethods,
+  completeObs,
+  pca
 )
 importFrom(robustbase,rowMedians)
 importFrom(stats,
